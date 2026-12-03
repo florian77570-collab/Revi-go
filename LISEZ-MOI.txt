@@ -1,0 +1,12 @@
+RÉVI'GO - installation
+
+Le dossier contient une application web progressive (PWA), installable comme une application sur Android.
+
+Pour l'installer sur le téléphone :
+1. Héberge les 4 fichiers sur un site HTTPS (par exemple GitHub Pages ou Netlify).
+2. Ouvre l'adresse du site dans Chrome sur le téléphone.
+3. Ouvre le menu ⋮ puis choisis « Installer l'application » ou « Ajouter à l'écran d'accueil ».
+
+Les fiches sont stockées localement dans le navigateur de l'appareil. Pense à conserver tes fiches sur le même navigateur. Pour utiliser l'assistant, le bouton copie une demande puis ouvre ChatGPT ; colle la demande dans ChatGPT, puis colle le JSON obtenu dans l'application.
+
+Pour modifier l'application, ouvre index.html dans un éditeur de texte.

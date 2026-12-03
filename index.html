@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#6758d8">
+<meta name="description" content="Tes fiches de révision, tes quiz et tes matières au même endroit.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Révi'Go</title>
+<style>
+:root{--bg:#f5f4fb;--paper:#fff;--ink:#22213a;--muted:#77758d;--purple:#6758d8;--purple2:#eeeaff;--line:#e9e7f2;--green:#21875c;--red:#c94c61;--shadow:0 10px 30px #29204b0c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer;border:0}
+header{background:linear-gradient(125deg,#6154d3,#8976ef);color:white;padding:22px max(18px,calc((100vw - 900px)/2));padding-bottom:26px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:850;font-size:23px;letter-spacing:-.7px}.brand span{color:#d8d2ff}.sub{opacity:.86;margin-top:3px;font-size:13px}
+main{max-width:900px;margin:auto;padding:18px 16px 100px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.stat{background:#ffffff20;border:1px solid #ffffff30;border-radius:15px;padding:10px 12px}.stat b{display:block;font-size:21px}.stat small{opacity:.85}
+.tabs{display:flex;gap:8px;overflow:auto;padding:4px 0 15px;scrollbar-width:none}.tab{white-space:nowrap;background:#fff;color:var(--muted);padding:10px 15px;border-radius:12px;font-weight:650}.tab.active{background:var(--purple);color:white}
+.panel{display:none}.panel.active{display:block}.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 0 13px}.section-head h2{font-size:20px;margin:0;letter-spacing:-.4px}
+.btn{background:var(--purple);color:white;padding:11px 15px;border-radius:12px;font-weight:700}.btn.secondary{background:var(--purple2);color:var(--purple)}.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}.btn.danger{background:#fff0f2;color:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.subject{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:15px;text-align:left;box-shadow:var(--shadow);min-height:110px;color:var(--ink)}.subject .emoji{font-size:25px}.subject b{display:block;margin-top:8px;font-size:16px}.subject small{color:var(--muted)}
+.search{width:100%;border:1px solid var(--line);background:#fff;border-radius:13px;padding:13px 14px;margin:3px 0 13px;outline-color:var(--purple)}
+.cardlist{display:grid;gap:10px}.flashrow{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px;display:flex;justify-content:space-between;gap:12px;align-items:center}.flashrow p{margin:3px 0;color:var(--muted);font-size:13px}.actions{display:flex;gap:6px}.mini{background:var(--purple2);color:var(--purple);border-radius:9px;padding:8px 10px;font-weight:700}
+.empty{padding:30px 18px;text-align:center;background:#fff;border:1px dashed #d8d4e8;border-radius:16px;color:var(--muted)}
+.studybox{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px 18px;text-align:center;min-height:245px;display:flex;flex-direction:column;justify-content:center;box-shadow:var(--shadow)}
+.studybox .label{color:var(--purple);font-weight:800;text-transform:uppercase;letter-spacing:1px;font-size:11px}.studybox h2{font-size:23px;margin:15px 0}.studybox p{color:var(--muted);margin:0}.studycontrols{display:flex;justify-content:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+.quizopt{display:block;width:100%;text-align:left;background:#f7f6fc;border:1px solid var(--line);border-radius:12px;padding:13px;margin:8px 0;color:var(--ink)}.quizopt:active{background:var(--purple2)}
+label{display:block;font-weight:700;font-size:13px;margin:12px 0 5px}input,textarea,select{width:100%;border:1px solid var(--line);border-radius:11px;padding:12px;background:#fff;color:var(--ink);outline-color:var(--purple)}textarea{min-height:90px;resize:vertical}
+.modal{position:fixed;inset:0;background:#17142b88;display:none;align-items:flex-end;justify-content:center;padding:12px;z-index:5}.modal.open{display:flex}.sheet{background:var(--bg);border-radius:22px 22px 15px 15px;padding:19px;width:min(100%,560px);max-height:92vh;overflow:auto}.sheet h2{margin:0 0 10px}.sheetfoot{display:flex;gap:8px;margin-top:15px}.sheetfoot button{flex:1}
+.notice{background:#f0edff;color:#5144b7;padding:13px;border-radius:13px;font-size:13px;margin:10px 0 14px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:center;z-index:3}.bottom button{max-width:900px;width:100%}
+@media(min-width:650px){.modal{align-items:center}.sheet{border-radius:20px}.grid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><div><div class="brand">Révi'<span>Go</span> ✦</div><div class="sub">Tes révisions, à ton rythme.</div></div><button class="btn ghost" id="installBtn" style="display:none">Installer</button></div>
+ <div class="stats">
+  <div class="stat"><b id="totalCards">0</b><small>cartes</small></div>
+  <div class="stat"><b id="totalSubjects">7</b><small>matières</small></div>
+  <div class="stat"><b id="doneCards">0</b><small>vues aujourd'hui</small></div>
+ </div>
+</header>
+<main>
+ <nav class="tabs">
+  <button class="tab active" data-tab="home">🏠 Accueil</button>
+  <button class="tab" data-tab="cards">🗂️ Mes cartes</button>
+  <button class="tab" data-tab="study">🧠 Réviser</button>
+  <button class="tab" data-tab="quiz">⚡ Quiz</button>
+  <button class="tab" data-tab="assistant">🤖 ChatGPT</button>
+ </nav>
+ <section class="panel active" id="home">
+  <div class="section-head"><h2>Mes matières</h2><button class="btn secondary" id="quickAdd">＋ Carte</button></div>
+  <div class="grid" id="subjects"></div>
+  <div class="notice">💡 Choisis une matière pour retrouver ses fiches, ou lance une session de révision.</div>
+ </section>
+ <section class="panel" id="cards">
+  <div class="section-head"><h2>Toutes mes cartes</h2><button class="btn" id="addCard">＋ Ajouter</button></div>
+  <input class="search" id="search" placeholder="Rechercher une question ou une réponse…">
+  <select id="filterSubject" aria-label="Filtrer par matière" style="margin-bottom:12px"></select>
+  <div class="cardlist" id="cardList"></div>
+ </section>
+ <section class="panel" id="study">
+  <div class="section-head"><h2>Mode révision</h2><select id="studySubject" style="max-width:180px"></select></div>
+  <div id="studyArea"></div>
+ </section>
+ <section class="panel" id="quiz">
+  <div class="section-head"><h2>Petit quiz</h2><select id="quizSubject" style="max-width:180px"></select></div>
+  <div id="quizArea"></div>
+ </section>
+ <section class="panel" id="assistant">
+  <div class="section-head"><h2>Ton assistant de fiches</h2></div>
+  <div class="notice">🤖 Demande à ChatGPT de fabriquer des cartes, puis importe sa réponse ici. Tes cartes seront ajoutées à la bonne matière.</div>
+  <label for="request">Que veux-tu réviser ?</label>
+  <textarea id="request" placeholder="Exemple : Fais 10 cartes sur les fractions, niveau 4e."></textarea>
+  <button class="btn" id="askAI" style="width:100%;margin-top:10px">Copier ma demande et ouvrir ChatGPT</button>
+  <label for="jsonImport">Colle ici les cartes générées par ChatGPT (format JSON)</label>
+  <textarea id="jsonImport" placeholder='[{"subject":"Histoire-Géo","question":"En quelle année... ?","answer":"..."}]'></textarea>
+  <button class="btn secondary" id="importBtn" style="width:100%;margin-top:9px">Importer les cartes</button>
+  <p style="color:var(--muted);font-size:12px">Astuce : dans ChatGPT, demande une réponse en JSON avec les champs subject, question et answer. L'application fonctionne sans compte et garde les fiches sur cet appareil.</p>
+ </section>
+</main>
+<div class="bottom"><button class="btn" id="bottomAdd">＋ Créer une fiche</button></div>
+<div class="modal" id="modal"><div class="sheet">
+ <h2 id="modalTitle">Nouvelle carte</h2>
+ <label>Matière</label><select id="fSubject"></select>
+ <label>Question / Recto</label><textarea id="fQuestion" placeholder="Écris la question…"></textarea>
+ <label>Réponse / Verso</label><textarea id="fAnswer" placeholder="Écris la réponse…"></textarea>
+ <div class="sheetfoot"><button class="btn ghost" id="cancelModal">Annuler</button><button class="btn" id="saveCard">Enregistrer</button></div>
+</div></div>
+<script>
+const subjects=[
+ {name:"Maths",emoji:"➗"},{name:"Français",emoji:"📖"},{name:"Histoire-Géo",emoji:"🌍"},
+ {name:"SVT",emoji:"🧬"},{name:"Physique-Chimie",emoji:"⚗️"},{name:"Anglais",emoji:"🇬🇧"},{name:"Autres",emoji:"✨"}
+];
+const key="revigo_cards_v1";
+let cards=JSON.parse(localStorage.getItem(key)||"[]"), editing=null, currentCard=null, flipped=false, seen=0, quizCard=null, quizLocked=false, deferredPrompt=null;
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem(key,JSON.stringify(cards));render();updateStats()}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function subjectOptions(includeAll=false){return (includeAll?'<option value="all">Toutes les matières</option>':"")+subjects.map(s=>`<option value="${s.name}">${s.emoji} ${s.name}</option>`).join("")}
+function updateStats(){$("totalCards").textContent=cards.length;$("doneCards").textContent=seen}
+function switchTab(name){document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===name));document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id===name));$("bottomAdd").style.display=name==="assistant"?"none":"block";if(name==="study")renderStudy();if(name==="quiz")renderQuiz()}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+function renderHome(){$("subjects").innerHTML=subjects.map(s=>{let n=cards.filter(c=>c.subject===s.name).length;return `<button class="subject" data-sub="${s.name}"><span class="emoji">${s.emoji}</span><b>${s.name}</b><small>${n} carte${n>1?"s":""}</small></button>`}).join("");document.querySelectorAll("[data-sub]").forEach(b=>b.onclick=()=>{$("filterSubject").value=b.dataset.sub;switchTab("cards");renderCards()})}
+function renderCards(){let q=$("search").value.toLowerCase(),f=$("filterSubject").value;let arr=cards.map((c,i)=>({...c,_i:i})).filter(c=>(f==="all"||c.subject===f)&&(`${c.question} ${c.answer} ${c.subject}`).toLowerCase().includes(q));$("cardList").innerHTML=arr.length?arr.map(c=>`<div class="flashrow"><div><b>${esc(c.question)}</b><p>${esc(c.subject)} · ${esc(c.answer.slice(0,65))}${c.answer.length>65?"…":""}</p></div><div class="actions"><button class="mini" data-edit="${c._i}">✎</button><button class="mini" data-del="${c._i}">×</button></div></div>`).join(""):'<div class="empty">Aucune carte ici pour le moment.<br>Ajoute ta première fiche !</div>';
+document.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>openModal(+b.dataset.edit));document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{if(confirm("Supprimer cette carte ?")){cards.splice(+b.dataset.del,1);save()}})}
+function render(){renderHome();renderCards()}
+function openModal(i=null){editing=i;$("modalTitle").textContent=i===null?"Nouvelle carte":"Modifier la carte";let c=i===null?{subject:subjects[0].name,question:"",answer:""}:cards[i];$("fSubject").value=c.subject;$("fQuestion").value=c.question;$("fAnswer").value=c.answer;$("modal").classList.add("open")}
+function closeModal(){$("modal").classList.remove("open")}
+["quickAdd","addCard","bottomAdd"].forEach(id=>$(id).onclick=()=>openModal());
+$("cancelModal").onclick=closeModal;
+$("saveCard").onclick=()=>{let subject=$("fSubject").value,question=$("fQuestion").value.trim(),answer=$("fAnswer").value.trim();if(!question||!answer){alert("Ajoute une question et une réponse.");return}let c={subject,question,answer};if(editing===null)cards.unshift(c);else cards[editing]=c;closeModal();save()};
+$("search").oninput=renderCards;$("filterSubject").onchange=renderCards;
+function selectSetup(){["fSubject","filterSubject","studySubject","quizSubject"].forEach(id=>$(id).innerHTML=subjectOptions(id==="filterSubject"||id==="studySubject"||id==="quizSubject"))}
+function renderStudy(){let f=$("studySubject").value||"all",arr=cards.filter(c=>f==="all"||c.subject===f);if(!arr.length){$("studyArea").innerHTML='<div class="empty">Pas encore de cartes à réviser dans cette matière.</div>';return}if(!currentCard||!arr.includes(currentCard))currentCard=arr[Math.floor(Math.random()*arr.length)];$("studyArea").innerHTML=`<div class="studybox"><div class="label">${flipped?"Réponse":"Question"} · ${esc(currentCard.subject)}</div><h2>${esc(flipped?currentCard.answer:currentCard.question)}</h2><p>${flipped?"Bien joué, prends le temps de mémoriser !":"Essaie de répondre avant de retourner la carte."}</p></div><div class="studycontrols"><button class="btn secondary" id="flip">${flipped?"Voir la question":"Retourner la carte"}</button><button class="btn" id="next">Carte suivante →</button></div>`;$("flip").onclick=()=>{flipped=!flipped;if(flipped)seen++;renderStudy();updateStats()};$("next").onclick=()=>{currentCard=arr.filter(c=>c!==currentCard)[Math.floor(Math.random()*Math.max(1,arr.length-1))]||arr[0];flipped=false;renderStudy()}}
+function renderQuiz(){let f=$("quizSubject").value||"all",arr=cards.filter(c=>f==="all"||c.subject===f);if(!arr.length){$("quizArea").innerHTML='<div class="empty">Ajoute quelques cartes pour lancer un quiz.</div>';return}if(!quizCard||!arr.includes(quizCard)||quizLocked){quizCard=arr[Math.floor(Math.random()*arr.length)];quizLocked=false}let wrong=arr.filter(c=>c!==quizCard).sort(()=>Math.random()-.5).slice(0,3);let opts=[quizCard,...wrong].sort(()=>Math.random()-.5);$("quizArea").innerHTML=`<div class="studybox" style="min-height:150px"><div class="label">Question</div><h2>${esc(quizCard.question)}</h2></div><div style="margin-top:14px">${opts.map((o,i)=>`<button class="quizopt" data-opt="${i}">${esc(o.answer)}</button>`).join("")}</div><div id="quizFeedback" style="font-weight:750;margin:12px 0"></div><button class="btn" id="quizNext" style="width:100%;display:none">Question suivante →</button>`;document.querySelectorAll("[data-opt]").forEach((b,i)=>b.onclick=()=>{if(quizLocked)return;quizLocked=true;let correct=opts[i]===quizCard;$("quizFeedback").textContent=correct?"✅ Bonne réponse !":"↗ Pas tout à fait. Réponse : "+quizCard.answer;$("quizFeedback").style.color=correct?"var(--green)":"var(--red)";$("quizNext").style.display="block";document.querySelectorAll("[data-opt]").forEach(x=>x.disabled=true)});$("quizNext").onclick=()=>{quizCard=null;renderQuiz()}}
+["studySubject","quizSubject"].forEach(id=>$(id).onchange=()=>{currentCard=null;quizCard=null;renderStudy();renderQuiz()});
+$("askAI").onclick=async()=>{let request=$("request").value.trim();if(!request){alert("Écris d'abord ce que tu veux réviser.");return}let prompt=`Crée des fiches de révision pour l'application Révi'Go. Sujet demandé : ${request}\nRéponds UNIQUEMENT avec un tableau JSON valide, sans markdown, de 5 à 12 objets ayant exactement ces champs : subject (choisir parmi Maths, Français, Histoire-Géo, SVT, Physique-Chimie, Anglais, Autres), question, answer. Niveau collège, réponses claires et fiables.`;try{await navigator.clipboard.writeText(prompt);alert("Demande copiée ! Colle-la dans ChatGPT. Ensuite, copie le tableau JSON obtenu et colle-le dans la zone d'import.");}catch(e){promptFallback(prompt)}window.open("https://chatgpt.com/","_blank")};
+function promptFallback(t){let w=window.open("","_blank");if(w){w.document.write("<textarea style='width:95%;height:90%'></textarea>");w.document.querySelector("textarea").value=t}}
+$("importBtn").onclick=()=>{try{let raw=$("jsonImport").value.trim().replace(/^```(?:json)?/i,"").replace(/```$/,"").trim();let data=JSON.parse(raw);if(!Array.isArray(data))throw Error();let added=0;data.forEach(c=>{let subject=subjects.some(s=>s.name===c.subject)?c.subject:"Autres";if(c.question&&c.answer){cards.unshift({subject,question:String(c.question),answer:String(c.answer)});added++}});if(!added)throw Error();$("jsonImport").value="";save();alert(`${added} carte(s) ajoutée(s) !`);switchTab("cards")}catch(e){alert("Le JSON ne semble pas valide. Demande à ChatGPT de renvoyer uniquement un tableau JSON avec subject, question et answer.")}};
+selectSetup();render();updateStats();
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e;$("installBtn").style.display="block"});
+$("installBtn").onclick=async()=>{if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;$("installBtn").style.display="none"}else alert("Dans Chrome : menu ⋮ puis « Ajouter à l'écran d'accueil ».")};
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script>
+</body></html>
