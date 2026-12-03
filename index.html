@@ -494,76 +494,566 @@ button, input, textarea, select {
 </div>
 
 <script>
+
 const defaultCourses = [
 {
- id: 1,
- title: "Le théorème de Pythagore",
- subject: "Mathématiques",
- level: "3ème",
- content: `1. À quoi sert le théorème de Pythagore ?
+id:1,title:"Le théorème de Pythagore",subject:"Mathématiques",level:"3ème",
+content:`LE THÉORÈME DE PYTHAGORE
 
-Le théorème de Pythagore permet de calculer la longueur d'un côté d'un triangle rectangle lorsque les deux autres longueurs sont connues.
+Dans un triangle rectangle, le carré de la longueur de l'hypoténuse est égal à la somme des carrés des deux autres côtés.
 
-2. La propriété
-
-Dans un triangle rectangle, le carré de la longueur de l'hypoténuse est égal à la somme des carrés des longueurs des deux autres côtés.
-
-Formule :
+FORMULE :
 AB² + AC² = BC²
 
-Ici, BC est l'hypoténuse.
-
-3. Exemple
-
-Un triangle ABC est rectangle en A.
+Exemple :
 AB = 3 cm et AC = 4 cm.
-
 BC² = 3² + 4²
-BC² = 9 + 16
-BC² = 25
-BC = 5 cm
+BC² = 9 + 16 = 25
+BC = 5 cm.
 
-4. La réciproque
-
-Si le carré du plus grand côté est égal à la somme des carrés des deux autres côtés, alors le triangle est rectangle.
-
-5. À retenir
-
-• L'hypoténuse est toujours le côté le plus long.
-• Elle se trouve en face de l'angle droit.
-• Ne pas oublier les unités dans la réponse.`
+À RETENIR :
+L'hypoténuse est le côté opposé à l'angle droit.`
 },
 {
- id: 2,
- title: "Les fractions",
- subject: "Mathématiques",
- level: "3ème",
- content: `1. Définition
+id:2,title:"Les fractions",subject:"Mathématiques",level:"3ème",
+content:`LES FRACTIONS
 
-Une fraction représente une division entre deux nombres.
+Une fraction représente une division.
 
-Le numérateur est le nombre du haut.
-Le dénominateur est le nombre du bas.
+Le numérateur est en haut.
+Le dénominateur est en bas.
 
-2. Simplifier une fraction
-
+SIMPLIFIER :
 On divise le numérateur et le dénominateur par un même nombre non nul.
 
 Exemple :
-12/18 = 2/3
+12/18 = 2/3.
 
-3. Additionner
+ADDITIONNER :
+Il faut avoir le même dénominateur.
 
-Pour additionner deux fractions, elles doivent avoir le même dénominateur.
+MULTIPLIER :
+On multiplie les numérateurs entre eux et les dénominateurs entre eux.
+
+DIVISER :
+On multiplie par l'inverse de la deuxième fraction.`
+},
+{
+id:3,title:"Le théorème de Thalès",subject:"Mathématiques",level:"3ème",
+content:`LE THÉORÈME DE THALÈS
+
+Thalès permet de calculer des longueurs dans une configuration de triangles emboîtés ou avec des droites parallèles.
+
+PROPRIÉTÉ :
+Dans un triangle ABC, si M appartient à [AB], N appartient à [AC] et si (MN) est parallèle à (BC), alors :
+
+AM/AB = AN/AC = MN/BC.
+
+EXEMPLE :
+AM = 3 cm, AB = 6 cm et AC = 8 cm.
+AN/8 = 3/6.
+AN = 4 cm.
+
+À RETENIR :
+Il faut vérifier le parallélisme avant d'utiliser le théorème.`
+},
+{
+id:4,title:"Les nombres relatifs",subject:"Mathématiques",level:"5ème",
+content:`LES NOMBRES RELATIFS
+
+Un nombre relatif peut être positif ou négatif.
+
+Exemples :
++5 ; -3 ; +12 ; -8.
+
+ADDITION :
+Même signe : on additionne les distances à zéro et on garde le signe.
+Signes différents : on soustrait les distances à zéro et on garde le signe du nombre ayant la plus grande distance à zéro.
+
+MULTIPLICATION :
+Même signe : résultat positif.
+Signes différents : résultat négatif.
+
+OPPOSÉ :
+L'opposé de +7 est -7.`
+},
+{
+id:5,title:"Les puissances",subject:"Mathématiques",level:"4ème",
+content:`LES PUISSANCES
+
+Une puissance permet d'écrire plus simplement une multiplication répétée.
 
 Exemple :
-2/5 + 1/5 = 3/5
+2⁴ = 2 × 2 × 2 × 2 = 16.
 
-4. Multiplier
+VOCABULAIRE :
+2 est la base.
+4 est l'exposant.
 
-On multiplie les numérateurs entre eux et les dénominateurs entre eux.`
+RÈGLES :
+10² = 100.
+10³ = 1 000.
+10⁰ = 1.
+
+Pour multiplier deux puissances de même base, on additionne les exposants :
+2³ × 2² = 2⁵.`
+},
+{
+id:6,title:"Les équations",subject:"Mathématiques",level:"3ème",
+content:`LES ÉQUATIONS
+
+Une équation est une égalité contenant une inconnue, souvent représentée par x.
+
+OBJECTIF :
+Trouver la valeur de x qui rend l'égalité vraie.
+
+EXEMPLE :
+2x + 4 = 10
+2x = 10 - 4
+2x = 6
+x = 3.
+
+VÉRIFICATION :
+2 × 3 + 4 = 10.
+
+À RETENIR :
+On effectue la même opération sur les deux membres de l'équation.`
+},
+{
+id:7,title:"La trigonométrie",subject:"Mathématiques",level:"3ème",
+content:`LA TRIGONOMÉTRIE
+
+Dans un triangle rectangle, la trigonométrie permet de calculer un angle ou une longueur.
+
+LES TROIS FORMULES :
+
+sinus = côté opposé / hypoténuse
+
+cosinus = côté adjacent / hypoténuse
+
+tangente = côté opposé / côté adjacent
+
+ASTUCE :
+SOH CAH TOA aide à mémoriser les formules.
+
+Attention : l'angle choisi détermine les côtés opposé et adjacent.`
+},
+{
+id:8,title:"Les figures de style",subject:"Français",level:"3ème",
+content:`LES FIGURES DE STYLE
+
+Une figure de style permet de rendre un texte plus expressif.
+
+LA COMPARAISON :
+Rapproche deux éléments avec un outil de comparaison.
+Exemple : Il est rapide comme l'éclair.
+
+LA MÉTAPHORE :
+Rapproche deux éléments sans outil de comparaison.
+Exemple : Cette femme est un soleil.
+
+LA PERSONNIFICATION :
+Attribue des caractéristiques humaines à un objet ou un animal.
+Exemple : Le vent murmure.
+
+L'HYPERBOLE :
+Exagère une idée.
+Exemple : Je t'ai attendu mille ans.
+
+L'ANAPHORE :
+Répète un mot ou groupe de mots au début de plusieurs phrases.`
+},
+{
+id:9,title:"Les classes grammaticales",subject:"Français",level:"3ème",
+content:`LES CLASSES GRAMMATICALES
+
+La classe grammaticale indique la nature d'un mot.
+
+NOM :
+Désigne une personne, un animal ou une chose.
+
+VERBE :
+Exprime une action ou un état.
+
+ADJECTIF :
+Donne une précision sur un nom.
+
+DÉTERMINANT :
+Accompagne un nom.
+
+PRONOM :
+Remplace un nom ou un groupe nominal.
+
+ADVERBE :
+Précise le sens d'un verbe, d'un adjectif ou d'un autre adverbe.
+
+PRÉPOSITION :
+Introduit un complément.
+
+CONJONCTION :
+Relie des mots ou des propositions.`
+},
+{
+id:10,title:"Les fonctions grammaticales",subject:"Français",level:"3ème",
+content:`LES FONCTIONS GRAMMATICALES
+
+La fonction indique le rôle d'un mot ou d'un groupe de mots dans une phrase.
+
+SUJET :
+Indique qui fait l'action ou de qui on parle.
+
+COD :
+Complément d'objet direct. Répond généralement à la question qui ? ou quoi ? après le verbe.
+
+COI :
+Complément d'objet indirect. Il est introduit par une préposition.
+
+ATTRIBUT DU SUJET :
+Donne une caractéristique au sujet après un verbe d'état.
+
+COMPLÉMENT CIRCONSTANCIEL :
+Apporte une précision sur le lieu, le temps, la manière ou la cause.`
+},
+{
+id:11,title:"Les temps de l'indicatif",subject:"Français",level:"3ème",
+content:`LES TEMPS DE L'INDICATIF
+
+PRÉSENT :
+Exprime une action actuelle, une habitude ou une vérité générale.
+
+IMPARFAIT :
+Exprime une habitude ou une description dans le passé.
+
+PASSÉ SIMPLE :
+Utilisé notamment dans les récits pour raconter des actions passées.
+
+PASSÉ COMPOSÉ :
+Formé avec être ou avoir au présent + participe passé.
+
+PLUS-QUE-PARFAIT :
+Formé avec être ou avoir à l'imparfait + participe passé.
+
+FUTUR SIMPLE :
+Exprime une action qui aura lieu plus tard.`
+},
+{
+id:12,title:"La Première Guerre mondiale",subject:"Histoire-Géographie",level:"3ème",
+content:`LA PREMIÈRE GUERRE MONDIALE (1914-1918)
+
+La Première Guerre mondiale oppose principalement les Alliés aux Empires centraux.
+
+LES DATES IMPORTANTES :
+1914 : début de la guerre.
+1916 : bataille de Verdun.
+1917 : entrée en guerre des États-Unis et révolutions russes.
+1918 : armistice du 11 novembre.
+
+LA GUERRE DES TRANCHÉES :
+Les soldats vivent dans des tranchées dans des conditions très difficiles.
+
+UNE GUERRE TOTALE :
+Les populations, les économies et les industries participent à l'effort de guerre.
+
+CONSÉQUENCES :
+La guerre provoque de nombreuses destructions et transforme profondément l'Europe.`
+},
+{
+id:13,title:"La Seconde Guerre mondiale",subject:"Histoire-Géographie",level:"3ème",
+content:`LA SECONDE GUERRE MONDIALE (1939-1945)
+
+Cette guerre oppose principalement les Alliés aux puissances de l'Axe.
+
+DATES IMPORTANTES :
+1939 : invasion de la Pologne et début de la guerre.
+1940 : défaite française et mise en place du régime de Vichy.
+1944 : débarquement en Normandie et libération de Paris.
+1945 : fin de la guerre en Europe puis en Asie.
+
+UNE GUERRE D'ANÉANTISSEMENT :
+Le conflit vise aussi les populations civiles.
+
+LE GÉNOCIDE :
+Le régime nazi organise l'extermination des Juifs d'Europe et persécute également les Tsiganes.
+
+CONSÉQUENCES :
+L'Europe est dévastée et l'ONU est créée en 1945.`
+},
+{
+id:14,title:"La guerre froide",subject:"Histoire-Géographie",level:"3ème",
+content:`LA GUERRE FROIDE (1947-1991)
+
+La guerre froide est une période de tensions entre deux grandes puissances :
+
+LES ÉTATS-UNIS :
+Ils défendent le modèle capitaliste et libéral.
+
+L'URSS :
+Elle défend le modèle communiste.
+
+LES GRANDES ÉTAPES :
+1947 : début de la guerre froide.
+1961 : construction du mur de Berlin.
+1962 : crise des missiles de Cuba.
+1989 : chute du mur de Berlin.
+1991 : disparition de l'URSS.
+
+Cette période est marquée par une rivalité politique, militaire, économique et idéologique.`
+},
+{
+id:15,title:"Les espaces urbains",subject:"Histoire-Géographie",level:"3ème",
+content:`LES ESPACES URBAINS
+
+Un espace urbain est un territoire organisé autour d'une ville.
+
+LA MÉTROPOLE :
+Grande ville qui concentre des habitants, des activités économiques et des fonctions de commandement.
+
+LA MÉTROPOLISATION :
+Concentration des populations et des activités dans les grandes villes.
+
+L'ÉTALEMENT URBAIN :
+Extension des villes vers les espaces périphériques.
+
+LES ENJEUX :
+Transports, logements, pollution, accès aux services et développement durable.`
+},
+{
+id:16,title:"La génétique",subject:"SVT",level:"3ème",
+content:`LA GÉNÉTIQUE
+
+La génétique étudie la transmission des caractères héréditaires.
+
+L'ADN :
+Molécule qui porte l'information génétique.
+
+LES CHROMOSOMES :
+Structures contenant l'ADN.
+
+LES GÈNES :
+Portions d'ADN qui participent à la détermination des caractères.
+
+LES ALLÈLES :
+Différentes versions d'un même gène.
+
+HÉRÉDITÉ :
+Les individus reçoivent une partie de leur information génétique de chacun de leurs parents.
+
+Les caractères peuvent dépendre de plusieurs gènes et aussi de l'environnement.`
+},
+{
+id:17,title:"La reproduction humaine",subject:"SVT",level:"3ème",
+content:`LA REPRODUCTION HUMAINE
+
+La reproduction humaine permet la naissance d'un nouvel individu.
+
+LES GAMÈTES :
+Les spermatozoïdes sont les cellules reproductrices masculines.
+Les ovules sont les cellules reproductrices féminines.
+
+LA FÉCONDATION :
+Rencontre et fusion d'un spermatozoïde et d'un ovule.
+
+EMBRYON :
+Après la fécondation, la cellule-œuf se divise et se développe.
+
+GROSSESSE :
+L'embryon puis le fœtus se développent dans l'utérus.
+
+La reproduction humaine est sexuée.`
+},
+{
+id:18,title:"Le système immunitaire",subject:"SVT",level:"3ème",
+content:`LE SYSTÈME IMMUNITAIRE
+
+Le système immunitaire protège l'organisme contre les agents pathogènes.
+
+LES BARRIÈRES NATURELLES :
+La peau et les muqueuses empêchent de nombreux microbes d'entrer dans l'organisme.
+
+IMMUNITÉ INNÉE :
+Réponse rapide et non spécifique, notamment grâce à l'inflammation et aux phagocytes.
+
+IMMUNITÉ ADAPTATIVE :
+Réponse spécifique faisant intervenir les lymphocytes.
+
+ANTICORPS :
+Protéines capables de reconnaître des antigènes.
+
+VACCINATION :
+Permet de préparer le système immunitaire à reconnaître certains agents pathogènes.`
+},
+{
+id:19,title:"La planète Terre",subject:"SVT",level:"3ème",
+content:`LA PLANÈTE TERRE
+
+La Terre est une planète active composée de plusieurs enveloppes.
+
+STRUCTURE :
+Croûte terrestre, manteau et noyau.
+
+TECTONIQUE DES PLAQUES :
+La lithosphère est divisée en plaques qui se déplacent lentement.
+
+PHÉNOMÈNES :
+Les mouvements des plaques sont associés aux séismes, au volcanisme et à la formation des montagnes.
+
+RISQUES :
+Les populations peuvent être exposées à des risques naturels.
+
+PRÉVENTION :
+Surveillance, information et aménagements permettent de réduire les conséquences des catastrophes.`
+},
+{
+id:20,title:"La vitesse",subject:"Physique-Chimie",level:"3ème",
+content:`LA VITESSE
+
+La vitesse correspond à la distance parcourue pendant une durée donnée.
+
+FORMULE :
+v = d / t
+
+v : vitesse
+d : distance
+t : durée
+
+EXEMPLE :
+Une voiture parcourt 100 km en 2 heures.
+
+v = 100 / 2
+v = 50 km/h.
+
+CONVERSIONS :
+Pour passer de m/s à km/h, on multiplie par 3,6.
+Pour passer de km/h à m/s, on divise par 3,6.`
+},
+{
+id:21,title:"Les circuits électriques",subject:"Physique-Chimie",level:"4ème",
+content:`LES CIRCUITS ÉLECTRIQUES
+
+Un circuit électrique permet au courant de circuler lorsqu'il est fermé.
+
+LES COMPOSANTS :
+Pile : fournit de l'énergie électrique.
+Lampe : convertit l'énergie électrique en lumière.
+Interrupteur : ouvre ou ferme le circuit.
+
+SÉRIE :
+Les dipôles sont placés les uns à la suite des autres. Le courant est le même partout dans un circuit en série.
+
+DÉRIVATION :
+Le circuit possède plusieurs branches. La tension est la même aux bornes des branches en dérivation.
+
+SÉCURITÉ :
+Ne jamais manipuler une installation électrique dangereuse.`
+},
+{
+id:22,title:"Les atomes et molécules",subject:"Physique-Chimie",level:"3ème",
+content:`LES ATOMES ET LES MOLÉCULES
+
+Un atome est une petite entité constituant la matière.
+
+STRUCTURE :
+Un noyau contenant des protons et des neutrons.
+Des électrons autour du noyau.
+
+CHARGE :
+Protons : charge positive.
+Neutrons : charge nulle.
+Électrons : charge négative.
+
+MOLÉCULE :
+Assemblage d'atomes liés entre eux.
+
+EXEMPLES :
+H₂O : eau.
+CO₂ : dioxyde de carbone.
+O₂ : dioxygène.
+
+Une formule chimique indique les types et le nombre d'atomes présents.`
+},
+{
+id:23,title:"Le prétérit",subject:"Anglais",level:"3ème",
+content:`THE PAST SIMPLE (LE PRÉTÉRIT)
+
+Le prétérit permet de raconter une action terminée dans le passé.
+
+VERBES RÉGULIERS :
+On ajoute généralement -ed au verbe.
+
+Exemple :
+I played football yesterday.
+
+VERBES IRRÉGULIERS :
+Ils ont une forme particulière à apprendre.
+
+Exemple :
+Go → went.
+See → saw.
+Have → had.
+
+NÉGATION :
+Sujet + didn't + base verbale.
+
+QUESTION :
+Did + sujet + base verbale ?
+
+REPÈRES :
+Yesterday, last week, two days ago.`
+},
+{
+id:24,title:"Le present perfect",subject:"Anglais",level:"3ème",
+content:`THE PRESENT PERFECT
+
+Le present perfect relie le passé au présent.
+
+FORMATION :
+Have ou has + participe passé.
+
+EXEMPLES :
+I have finished my homework.
+She has visited London.
+
+UTILISATIONS :
+Une expérience vécue.
+Une action passée ayant un résultat dans le présent.
+Une situation commencée dans le passé qui continue.
+
+MOTS INDICATEURS :
+Already, yet, just, ever, never, since, for.
+
+ATTENTION :
+Le present perfect ne s'utilise pas de la même façon que le prétérit.`
+},
+{
+id:25,title:"Les auxiliaires modaux",subject:"Anglais",level:"3ème",
+content:`MODAL AUXILIARIES
+
+Les auxiliaires modaux permettent d'exprimer une capacité, une obligation, une possibilité ou un conseil.
+
+CAN :
+Capacité ou possibilité.
+I can swim.
+
+MUST :
+Obligation forte.
+You must study.
+
+SHOULD :
+Conseil.
+You should sleep.
+
+MAY :
+Possibilité ou permission.
+It may rain.
+
+RÈGLE :
+Après un modal, on utilise généralement la base verbale sans to.
+
+Exemple :
+She can play tennis.`
 }
 ];
+
 
 let courses = JSON.parse(localStorage.getItem("revigo_courses") || "null") || defaultCourses;
 let activeFilter = "Toutes";
