@@ -4,147 +4,160 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Révi'Go | Mon espace de révision</title>
+<title>Révi'Go | Révise intelligemment</title>
 <style>
 :root{
- --primary:#7657e8;--primary-soft:#eeeaff;--bg:#f6f5fb;
- --surface:#fff;--surface2:#f9f8fd;--text:#25243a;
- --muted:#89879d;--border:#eceaf3;--shadow:0 12px 35px #2920440b;
- --radius:20px;--font-size:15px;
- --important:#d83d48;--example:#23834d;--formula:#356acb;--remember:#b77916;
+ --primary:#7657e8;--soft:#eeeaff;--bg:#f6f5fb;
+ --surface:#fff;--surface2:#faf9fd;--text:#25243a;
+ --muted:#89879d;--border:#eceaf3;--radius:20px;
+ --shadow:0 12px 35px #2920440b;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,Arial,sans-serif;font-size:var(--font-size);transition:.2s}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,Arial,sans-serif}
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
 .app{min-height:100vh;display:flex}
-.sidebar{width:255px;flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);padding:26px 18px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
-.logo{font-size:29px;font-weight:950;letter-spacing:-1.5px;color:var(--primary);padding:4px 10px 32px}
+.sidebar{width:245px;background:var(--surface);border-right:1px solid var(--border);padding:24px 17px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;flex-shrink:0}
+.logo{font-size:29px;font-weight:950;color:var(--primary);padding:5px 10px 30px}
 .logo span{color:var(--text)}
-.logo small{display:block;font-size:10px;letter-spacing:2px;color:var(--muted);font-weight:700;margin-top:1px}
-.nav-label{font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);font-weight:800;margin:20px 11px 10px}
+.logo small{display:block;font-size:9px;letter-spacing:2px;color:var(--muted)}
+.nav-label{font-size:10px;color:var(--muted);font-weight:800;margin:15px 10px}
 .nav{display:grid;gap:6px}
-.nav button{border:0;background:transparent;color:var(--muted);padding:13px 14px;text-align:left;border-radius:13px;font-weight:650;transition:.18s}
-.nav button:hover{background:var(--surface2);color:var(--text)}
-.nav button.active{background:var(--primary-soft);color:var(--primary)}
-.side-bottom{margin-top:auto;padding:16px;background:var(--surface2);border:1px solid var(--border);border-radius:16px}
-.side-bottom strong{display:block;font-size:13px;margin-bottom:5px}
-.side-bottom span{font-size:11px;color:var(--muted)}
-.main{width:min(1500px,100%);padding:34px 42px 60px;margin:auto;min-width:0}
-.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:28px}
-h1{font-size:clamp(23px,3vw,31px);letter-spacing:-1px;margin:0;font-weight:850}
-h2{font-size:19px;letter-spacing:-.4px;margin:0}
-.subtitle{color:var(--muted);font-size:13px;margin-top:7px}
-.primary{border:0;border-radius:13px;padding:12px 17px;background:var(--primary);color:white;font-weight:750;box-shadow:0 5px 15px color-mix(in srgb,var(--primary) 25%,transparent);transition:.2s}
-.primary:hover{transform:translateY(-2px);filter:brightness(1.05)}
-.secondary{border:1px solid var(--border);background:var(--surface);color:var(--text);padding:11px 15px;border-radius:12px;font-weight:650}
-.danger{border:1px solid #f4d5d8;background:#fff0f1;color:#c53240;padding:11px 15px;border-radius:12px;font-weight:700}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:25px 0 34px}
-.stat,.panel,.course,.welcome{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}
-.stat{padding:21px 23px;position:relative;overflow:hidden}
-.stat:after{content:"";position:absolute;width:75px;height:75px;border-radius:50%;right:-20px;top:-25px;background:var(--primary-soft)}
-.stat small{color:var(--muted);font-weight:650}
-.stat strong{display:block;font-size:30px;margin-top:10px;letter-spacing:-1px}
-.welcome{padding:27px;background:linear-gradient(120deg,var(--surface),var(--primary-soft));display:flex;justify-content:space-between;align-items:center;gap:20px}
-.welcome p{color:var(--muted);margin:8px 0 0;font-size:14px}
-.welcome-icon{font-size:48px}
-.section-title{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:30px 0 17px}
-.search{width:100%;max-width:390px;padding:13px 15px;border:1px solid var(--border);border-radius:13px;background:var(--surface);color:var(--text);outline:none}
-input:focus,textarea:focus,select:focus{border-color:var(--primary)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 13%,transparent)}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin:17px 0 20px}
-.filter{border:1px solid var(--border);background:var(--surface);color:var(--muted);padding:9px 14px;border-radius:30px;font-size:12px;font-weight:700}
-.filter.active{background:var(--primary);border-color:var(--primary);color:white}
-.courses{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:17px}
-.course{padding:19px;cursor:pointer;transition:.2s;min-width:0}
-.course:hover{transform:translateY(-4px);border-color:var(--primary)}
-.course-icon{width:47px;height:47px;border-radius:15px;background:var(--primary-soft);display:grid;place-items:center;font-size:23px;margin-bottom:15px}
-.tag{display:inline-block;background:var(--primary-soft);color:var(--primary);font-size:10px;font-weight:800;padding:6px 10px;border-radius:30px}
-.course h3{font-size:16px;margin:12px 0 7px;letter-spacing:-.3px}
-.course p{font-size:12px;line-height:1.6;color:var(--muted);min-height:38px;margin:0 0 13px}
-.course-foot{font-size:11px;color:var(--muted);display:flex;justify-content:space-between}
+.nav button{border:0;background:transparent;text-align:left;color:var(--muted);padding:13px;border-radius:12px;font-weight:700}
+.nav button.active,.nav button:hover{background:var(--soft);color:var(--primary)}
+.side-bottom{margin-top:auto;background:var(--surface2);padding:15px;border-radius:14px;font-size:12px;color:var(--muted)}
+.side-bottom strong{display:block;color:var(--text);margin-bottom:5px}
+.main{width:min(1450px,100%);padding:34px 40px 60px;margin:auto;min-width:0}
 .page{display:none}.page.active{display:block}
-.panel{padding:24px;margin-bottom:17px}
-.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+h1{font-size:30px;letter-spacing:-1px;margin:0}
+h2{font-size:19px;margin:0}
+.subtitle{color:var(--muted);font-size:13px;margin-top:7px}
+.topbar,.section-title,.panel-head{display:flex;align-items:center;justify-content:space-between;gap:15px}
+.topbar{margin-bottom:25px}
+.primary,.secondary,.danger{border:0;border-radius:12px;padding:12px 16px;font-weight:750}
+.primary{background:var(--primary);color:white}
+.secondary{background:var(--surface);border:1px solid var(--border);color:var(--text)}
+.danger{background:#fff0f1;color:#c53240;border:1px solid #f4d5d8}
+.welcome,.panel,.stat,.course{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}
+.welcome{padding:27px;background:linear-gradient(120deg,var(--surface),var(--soft));display:flex;justify-content:space-between;align-items:center}
+.welcome p{color:var(--muted);font-size:14px}
+.welcome-icon{font-size:45px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:24px 0 32px}
+.stat{padding:20px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:30px;margin-top:8px}
+.section-title{margin:30px 0 16px}
+.courses{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.course{padding:18px;cursor:pointer;transition:.2s;min-width:0}
+.course:hover{transform:translateY(-3px);border-color:var(--primary)}
+.course-icon{width:45px;height:45px;border-radius:14px;background:var(--soft);display:grid;place-items:center;font-size:22px;margin-bottom:13px}
+.tag{display:inline-block;background:var(--soft);color:var(--primary);padding:5px 9px;border-radius:30px;font-size:10px;font-weight:800}
+.course h3{font-size:16px;margin:12px 0 7px}
+.course p{font-size:12px;line-height:1.6;color:var(--muted);min-height:38px}
+.course-foot{font-size:11px;color:var(--muted);display:flex;justify-content:space-between}
+.search{width:100%;max-width:450px;padding:13px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--text)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:17px 0}
+.filter{border:1px solid var(--border);background:var(--surface);padding:8px 13px;border-radius:30px;color:var(--muted)}
+.filter.active{background:var(--primary);color:white}
+.panel{padding:23px;margin-bottom:17px}
 .field{margin:16px 0}
 .field label{display:block;font-size:12px;font-weight:800;margin-bottom:8px}
-.field input:not([type=color]):not([type=file]),.field textarea,.field select{width:100%;padding:12px 13px;border:1px solid var(--border);border-radius:11px;background:var(--surface2);color:var(--text);outline:none}
-.field textarea{min-height:240px;resize:vertical;line-height:1.7}
-.field small{display:block;color:var(--muted);font-size:11px;margin-top:7px;line-height:1.5}
-.two-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field input:not([type=file]):not([type=color]),.field textarea,.field select{width:100%;padding:12px;border:1px solid var(--border);border-radius:11px;background:var(--surface2);color:var(--text)}
+.field textarea{min-height:230px;line-height:1.7;resize:vertical}
+.field small{display:block;color:var(--muted);font-size:11px;margin-top:6px}
+.two-cols,.setting-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .toolbar{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
-.tool{border:1px solid var(--border);background:var(--surface2);color:var(--text);padding:8px 11px;border-radius:9px;font-size:12px;font-weight:700}
-.tool:hover{border-color:var(--primary);color:var(--primary)}
-.editor-help{background:var(--surface2);border:1px dashed var(--border);border-radius:12px;padding:13px;font-size:11px;line-height:1.8;color:var(--muted)}
-.editor-help code{background:var(--primary-soft);color:var(--primary);padding:2px 5px;border-radius:4px}
-.preview{border:1px solid var(--border);background:var(--surface2);border-radius:14px;padding:18px;min-height:90px}
+.tool{padding:8px 11px;border:1px solid var(--border);border-radius:9px;background:var(--surface2);color:var(--text);font-size:12px}
+.preview{padding:18px;border:1px solid var(--border);background:var(--surface2);border-radius:14px}
 .course-content{line-height:1.85;overflow-wrap:anywhere}
-.course-content h2{font-size:22px;margin:22px 0 9px}
-.course-content h3{font-size:17px;margin:18px 0 7px}
-.course-content p{margin:9px 0}
-.course-content ul{padding-left:23px}
-.course-content img{max-width:100%;height:auto;border-radius:15px;margin:12px 0;display:block}
-.callout{padding:14px 16px;border-radius:12px;margin:14px 0;border-left:4px solid;line-height:1.7}
-.callout b{display:block;margin-bottom:4px;font-size:11px;text-transform:uppercase;letter-spacing:.7px}
-.callout.important{background:#fff0f0;color:#a52c37;border-color:var(--important)}
-.callout.example{background:#eaf8ef;color:#176b3c;border-color:var(--example)}
-.callout.formula{background:#edf3ff;color:#2857a5;border-color:var(--formula)}
-.callout.remember{background:#fff6e6;color:#88590c;border-color:var(--remember)}
-.custom-color{font-weight:700}
-.course-hero{width:100%;max-height:300px;object-fit:cover;border-radius:16px;margin:18px 0}
-.detail-title{font-size:30px;letter-spacing:-1px;margin:13px 0 5px}
-.detail-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:24px}
-.empty{grid-column:1/-1;text-align:center;padding:45px 20px;color:var(--muted);background:var(--surface);border:1px dashed var(--border);border-radius:17px}
-.setting-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
-.color-field{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid var(--border);border-radius:12px;margin:9px 0}
-.color-field label{font-size:12px;font-weight:700}
-input[type=color]{width:43px;height:34px;border:0;background:transparent;padding:0;cursor:pointer}
-.switch-row{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:13px 0;border-bottom:1px solid var(--border);font-size:13px;font-weight:650}
-.switch-row input{accent-color:var(--primary);width:18px;height:18px}
-.back{border:0;background:transparent;color:var(--primary);font-weight:750;padding:8px 0;margin-bottom:15px}
-hr{border:0;border-top:1px solid var(--border);margin:22px 0}
-.toast{position:fixed;bottom:22px;right:22px;background:#242238;color:white;padding:13px 18px;border-radius:12px;box-shadow:var(--shadow);z-index:20;opacity:0;transform:translateY(10px);pointer-events:none;transition:.25s;font-size:13px}
-.toast.show{opacity:1;transform:translateY(0)}
-@media(max-width:850px){.sidebar{width:215px}.main{padding:25px 22px}}
+.course-content h2{margin:20px 0 8px}
+.course-content h3{margin:16px 0 7px}
+.course-content img{max-width:100%;border-radius:13px}
+.callout{padding:13px 15px;border-radius:12px;margin:13px 0;border-left:4px solid}
+.callout b{display:block;font-size:11px;margin-bottom:4px}
+.important{background:#fff0f0;color:#a52c37;border-color:#d83d48}
+.example{background:#eaf8ef;color:#176b3c;border-color:#23834d}
+.formula{background:#edf3ff;color:#2857a5;border-color:#356acb}
+.remember{background:#fff6e6;color:#88590c;border-color:#b77916}
+.detail-title{font-size:30px;margin:12px 0}
+.course-hero{width:100%;max-height:270px;object-fit:cover;border-radius:14px;margin:15px 0}
+.detail-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}
+.back{border:0;background:none;color:var(--primary);font-weight:800;margin-bottom:15px}
+.color-field{display:flex;justify-content:space-between;align-items:center;padding:12px;border:1px solid var(--border);border-radius:12px;margin:9px 0}
+input[type=color]{width:45px;height:34px;border:0;background:none}
+.switch-row{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--border)}
+.empty{grid-column:1/-1;text-align:center;padding:40px;color:var(--muted);border:1px dashed var(--border);border-radius:15px}
+.toast{position:fixed;bottom:20px;right:20px;background:#242238;color:white;padding:13px 18px;border-radius:12px;opacity:0;pointer-events:none;transition:.2s;z-index:200}
+.toast.show{opacity:1}
+.profile-overlay{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:15px;background:#171326c9;backdrop-filter:blur(8px)}
+.profile-overlay.show{display:flex}
+.profile-box{width:min(480px,100%);max-height:92vh;overflow:auto;background:var(--surface);color:var(--text);padding:27px;border-radius:24px;box-shadow:0 25px 90px #0004}
+.profile-logo{text-align:center;font-size:31px;font-weight:950;color:var(--primary)}
+.profile-intro{text-align:center;color:var(--muted);font-size:13px;line-height:1.6;margin:8px 0 22px}
+.profile-box label{display:block;font-size:12px;font-weight:800;margin:15px 0 7px}
+.profile-box input{width:100%;padding:13px;border:1px solid var(--border);border-radius:11px;background:var(--surface2);color:var(--text)}
+.school-results{display:grid;gap:7px;margin-top:8px;max-height:210px;overflow:auto}
+.school-result{width:100%;text-align:left;padding:12px;border:1px solid var(--border);border-radius:11px;background:var(--surface2);color:var(--text)}
+.school-result:hover{border-color:var(--primary);background:var(--soft)}
+.school-result strong,.school-result small{display:block}
+.school-result small{font-size:11px;color:var(--muted);margin-top:4px}
+.school-status{font-size:11px;color:var(--muted);margin-top:8px;min-height:16px}
+.school-selected{padding:12px;background:var(--soft);border:1px solid var(--primary);border-radius:11px;font-size:12px;margin-top:10px}
+.profile-note{font-size:11px;line-height:1.5;color:var(--muted);margin-top:15px}
+.profile-user{display:flex;gap:12px;align-items:center;padding:13px;border:1px solid var(--border);border-radius:13px;background:var(--surface2)}
+.profile-avatar{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:var(--soft);color:var(--primary);font-weight:900;font-size:18px}
+body.dark{--bg:#171622;--surface:#222130;--surface2:#292738;--text:#f2f0fb;--muted:#aaa6bd;--border:#383548;--soft:#352d54;--shadow:0 12px 35px #0003}
+body.dark .important{background:#42282e;color:#ffc1c5}
+body.dark .example{background:#203c30;color:#b9f1ce}
+body.dark .formula{background:#253652;color:#c3d6ff}
+body.dark .remember{background:#443722;color:#ffdfa0}
+body.dark .danger{background:#45272c;color:#ffb8bf}
+@media(max-width:850px){.sidebar{width:205px}.main{padding:25px 20px}}
 @media(max-width:650px){
- .app{display:block}.sidebar{position:relative;width:100%;height:auto;padding:13px 14px;border-right:0;border-bottom:1px solid var(--border)}
- .logo{padding:0 5px 12px;font-size:24px}.logo small{display:none}
- .nav-label,.side-bottom{display:none}.nav{display:flex;overflow-x:auto;gap:5px}
- .nav button{white-space:nowrap;padding:10px 12px;font-size:12px}
- .main{padding:22px 14px 45px}.stats{gap:9px}.stat{padding:14px}.stat strong{font-size:23px}.stat small{font-size:10px}
- .welcome{padding:20px}.welcome-icon{font-size:34px}.topbar{align-items:flex-start}.topbar .primary{font-size:11px;padding:10px}
- .two-cols,.setting-grid{grid-template-columns:1fr}.courses{grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:10px}
- .course{padding:14px}.course h3{font-size:14px}.course p{font-size:11px}
- .panel{padding:17px}.search{max-width:none}.detail-title{font-size:25px}
+ .app{display:block}.sidebar{width:100%;height:auto;position:relative;padding:12px}
+ .logo{padding:0 5px 12px;font-size:24px}.logo small,.nav-label,.side-bottom{display:none}
+ .nav{display:flex;overflow-x:auto}.nav button{white-space:nowrap;font-size:12px;padding:10px}
+ .main{padding:20px 13px 45px}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:23px}
+ .two-cols,.setting-grid{grid-template-columns:1fr}.courses{grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px}
+ .course{padding:13px}.course h3{font-size:14px}.welcome{padding:18px}
 }
-body.dark{
- --bg:#171622;--surface:#222130;--surface2:#292738;--text:#f2f0fb;--muted:#aaa6bd;--border:#383548;
- --primary-soft:#352d54;--shadow:0 12px 35px #0003;
-}
-body.dark .callout.important{background:#42282e;color:#ffc1c5}
-body.dark .callout.example{background:#203c30;color:#b9f1ce}
-body.dark .callout.formula{background:#253652;color:#c3d6ff}
-body.dark .callout.remember{background:#443722;color:#ffdfa0}
-body.dark .danger{background:#45272c;border-color:#694047;color:#ffb8bf}
-body.dark .welcome{background:linear-gradient(120deg,var(--surface),var(--primary-soft))}
 </style>
 </head>
 <body>
+
+<div class="profile-overlay" id="profileOverlay">
+ <div class="profile-box">
+  <div class="profile-logo">Révi'Go</div>
+  <p class="profile-intro">Bienvenue ! Créons ton profil pour personnaliser ton espace de révision.</p>
+  <form id="profileForm">
+   <label for="profileName">Ton prénom ou ton pseudo</label>
+   <input id="profileName" maxlength="30" required placeholder="Exemple : Florian">
+   <label for="schoolSearch">Ton collège ou ton lycée</label>
+   <input id="schoolSearch" autocomplete="off" placeholder="Nom ou ville de ton établissement...">
+   <div class="school-status" id="schoolStatus">Écris au moins 3 lettres pour rechercher.</div>
+   <div class="school-results" id="schoolResults"></div>
+   <div class="school-selected" id="schoolSelected" hidden></div>
+   <button class="primary" id="profileSubmit" type="submit" style="width:100%;margin-top:20px">Créer mon profil →</button>
+  </form>
+  <p class="profile-note">Aucun e-mail ni mot de passe demandé. Ton profil est sauvegardé sur cet appareil. Pour retrouver ton profil sur un autre appareil, une connexion à une base de données sera nécessaire.</p>
+ </div>
+</div>
+
 <div class="app">
 <aside class="sidebar">
  <div class="logo">Révi'<span>Go</span><small>APPRENDRE • COMPRENDRE • RÉUSSIR</small></div>
- <div class="nav-label">Espace de travail</div>
+ <div class="nav-label">ESPACE DE TRAVAIL</div>
  <nav class="nav">
-  <button class="active" data-page="home">⌂ &nbsp;Accueil</button>
-  <button data-page="courses">▤ &nbsp;Mes cours</button>
-  <button data-page="editor">＋ &nbsp;Créer une fiche</button>
-  <button data-page="settings">⚙ &nbsp;Paramètres</button>
+  <button class="active" data-page="home">⌂ Accueil</button>
+  <button data-page="courses">▤ Mes cours</button>
+  <button data-page="editor">＋ Créer une fiche</button>
+  <button data-page="settings">⚙ Paramètres</button>
  </nav>
- <div class="side-bottom"><strong>✦ Chaque jour compte</strong><span>Un petit effort aujourd'hui, un grand progrès demain.</span></div>
+ <div class="side-bottom"><strong>✦ Chaque jour compte</strong>Un petit effort aujourd'hui, un grand progrès demain.</div>
 </aside>
+
 <main class="main">
 <section class="page active" id="home">
  <div class="welcome">
-  <div><h1>Ton espace de révision ✨</h1><p>Organise tes cours, comprends les notions et progresse à ton rythme.</p></div>
+  <div><h1 id="welcomeTitle">Ton espace de révision ✨</h1><p>Organise tes cours, comprends les notions et progresse à ton rythme.</p></div>
   <div class="welcome-icon">📚</div>
  </div>
  <div class="stats">
@@ -164,20 +177,18 @@ body.dark .welcome{background:linear-gradient(120deg,var(--surface),var(--primar
 </section>
 
 <section class="page" id="editor">
- <div class="topbar"><div><h1 id="editorTitle">Créer une fiche ✨</h1><div class="subtitle">Construis un cours clair, illustré et facile à retenir.</div></div></div>
+ <div class="topbar"><div><h1 id="editorTitle">Créer une fiche ✨</h1><div class="subtitle">Construis un cours clair et facile à retenir.</div></div></div>
  <form id="courseForm">
   <div class="panel">
-   <div class="panel-head"><h2>① Informations du cours</h2></div>
+   <h2>① Informations du cours</h2>
    <div class="field"><label for="title">Titre de la fiche</label><input id="title" required maxlength="100" placeholder="Ex : Le théorème de Pythagore"></div>
    <div class="two-cols">
-    <div class="field"><label for="subject">Matière</label><select id="subject">
-     <option>Mathématiques</option><option>Français</option><option>Histoire-Géographie</option><option>SVT</option><option>Physique-Chimie</option><option>Anglais</option><option>Technologie</option><option>Autre</option>
-    </select></div>
+    <div class="field"><label for="subject">Matière</label><select id="subject"><option>Mathématiques</option><option>Français</option><option>Histoire-Géographie</option><option>SVT</option><option>Physique-Chimie</option><option>Anglais</option><option>Technologie</option><option>Autre</option></select></div>
     <div class="field"><label for="level">Niveau</label><select id="level"><option>6ème</option><option>5ème</option><option>4ème</option><option selected>3ème</option><option>Seconde</option><option>Première</option><option>Terminale</option></select></div>
    </div>
-   <div class="field"><label for="imageUrl">Image de couverture (facultatif)</label><input id="imageUrl" placeholder="https://exemple.com/image.jpg"><small>Tu peux coller le lien d'une image ou importer une image depuis ton appareil.</small></div>
-   <div class="field"><label for="imageFile">Importer une image</label><input id="imageFile" type="file" accept="image/*"><small>L'image sera enregistrée dans ta fiche. Évite les images trop volumineuses.</small></div>
-   <img id="imagePreview" style="display:none;max-width:100%;max-height:180px;border-radius:12px;object-fit:cover" alt="Aperçu de l'image">
+   <div class="field"><label for="imageUrl">Image de couverture (facultatif)</label><input id="imageUrl" placeholder="https://exemple.com/image.jpg"><small>Tu peux aussi importer une image depuis ton appareil.</small></div>
+   <div class="field"><label for="imageFile">Importer une image</label><input id="imageFile" type="file" accept="image/*"></div>
+   <img id="imagePreview" style="display:none;max-width:100%;max-height:180px;border-radius:12px" alt="Aperçu">
   </div>
   <div class="panel">
    <div class="panel-head"><h2>② Contenu de ton cours</h2><button type="button" class="secondary" onclick="togglePreview()">👁 Aperçu</button></div>
@@ -189,53 +200,42 @@ body.dark .welcome{background:linear-gradient(120deg,var(--surface),var(--primar
     <button type="button" class="tool" onclick="insertText('\n[[formula]]Ta formule ici[[/formula]]\n')">🔵 Formule</button>
     <button type="button" class="tool" onclick="insertText('\n[[remember]]À retenir ici[[/remember]]\n')">🟠 À retenir</button>
     <button type="button" class="tool" onclick="insertText('\n- Élément de liste\n')">• Liste</button>
-    <button type="button" class="tool" onclick="insertText('\n[color=#a855f7]Texte coloré[/color]\n')">🎨 Texte coloré</button>
    </div>
-   <div class="field"><label for="content">Ton résumé</label><textarea id="content" required placeholder="# Le titre du cours&#10;&#10;Écris ici ton cours...&#10;&#10;[[important]]La règle à connaître absolument ![[/important]]&#10;&#10;[[example]]Un exemple pour comprendre.[[/example]]"></textarea></div>
-   <div class="editor-help">
-    <b>Petite légende pour mettre en forme ton cours :</b><br>
-    <code># Titre</code> pour un grand titre · <code>## Sous-titre</code> pour un sous-titre<br>
-    <code>[[important]]...[[/important]]</code> pour une information importante<br>
-    <code>[[example]]...[[/example]]</code> pour un exemple · <code>[[formula]]...[[/formula]]</code> pour une formule<br>
-    <code>[[remember]]...[[/remember]]</code> pour un rappel · <code>- texte</code> pour une liste<br>
-    <code>[color=#ff0000]texte[/color]</code> pour choisir la couleur d'un texte.<br>
-    Pour ajouter une image dans le cours, écris <code>![Description](URL_IMAGE)</code>.
-   </div>
-   <div id="previewWrap" style="display:none;margin-top:18px"><h3>Aperçu de ta fiche</h3><div class="preview course-content" id="editorPreview"></div></div>
+   <div class="field"><label for="content">Ton résumé</label><textarea id="content" required placeholder="# Le titre du cours&#10;&#10;Écris ici ton cours..."></textarea></div>
+   <div class="preview" id="previewWrap" style="display:none"><div class="course-content" id="editorPreview"></div></div>
+   <small style="color:var(--muted)">Utilise # pour un titre, ## pour un sous-titre, - pour une liste. Les encadrés colorés sont disponibles avec les boutons ci-dessus.</small>
   </div>
   <div class="detail-actions"><button class="primary" type="submit">💾 Enregistrer la fiche</button><button type="button" class="secondary" onclick="cancelEdit()">Annuler</button></div>
  </form>
 </section>
 
 <section class="page" id="settings">
- <div class="topbar"><div><h1>Personnalisation ⚙️</h1><div class="subtitle">Fais de Révi'Go un espace qui te ressemble.</div></div></div>
+ <div class="topbar"><div><h1>Paramètres ⚙️</h1><div class="subtitle">Personnalise ton espace Révi'Go.</div></div></div>
  <div class="panel">
-  <div class="panel-head"><h2>🎨 Apparence générale</h2></div>
+  <div class="panel-head"><h2>👤 Mon profil</h2></div>
+  <div id="profileInfo"></div>
+  <div class="detail-actions"><button class="primary" onclick="openProfileEditor()">✏️ Modifier mon profil</button></div>
+ </div>
+ <div class="panel">
+  <h2>🎨 Apparence générale</h2>
   <div class="switch-row"><span>Thème sombre</span><input type="checkbox" id="darkMode"></div>
   <div class="color-field"><label>Couleur principale</label><input type="color" id="primaryColor" value="#7657e8"></div>
   <div class="color-field"><label>Couleur du fond</label><input type="color" id="backgroundColor" value="#f6f5fb"></div>
   <div class="color-field"><label>Couleur des cartes</label><input type="color" id="surfaceColor" value="#ffffff"></div>
   <div class="field"><label for="fontSize">Taille du texte</label><select id="fontSize"><option value="14px">Petite</option><option value="15px" selected>Normale</option><option value="17px">Grande</option><option value="19px">Très grande</option></select></div>
-  <div class="field"><label for="cardStyle">Style des cartes</label><select id="cardStyle"><option value="20px">Arrondies</option><option value="12px">Légèrement arrondies</option><option value="5px">Carrées</option></select></div>
   <button class="danger" onclick="resetSettings()">Réinitialiser l'apparence</button>
  </div>
  <div class="panel">
-  <div class="panel-head"><h2>🖍️ Couleurs des encadrés</h2></div>
-  <p class="subtitle">Personnalise les couleurs utilisées dans tes cours.</p>
+  <h2>🖍️ Couleurs des encadrés</h2>
   <div class="color-field"><label>🔴 Important</label><input type="color" id="importantColor" value="#d83d48"></div>
   <div class="color-field"><label>🟢 Exemple</label><input type="color" id="exampleColor" value="#23834d"></div>
   <div class="color-field"><label>🔵 Formule</label><input type="color" id="formulaColor" value="#356acb"></div>
   <div class="color-field"><label>🟠 À retenir</label><input type="color" id="rememberColor" value="#b77916"></div>
  </div>
  <div class="panel">
-  <div class="panel-head"><h2>💾 Tes données</h2></div>
+  <h2>💾 Tes données</h2>
   <p class="subtitle">Tes fiches sont stockées dans le navigateur de cet appareil.</p>
-  <div class="detail-actions">
-   <button class="primary" onclick="exportData()">↓ Exporter mes fiches</button>
-   <button class="secondary" onclick="document.getElementById('importFile').click()">↑ Importer des fiches</button>
-   <input type="file" id="importFile" accept=".json,application/json" hidden>
-  </div>
-  <p class="subtitle">Astuce : exporte régulièrement tes fiches pour garder une copie de sauvegarde.</p>
+  <div class="detail-actions"><button class="primary" onclick="exportData()">↓ Exporter mes fiches</button><button class="secondary" onclick="document.getElementById('importFile').click()">↑ Importer des fiches</button><input type="file" id="importFile" accept=".json,application/json" hidden></div>
  </div>
 </section>
 
@@ -248,15 +248,13 @@ body.dark .welcome{background:linear-gradient(120deg,var(--surface),var(--primar
   <img id="detailImage" class="course-hero" style="display:none" alt="">
   <hr>
   <div class="course-content" id="detailContent"></div>
-  <div class="detail-actions">
-   <button class="primary" id="editButton">✏️ Modifier</button>
-   <button class="danger" id="deleteButton">Supprimer la fiche</button>
-  </div>
+  <div class="detail-actions"><button class="primary" id="editButton">✏️ Modifier</button><button class="danger" id="deleteButton">Supprimer la fiche</button></div>
  </div>
 </section>
 </main>
 </div>
 <div class="toast" id="toast"></div>
+
 <script>
 const seed=[
 ["Le théorème de Pythagore","Mathématiques","3ème","Dans un triangle rectangle, le carré de l'hypoténuse est égal à la somme des carrés des deux autres côtés.\n\n## Formule\n[[formula]]a² + b² = c²[[/formula]]\n\n[[example]]Avec des côtés de 3 cm et 4 cm : c² = 9 + 16 = 25, donc c = 5 cm.[[/example]]\n\n[[remember]]L'hypoténuse est le côté opposé à l'angle droit.[[/remember]]"],
@@ -285,13 +283,19 @@ const seed=[
 ["Le present perfect","Anglais","3ème","Le present perfect relie le passé au présent.\n\n[[formula]]Have / has + participe passé[[/formula]]\n\n[[example]]I have finished my homework. She has visited London.[[/example]]\n\nIl exprime une expérience, une action passée ayant un résultat présent ou une situation commencée dans le passé qui continue.\n\nMots indicateurs : already, yet, just, ever, never, since, for."],
 ["Les auxiliaires modaux","Anglais","3ème","Les auxiliaires modaux expriment une capacité, une obligation, une possibilité ou un conseil.\n\n- Can : capacité ou possibilité.\n- Must : obligation.\n- Should : conseil.\n- May : possibilité ou permission.\n\n[[important]]Après un modal, on utilise généralement la base verbale sans « to ».[[/important]]\n\n[[example]]She can play tennis.[[/example]]"]
 ];
+
 const icons={"Mathématiques":"📐","Français":"📖","Histoire-Géographie":"🌍","SVT":"🧬","Physique-Chimie":"🧪","Anglais":"🇬🇧","Technologie":"💻","Autre":"📚"};
-const KEY="revigo_courses";
-let courses=[],activeFilter="Toutes",editingId=null,currentId=null,uploadedImage="";
+const KEY="revigo_courses",PROFILE_KEY="revigo_profile";
+let courses=[],activeFilter="Toutes",editingId=null,currentId=null,uploadedImage="",userProfile=null,selectedSchool=null,schoolTimer=null;
 const $=id=>document.getElementById(id);
+
 function loadCourses(){
- try{const saved=JSON.parse(localStorage.getItem(KEY));courses=Array.isArray(saved)?saved:seed.map((x,i)=>({id:i+1,title:x[0],subject:x[1],level:x[2],content:x[3],image:""}));}
- catch{courses=seed.map((x,i)=>({id:i+1,title:x[0],subject:x[1],level:x[2],content:x[3],image:""}));}
+ try{
+  const saved=JSON.parse(localStorage.getItem(KEY));
+  courses=Array.isArray(saved)?saved:seed.map((x,i)=>({id:i+1,title:x[0],subject:x[1],level:x[2],content:x[3],image:""}));
+ }catch{
+  courses=seed.map((x,i)=>({id:i+1,title:x[0],subject:x[1],level:x[2],content:x[3],image:""}));
+ }
  courses=courses.map((c,i)=>({...c,id:c.id??Date.now()+i,image:c.image||""}));
  saveData();
 }
@@ -300,22 +304,26 @@ function toast(msg){$("toast").textContent=msg;$("toast").classList.add("show");
 function go(id){
  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
  $(id).classList.add("active");
- document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id || (id==="detail"&&b.dataset.page==="courses")));
+ document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id||(id==="detail"&&b.dataset.page==="courses")));
  if(id==="courses")renderCourses();
  updateDashboard();
  window.scrollTo({top:0,behavior:"smooth"});
 }
 document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));
+
 function escapeHTML(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function safeUrl(url){
- try{const u=new URL(url,location.href);return ["http:","https:","data:"].includes(u.protocol)?u.href:""}catch{return ""}
+ try{const u=new URL(url,location.href);return ["http:","https:"].includes(u.protocol)?u.href:""}catch{return ""}
 }
 function renderContent(raw){
  let text=escapeHTML(raw||"");
  text=text.replace(/!\[([^\]]*)\]\((https?:\/\/[^)\s]+)\)/g,(_,alt,url)=>`<img src="${safeUrl(url)}" alt="${alt}" loading="lazy">`);
- text=text.replace(/\[color=(#[0-9a-fA-F]{3,8})\]([\s\S]*?)\[\/color\]/g,'<span class="custom-color" style="color:$1">$2</span>');
+ text=text.replace(/\[color=(#[0-9a-fA-F]{3,8})\]([\s\S]*?)\[\/color\]/g,'<span style="color:$1;font-weight:700">$2</span>');
  const blocks=[["important","IMPORTANT"],["example","EXEMPLE"],["formula","FORMULE"],["remember","À RETENIR"]];
- blocks.forEach(([key,label])=>{const re=new RegExp("\\[\\["+key+"\\]\\]([\\s\\S]*?)\\[\\[\\/"+key+"\\]\\]","g");text=text.replace(re,`<div class="callout ${key}"><b>${label}</b>$1</div>`)});
+ blocks.forEach(([key,label])=>{
+  const re=new RegExp("\\[\\["+key+"\\]\\]([\\s\\S]*?)\\[\\[\\/"+key+"\\]\\]","g");
+  text=text.replace(re,`<div class="callout ${key}"><b>${label}</b>$1</div>`);
+ });
  const lines=text.split("\n"),out=[];let inList=false;
  for(let line of lines){
   if(line.startsWith("# ")){if(inList){out.push("</ul>");inList=false}out.push("<h2>"+line.slice(2)+"</h2>")}
@@ -326,7 +334,10 @@ function renderContent(raw){
  if(inList)out.push("</ul>");
  return out.join("");
 }
-function card(c){return `<article class="course" data-id="${escapeHTML(c.id)}"><div class="course-icon">${icons[c.subject]||"📚"}</div><span class="tag">${escapeHTML(c.subject)}</span><h3>${escapeHTML(c.title)}</h3><p>${escapeHTML(c.content.replace(/\[\[.*?\]\]/g,"").replace(/[#\n]/g," ").slice(0,105))}…</p><div class="course-foot"><span>${escapeHTML(c.level)}</span><span>Ouvrir →</span></div></article>`}
+function card(c){
+ const summary=String(c.content||"").replace(/\[\[.*?\]\]/g,"").replace(/[#\n]/g," ").slice(0,105);
+ return `<article class="course" data-id="${escapeHTML(c.id)}"><div class="course-icon">${icons[c.subject]||"📚"}</div><span class="tag">${escapeHTML(c.subject)}</span><h3>${escapeHTML(c.title)}</h3><p>${escapeHTML(summary)}…</p><div class="course-foot"><span>${escapeHTML(c.level)}</span><span>Ouvrir →</span></div></article>`;
+}
 function bindCards(container){container.querySelectorAll(".course").forEach(el=>el.addEventListener("click",()=>openCourse(el.dataset.id)))}
 function updateDashboard(){
  $("total").textContent=courses.length;
@@ -341,11 +352,15 @@ function renderCourses(){
  $("filters").innerHTML=subjects.map(s=>`<button class="filter ${s===activeFilter?"active":""}" data-filter="${escapeHTML(s)}">${escapeHTML(s)}</button>`).join("");
  $("filters").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{activeFilter=b.dataset.filter;renderCourses()}));
  const filtered=courses.filter(c=>(activeFilter==="Toutes"||c.subject===activeFilter)&&(c.title+" "+c.subject+" "+c.content).toLowerCase().includes(q));
- $("allCourses").innerHTML=filtered.map(card).join("")||'<div class="empty">Aucun cours trouvé. Essaie une autre recherche !</div>';
+ $("allCourses").innerHTML=filtered.map(card).join("")||'<div class="empty">Aucun cours trouvé.</div>';
  bindCards($("allCourses"));
 }
 $("search").addEventListener("input",renderCourses);
-function newCourse(){editingId=null;uploadedImage="";$("courseForm").reset();$("editorTitle").textContent="Créer une fiche ✨";$("imagePreview").style.display="none";$("previewWrap").style.display="none";go("editor")}
+
+function newCourse(){
+ editingId=null;uploadedImage="";$("courseForm").reset();$("editorTitle").textContent="Créer une fiche ✨";
+ $("imagePreview").style.display="none";$("previewWrap").style.display="none";go("editor");
+}
 function openCourse(id){
  const c=courses.find(x=>String(x.id)===String(id));if(!c)return;currentId=c.id;
  $("detailTitle").textContent=c.title;$("detailSubject").textContent=c.subject;$("detailLevel").textContent=c.level;
@@ -365,8 +380,7 @@ function editCourse(id){
 function cancelEdit(){editingId=null;newCourse();go("courses")}
 $("courseForm").addEventListener("submit",e=>{
  e.preventDefault();
- const title=$("title").value.trim(),content=$("content").value.trim();
- if(!title||!content)return;
+ const title=$("title").value.trim(),content=$("content").value.trim();if(!title||!content)return;
  const image=uploadedImage||safeUrl($("imageUrl").value.trim());
  const item={id:editingId??Date.now(),title,subject:$("subject").value,level:$("level").value,content,image};
  if(editingId!==null){const i=courses.findIndex(c=>String(c.id)===String(editingId));if(i>=0)courses[i]=item;toast("Fiche modifiée !")}
@@ -383,18 +397,18 @@ $("content").addEventListener("input",()=>{if($("previewWrap").style.display!=="
 $("imageUrl").addEventListener("input",()=>{if(!uploadedImage&&safeUrl($("imageUrl").value)){$("imagePreview").src=safeUrl($("imageUrl").value);$("imagePreview").style.display="block"}});
 $("imageFile").addEventListener("change",e=>{
  const file=e.target.files[0];if(!file)return;
- if(file.size>2*1024*1024){toast("Image trop lourde : choisis une image de moins de 2 Mo.");e.target.value="";return}
+ if(file.size>2*1024*1024){toast("Image trop lourde : maximum 2 Mo.");e.target.value="";return}
  const reader=new FileReader();reader.onload=()=>{uploadedImage=reader.result;$("imagePreview").src=uploadedImage;$("imagePreview").style.display="block";$("imageUrl").value="";toast("Image ajoutée !")};reader.readAsDataURL(file);
 });
-const settingKeys=["primaryColor","backgroundColor","surfaceColor","fontSize","cardStyle","importantColor","exampleColor","formulaColor","rememberColor"];
+
+/* PARAMÈTRES */
+const settingKeys=["primaryColor","backgroundColor","surfaceColor","fontSize","importantColor","exampleColor","formulaColor","rememberColor"];
 function applySettings(){
  const s=JSON.parse(localStorage.getItem("revigo_settings")||"{}");
- $("darkMode").checked=!!s.dark;
- document.body.classList.toggle("dark",!!s.dark);
+ $("darkMode").checked=!!s.dark;document.body.classList.toggle("dark",!!s.dark);
  const map={primaryColor:"--primary",backgroundColor:"--bg",surfaceColor:"--surface",importantColor:"--important",exampleColor:"--example",formulaColor:"--formula",rememberColor:"--remember"};
  settingKeys.forEach(k=>{const el=$(k);if(s[k])el.value=s[k];if(map[k]&&s[k])document.documentElement.style.setProperty(map[k],s[k])});
- if(s.fontSize)document.documentElement.style.setProperty("--font-size",s.fontSize);
- if(s.cardStyle)document.documentElement.style.setProperty("--radius",s.cardStyle);
+ if(s.fontSize)document.documentElement.style.setProperty("font-size",s.fontSize);
 }
 function storeSettings(){
  const s={dark:$("darkMode").checked};settingKeys.forEach(k=>s[k]=$(k).value);
@@ -402,7 +416,14 @@ function storeSettings(){
 }
 settingKeys.forEach(k=>$(k).addEventListener("input",storeSettings));
 $("darkMode").addEventListener("change",storeSettings);
-function resetSettings(){if(!confirm("Réinitialiser tous les paramètres d'apparence ?"))return;localStorage.removeItem("revigo_settings");settingKeys.forEach(k=>{const defaults={primaryColor:"#7657e8",backgroundColor:"#f6f5fb",surfaceColor:"#ffffff",fontSize:"15px",cardStyle:"20px",importantColor:"#d83d48",exampleColor:"#23834d",formulaColor:"#356acb",rememberColor:"#b77916"};$(k).value=defaults[k]});$("darkMode").checked=false;applySettings();storeSettings();toast("Apparence réinitialisée.")}
+function resetSettings(){
+ if(!confirm("Réinitialiser tous les paramètres d'apparence ?"))return;
+ localStorage.removeItem("revigo_settings");
+ settingKeys.forEach(k=>{const d={primaryColor:"#7657e8",backgroundColor:"#f6f5fb",surfaceColor:"#ffffff",fontSize:"15px",importantColor:"#d83d48",exampleColor:"#23834d",formulaColor:"#356acb",rememberColor:"#b77916"};$(k).value=d[k]});
+ $("darkMode").checked=false;applySettings();storeSettings();toast("Apparence réinitialisée.");
+}
+
+/* IMPORT ET EXPORT */
 function exportData(){
  const blob=new Blob([JSON.stringify({app:"ReviGo",version:2,courses},null,2)],{type:"application/json"});
  const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="mes-fiches-revigo.json";a.click();URL.revokeObjectURL(url);toast("Export prêt !");
@@ -417,7 +438,107 @@ $("importFile").addEventListener("change",async e=>{
   saveData();renderCourses();updateDashboard();toast("Importation terminée !");
  }catch{toast("Impossible de lire ce fichier JSON.")}finally{e.target.value=""}
 });
-loadCourses();applySettings();updateDashboard();renderCourses();
+
+/* PROFIL */
+function loadProfile(){
+ try{userProfile=JSON.parse(localStorage.getItem(PROFILE_KEY)||"null")}catch{userProfile=null}
+ if(userProfile&&userProfile.name){updateProfileDisplay()}
+ else{$("profileOverlay").classList.add("show")}
+}
+function updateProfileDisplay(){
+ if(!userProfile)return;
+ $("welcomeTitle").textContent="Bienvenue, "+userProfile.name+" ! ✨";
+ $("profileInfo").innerHTML="";
+ const row=document.createElement("div");row.className="profile-user";
+ const avatar=document.createElement("div");avatar.className="profile-avatar";avatar.textContent=userProfile.name.charAt(0).toUpperCase();
+ const info=document.createElement("div");
+ const strong=document.createElement("strong");strong.textContent=userProfile.name;
+ const school=document.createElement("div");school.className="subtitle";school.textContent=userProfile.school?.name||"Aucun établissement";
+ info.append(strong,school);row.append(avatar,info);
+ const id=document.createElement("p");id.className="subtitle";id.textContent="Identifiant de profil : "+userProfile.id;
+ $("profileInfo").append(row,id);
+}
+function openProfileEditor(){
+ $("profileOverlay").classList.add("show");
+ $("profileName").value=userProfile?.name||"";
+ $("schoolSearch").value=userProfile?.school?.name||"";
+ selectedSchool=userProfile?.school||null;
+ displaySelectedSchool();
+ $("schoolResults").innerHTML="";
+ $("schoolStatus").textContent=selectedSchool?"Établissement déjà sélectionné.":"Écris au moins 3 lettres pour rechercher.";
+}
+function displaySelectedSchool(){
+ const box=$("schoolSelected");
+ if(!selectedSchool){box.hidden=true;box.textContent="";return}
+ box.hidden=false;
+ box.textContent="✓ "+selectedSchool.name+" • "+selectedSchool.city+" ("+selectedSchool.type+")";
+}
+
+/* Recherche de l'annuaire officiel de l'Éducation nationale */
+async function searchSchools(query){
+ const status=$("schoolStatus"),results=$("schoolResults");
+ if(query.length<3){status.textContent="Écris au moins 3 lettres pour rechercher.";results.innerHTML="";return}
+ status.textContent="Recherche en cours...";results.innerHTML="";
+ try{
+  const params=new URLSearchParams({where:"search(nom_etablissement, '"+query.replace(/'/g,"\\'")+"')",limit:"30"});
+  const url="https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets/fr-en-annuaire-education/records?"+params.toString();
+  const response=await fetch(url);
+  if(!response.ok)throw Error("Annuaire indisponible");
+  const data=await response.json();
+  const records=data.results||[];
+  const schools=records.map(s=>({
+   name:s.nom_etablissement||"Établissement",
+   type:s.type_etablissement||"Établissement",
+   city:s.nom_commune||"",
+   postal:s.code_postal||"",
+   address:s.adresse_1||"",
+   uai:s.identifiant_de_l_etablissement||""
+  })).filter(s=>/collège|lycée/i.test(s.type));
+  if(!schools.length){status.textContent="Aucun collège ou lycée trouvé. Essaie une autre recherche.";return}
+  status.textContent=schools.length+" établissement(s) trouvé(s).";
+  schools.forEach(item=>{
+   const button=document.createElement("button");button.type="button";button.className="school-result";
+   const name=document.createElement("strong");name.textContent=item.name;
+   const details=document.createElement("small");details.textContent=item.type+" • "+item.city+(item.postal?" ("+item.postal+")":"");
+   button.append(name,details);
+   button.addEventListener("click",()=>{
+    selectedSchool=item;$("schoolSearch").value=item.name;$("schoolResults").innerHTML="";
+    $("schoolStatus").textContent="Établissement sélectionné.";displaySelectedSchool();
+   });
+   results.append(button);
+  });
+ }catch(error){
+  status.textContent="La recherche est momentanément indisponible. Vérifie ta connexion Internet.";
+  results.innerHTML="";
+ }
+}
+$("schoolSearch").addEventListener("input",()=>{
+ selectedSchool=null;displaySelectedSchool();clearTimeout(schoolTimer);
+ const query=$("schoolSearch").value.trim();
+ schoolTimer=setTimeout(()=>searchSchools(query),450);
+});
+$("profileForm").addEventListener("submit",event=>{
+ event.preventDefault();
+ const name=$("profileName").value.trim();
+ if(name.length<2){toast("Entre un prénom ou un pseudo valide.");return}
+ if(!selectedSchool){toast("Choisis un établissement dans les résultats.");return}
+ userProfile={
+  id:userProfile?.id||"RVG-"+Math.random().toString(36).substring(2,8).toUpperCase(),
+  name,
+  school:selectedSchool,
+  createdAt:userProfile?.createdAt||new Date().toISOString()
+ };
+ localStorage.setItem(PROFILE_KEY,JSON.stringify(userProfile));
+ $("profileOverlay").classList.remove("show");
+ updateProfileDisplay();toast("Ton profil est enregistré ! 🎉");
+});
+
+/* DÉMARRAGE */
+loadCourses();
+applySettings();
+updateDashboard();
+renderCourses();
+loadProfile();
 </script>
 </body>
 </html>
