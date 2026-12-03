@@ -1,965 +1,188 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#6758d8" id="themeMeta">
-<meta name="description" content="Tes fiches de cours, tes révisions et ton streak au même endroit.">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<title>Révi'Go</title>
-<style>
-:root{
-  --primary:#6758d8;
-  --primary-soft:#eeeaff;
-  --primary-dark:#5144b7;
-  --bg:#f4f3fb;
-  --paper:#ffffff;
-  --ink:#1f1e35;
-  --muted:#6f6d86;
-  --line:#e6e3f0;
-  --green:#1f9d6a;
-  --red:#d6455d;
-  --orange:#e67e22;
-  --shadow:0 12px 32px rgba(41,32,75,.08);
-  --radius:18px;
-  --radius-sm:12px;
-}
-*{box-sizing:border-box}
-html,body{margin:0;height:100%}
-body{
-  background:var(--bg);
-  color:var(--ink);
-  font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  -webkit-font-smoothing:antialiased;
-}
-button,input,textarea,select{font:inherit}
-button{cursor:pointer;border:0;background:none}
-a{color:var(--primary)}
-
-/* Header */
-header{
-  background:linear-gradient(135deg,var(--primary),color-mix(in srgb,var(--primary) 70%,#9b8cf0));
-  color:#fff;
-  padding:20px max(16px,calc((100vw - 920px)/2)) 22px;
-  position:relative;
-  overflow:hidden;
-}
-header::after{
-  content:"";
-  position:absolute;
-  inset:auto -40px -60px auto;
-  width:180px;height:180px;
-  background:rgba(255,255,255,.08);
-  border-radius:50%;
-  pointer-events:none;
-}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative;z-index:1}
-.brand{font-weight:850;font-size:24px;letter-spacing:-.6px}
-.brand span{opacity:.9}
-.sub{opacity:.88;font-size:13px;margin-top:2px}
-.header-actions{display:flex;gap:8px;align-items:center}
-.icon-btn{
-  width:40px;height:40px;border-radius:12px;
-  background:rgba(255,255,255,.18);
-  color:#fff;display:grid;place-items:center;
-  font-size:18px;backdrop-filter:blur(6px);
-  transition:background .15s;
-}
-.icon-btn:active{background:rgba(255,255,255,.28)}
-
-/* Stats */
-.stats{
-  display:grid;grid-template-columns:repeat(4,1fr);gap:8px;
-  margin-top:16px;position:relative;z-index:1;
-}
-.stat{
-  background:rgba(255,255,255,.16);
-  border:1px solid rgba(255,255,255,.22);
-  border-radius:14px;padding:10px 8px;text-align:center;
-}
-.stat b{display:block;font-size:20px;font-weight:800;letter-spacing:-.3px}
-.stat small{opacity:.88;font-size:11px}
-.streak-fire{display:inline-block;animation:pulse 1.6s ease-in-out infinite}
-@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
-
-/* Layout */
-main{max-width:920px;margin:0 auto;padding:16px 14px 110px}
-
-/* Tabs */
-.tabs{
-  display:flex;gap:6px;overflow-x:auto;padding:2px 0 14px;
-  scrollbar-width:none;-ms-overflow-style:none;
-}
-.tabs::-webkit-scrollbar{display:none}
-.tab{
-  white-space:nowrap;background:var(--paper);color:var(--muted);
-  padding:10px 14px;border-radius:12px;font-weight:650;font-size:14px;
-  border:1px solid transparent;transition:all .15s;
-}
-.tab.active{background:var(--primary);color:#fff;box-shadow:0 6px 16px color-mix(in srgb,var(--primary) 35%,transparent)}
-.tab:not(.active):active{background:var(--primary-soft)}
-
-/* Panels */
-.panel{display:none}
-.panel.active{display:block}
-.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 12px}
-.section-head h2{font-size:19px;margin:0;letter-spacing:-.35px}
-
-/* Buttons */
-.btn{
-  background:var(--primary);color:#fff;padding:11px 15px;
-  border-radius:12px;font-weight:700;font-size:14px;
-  box-shadow:0 4px 14px color-mix(in srgb,var(--primary) 30%,transparent);
-  transition:transform .12s,filter .12s;
-}
-.btn:active{transform:scale(.97);filter:brightness(.95)}
-.btn.secondary{background:var(--primary-soft);color:var(--primary);box-shadow:none}
-.btn.ghost{background:var(--paper);color:var(--ink);border:1px solid var(--line);box-shadow:none}
-.btn.danger{background:#fff0f2;color:var(--red);box-shadow:none}
-.btn.full{width:100%}
-.btn:disabled{opacity:.55;pointer-events:none}
-
-/* Subjects grid */
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.subject{
-  background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
-  padding:14px;text-align:left;box-shadow:var(--shadow);min-height:108px;
-  color:var(--ink);transition:transform .12s,box-shadow .12s;
-  display:flex;flex-direction:column;justify-content:space-between;
-}
-.subject:active{transform:scale(.98)}
-.subject .emoji{font-size:26px;line-height:1}
-.subject b{display:block;margin-top:8px;font-size:15px}
-.subject small{color:var(--muted);font-size:12px}
-
-/* Search & filters */
-.search,.select{
-  width:100%;border:1px solid var(--line);background:var(--paper);
-  border-radius:12px;padding:12px 14px;outline:none;color:var(--ink);
-}
-.search:focus,.select:focus{border-color:var(--primary);box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 18%,transparent)}
-.select{margin-bottom:12px;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236f6d86' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
-
-/* Card list */
-.cardlist{display:grid;gap:9px}
-.flashrow{
-  background:var(--paper);border:1px solid var(--line);border-radius:14px;
-  padding:13px;display:flex;justify-content:space-between;gap:10px;align-items:flex-start;
-  box-shadow:0 4px 14px rgba(41,32,75,.04);
-}
-.flashrow b{font-size:14.5px;line-height:1.35}
-.flashrow p{margin:4px 0 0;color:var(--muted);font-size:12.5px}
-.actions{display:flex;gap:5px;flex-shrink:0}
-.mini{
-  background:var(--primary-soft);color:var(--primary);
-  border-radius:9px;padding:7px 9px;font-weight:700;font-size:13px;
-}
-
-/* Empty state */
-.empty{
-  padding:36px 18px;text-align:center;background:var(--paper);
-  border:1.5px dashed #d5d1e6;border-radius:16px;color:var(--muted);
-  line-height:1.55;
-}
-
-/* Study box */
-.studybox{
-  background:var(--paper);border:1px solid var(--line);border-radius:20px;
-  padding:26px 18px;text-align:center;min-height:260px;
-  display:flex;flex-direction:column;justify-content:center;
-  box-shadow:var(--shadow);position:relative;
-}
-.studybox .label{
-  color:var(--primary);font-weight:800;text-transform:uppercase;
-  letter-spacing:1.1px;font-size:11px;
-}
-.studybox h2{font-size:22px;margin:12px 0 10px;letter-spacing:-.4px;line-height:1.3}
-.studybox .content{
-  color:var(--ink);font-size:15px;line-height:1.55;text-align:left;
-  white-space:pre-wrap;max-height:280px;overflow:auto;
-  background:var(--bg);border-radius:12px;padding:14px;margin-top:6px;
-}
-.studybox p.hint{color:var(--muted);margin:8px 0 0;font-size:13px}
-.studycontrols{display:flex;justify-content:center;gap:9px;margin-top:14px;flex-wrap:wrap}
-
-/* Quiz */
-.quizopt{
-  display:block;width:100%;text-align:left;background:#f7f6fc;
-  border:1px solid var(--line);border-radius:12px;padding:13px;margin:7px 0;color:var(--ink);
-  transition:background .12s;
-}
-.quizopt:active{background:var(--primary-soft)}
-.quizopt.correct{background:#e8f8f0;border-color:#8fd4b0}
-.quizopt.wrong{background:#fdf0f2;border-color:#f0a8b4}
-
-/* Forms */
-label{display:block;font-weight:700;font-size:13px;margin:12px 0 5px;color:var(--ink)}
-input,textarea,select{
-  width:100%;border:1px solid var(--line);border-radius:11px;
-  padding:12px;background:var(--paper);color:var(--ink);outline:none;
-}
-input:focus,textarea:focus,select:focus{border-color:var(--primary);box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 18%,transparent)}
-textarea{min-height:100px;resize:vertical}
-
-/* Modal / Sheet */
-.modal{
-  position:fixed;inset:0;background:rgba(23,20,43,.55);
-  display:none;align-items:flex-end;justify-content:center;
-  padding:12px;z-index:20;backdrop-filter:blur(4px);
-}
-.modal.open{display:flex}
-.sheet{
-  background:var(--bg);border-radius:22px 22px 16px 16px;
-  padding:20px;width:min(100%,560px);max-height:92vh;overflow:auto;
-  animation:slideUp .22s ease;
-}
-@keyframes slideUp{from{transform:translateY(24px);opacity:.6}to{transform:none;opacity:1}}
-.sheet h2{margin:0 0 8px;font-size:20px}
-.sheetfoot{display:flex;gap:8px;margin-top:16px}
-.sheetfoot button{flex:1}
-
-/* Notice */
-.notice{
-  background:color-mix(in srgb,var(--primary) 10%,#fff);
-  color:var(--primary-dark);padding:12px 14px;border-radius:13px;
-  font-size:13px;margin:8px 0 14px;line-height:1.45;
-}
-
-/* Settings */
-.settings-group{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:var(--shadow)}
-.settings-group h3{margin:0 0 12px;font-size:15px}
-.color-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
-.color-swatch{
-  aspect-ratio:1;border-radius:12px;border:3px solid transparent;
-  cursor:pointer;transition:transform .12s;
-}
-.color-swatch.active{border-color:var(--ink);transform:scale(1.08)}
-.color-swatch:active{transform:scale(.95)}
-.toggle-row{display:flex;align-items:center;justify-content:space-between;padding:8px 0}
-.toggle{
-  width:48px;height:28px;border-radius:99px;background:#d8d5e6;
-  position:relative;transition:background .2s;
-}
-.toggle.on{background:var(--primary)}
-.toggle::after{
-  content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;
-  border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.15);
-  transition:transform .2s;
-}
-.toggle.on::after{transform:translateX(20px)}
-
-/* Streak banner */
-.streak-banner{
-  background:linear-gradient(135deg,#fff7e6,#ffe8c2);
-  border:1px solid #f5d9a0;border-radius:14px;padding:12px 14px;
-  display:flex;align-items:center;gap:12px;margin-bottom:14px;
-}
-.streak-banner .fire{font-size:28px}
-.streak-banner b{font-size:16px}
-.streak-banner small{color:#9a6b20;display:block;font-size:12.5px}
-
-/* Bottom bar */
-.bottom{
-  position:fixed;bottom:0;left:0;right:0;
-  background:rgba(255,255,255,.92);backdrop-filter:blur(14px);
-  border-top:1px solid var(--line);
-  padding:10px 14px calc(10px + env(safe-area-inset-bottom));
-  display:flex;justify-content:center;z-index:10;
-}
-.bottom button{max-width:920px;width:100%}
-
-/* Progress bar for study */
-.progress-bar{
-  height:4px;background:var(--line);border-radius:99px;margin-bottom:12px;overflow:hidden;
-}
-.progress-bar span{display:block;height:100%;background:var(--primary);border-radius:99px;transition:width .3s}
-
-@media(min-width:640px){
-  .modal{align-items:center}
-  .sheet{border-radius:20px}
-  .grid{grid-template-columns:repeat(3,1fr)}
-  .stats{grid-template-columns:repeat(4,1fr)}
-}
-@media(max-width:380px){
-  .stats{grid-template-columns:repeat(2,1fr)}
-  .stat b{font-size:18px}
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f4fc">
+  <meta name="description" content="Révi'Go : tes cours, tes fiches et tes révisions.">
+  <title>Révi'Go</title>
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-  <div class="top">
-    <div>
-      <div class="brand">Révi'<span>Go</span> ✦</div>
-      <div class="sub">Tes cours, à ton rythme.</div>
-    </div>
-    <div class="header-actions">
-      <button class="icon-btn" id="settingsBtn" title="Paramètres">⚙️</button>
-      <button class="icon-btn" id="installBtn" style="display:none" title="Installer">📲</button>
-    </div>
-  </div>
-  <div class="stats">
-    <div class="stat"><b id="totalCards">0</b><small>fiches</small></div>
-    <div class="stat"><b id="totalSubjects">0</b><small>matières</small></div>
-    <div class="stat"><b id="doneCards">0</b><small>vues aujourd'hui</small></div>
-    <div class="stat"><b id="streakCount">0</b><small><span class="streak-fire">🔥</span> streak</small></div>
-  </div>
-</header>
+  <div class="app">
+    <aside class="sidebar">
+      <a class="brand" href="#" onclick="showPage('home');return false">
+        <img src="logo.svg" alt="Logo Révi'Go">
+        <span>Révi'<b>Go</b></span>
+      </a>
 
-<main>
-  <nav class="tabs">
-    <button class="tab active" data-tab="home">🏠 Accueil</button>
-    <button class="tab" data-tab="cards">🗂️ Fiches</button>
-    <button class="tab" data-tab="study">🧠 Réviser</button>
-    <button class="tab" data-tab="quiz">⚡ Quiz</button>
-    <button class="tab" data-tab="assistant">🤖 IA</button>
-  </nav>
+      <p class="nav-label">MENU PRINCIPAL</p>
+      <nav>
+        <button class="nav-btn active" data-page="home" onclick="showPage('home')"><span>⌂</span> Accueil</button>
+        <button class="nav-btn" data-page="courses" onclick="showPage('courses')"><span>▤</span> Mes cours</button>
+        <button class="nav-btn" data-page="subjects" onclick="showPage('subjects')"><span>▦</span> Matières</button>
+        <button class="nav-btn" data-page="add" onclick="showPage('add')"><span>＋</span> Ajouter un cours</button>
+        <button class="nav-btn" data-page="settings" onclick="showPage('settings')"><span>⚙</span> Paramètres</button>
+      </nav>
 
-  <!-- HOME -->
-  <section class="panel active" id="home">
-    <div id="streakBanner" class="streak-banner" style="display:none">
-      <div class="fire">🔥</div>
-      <div>
-        <b id="streakText">0 jour de suite</b>
-        <small id="streakHint">Continue demain pour garder ton streak !</small>
+      <div class="sidebar-bottom">
+        <div class="streak-card">
+          <span>🔥 Série de révisions</span>
+          <strong id="sideStreak">0 jour</strong>
+          <small id="sideStreakText">Commence aujourd'hui !</small>
+        </div>
+        <p class="version">Révi'Go · Version 2.0</p>
       </div>
-    </div>
-    <div class="section-head">
-      <h2>Mes matières</h2>
-      <button class="btn secondary" id="quickAdd">＋ Fiche</button>
-    </div>
-    <div class="grid" id="subjects"></div>
-    <div class="notice">💡 Choisis une matière pour voir ses fiches, ou lance une session de révision. Chaque jour que tu révises, ton streak monte !</div>
-  </section>
+    </aside>
 
-  <!-- CARDS -->
-  <section class="panel" id="cards">
-    <div class="section-head">
-      <h2>Toutes mes fiches</h2>
-      <button class="btn" id="addCard">＋ Ajouter</button>
-    </div>
-    <input class="search" id="search" placeholder="Rechercher un titre ou un contenu…">
-    <select class="select" id="filterSubject" aria-label="Filtrer par matière"></select>
-    <div class="cardlist" id="cardList"></div>
-  </section>
-
-  <!-- STUDY -->
-  <section class="panel" id="study">
-    <div class="section-head">
-      <h2>Mode révision</h2>
-      <select class="select" id="studySubject" style="max-width:170px;margin:0"></select>
-    </div>
-    <div id="studyArea"></div>
-  </section>
-
-  <!-- QUIZ -->
-  <section class="panel" id="quiz">
-    <div class="section-head">
-      <h2>Quiz express</h2>
-      <select class="select" id="quizSubject" style="max-width:170px;margin:0"></select>
-    </div>
-    <div class="notice">On te montre un résumé → retrouve le bon titre parmi 4 propositions.</div>
-    <div id="quizArea"></div>
-  </section>
-
-  <!-- ASSISTANT -->
-  <section class="panel" id="assistant">
-    <div class="section-head"><h2>Assistant IA</h2></div>
-    <div class="notice">🤖 Demande à ChatGPT de générer des fiches de cours, puis colle le JSON ici. Les fiches seront ajoutées automatiquement.</div>
-    <label for="request">Que veux-tu réviser ?</label>
-    <textarea id="request" placeholder="Exemple : Résume-moi le théorème de Pythagore et 4 autres notions de géométrie de 4e."></textarea>
-    <button class="btn full" id="askAI" style="margin-top:10px">Copier la demande & ouvrir ChatGPT</button>
-    <label for="jsonImport">Colle ici les fiches générées (JSON)</label>
-    <textarea id="jsonImport" placeholder='[{"subject":"Maths","title":"Théorème de Pythagore","content":"Dans un triangle rectangle..."}]'></textarea>
-    <button class="btn secondary full" id="importBtn" style="margin-top:9px">Importer les fiches</button>
-    <p style="color:var(--muted);font-size:12px;margin-top:12px">Astuce : demande à ChatGPT une réponse uniquement en JSON avec les champs <code>subject</code>, <code>title</code> et <code>content</code>. Tout reste sur ton appareil, sans compte.</p>
-  </section>
-</main>
-
-<div class="bottom">
-  <button class="btn" id="bottomAdd">＋ Créer une fiche</button>
-</div>
-
-<!-- Modal fiche -->
-<div class="modal" id="modal">
-  <div class="sheet">
-    <h2 id="modalTitle">Nouvelle fiche</h2>
-    <label>Matière</label>
-    <select id="fSubject"></select>
-    <label>Titre de la fiche</label>
-    <input id="fTitle" placeholder="Ex : Théorème de Pythagore" maxlength="120">
-    <label>Résumé / Contenu du cours</label>
-    <textarea id="fContent" placeholder="Écris le résumé du cours, les formules, les points clés…"></textarea>
-    <div class="sheetfoot">
-      <button class="btn ghost" id="cancelModal">Annuler</button>
-      <button class="btn" id="saveCard">Enregistrer</button>
-    </div>
-  </div>
-</div>
-
-<!-- Modal paramètres -->
-<div class="modal" id="settingsModal">
-  <div class="sheet">
-    <h2>Paramètres</h2>
-    <div class="settings-group">
-      <h3>Couleur du thème</h3>
-      <div class="color-grid" id="colorGrid"></div>
-    </div>
-    <div class="settings-group">
-      <h3>Données</h3>
-      <div class="toggle-row">
-        <span>Exporter mes fiches (JSON)</span>
-        <button class="btn secondary" id="exportBtn" style="padding:8px 12px">Exporter</button>
-      </div>
-      <div class="toggle-row" style="margin-top:8px">
-        <span>Réinitialiser le streak</span>
-        <button class="btn danger" id="resetStreak" style="padding:8px 12px">Reset</button>
-      </div>
-      <div class="toggle-row" style="margin-top:8px">
-        <span style="color:var(--red)">Supprimer toutes les fiches</span>
-        <button class="btn danger" id="clearAll" style="padding:8px 12px">Tout effacer</button>
-      </div>
-    </div>
-    <div class="settings-group">
-      <h3>À propos</h3>
-      <p style="margin:0;color:var(--muted);font-size:13px;line-height:1.5">
-        Révi'Go — fiches de cours hors-ligne.<br>
-        Tes données restent uniquement sur cet appareil.
-      </p>
-    </div>
-    <div class="sheetfoot">
-      <button class="btn full" id="closeSettings">Fermer</button>
-    </div>
-  </div>
-</div>
-
-<script>
-const subjects = [
-  {name:"Maths",emoji:"➗"},
-  {name:"Français",emoji:"📖"},
-  {name:"Histoire-Géo",emoji:"🌍"},
-  {name:"SVT",emoji:"🧬"},
-  {name:"Physique-Chimie",emoji:"⚗️"},
-  {name:"Techno",emoji:"⚙️"},
-  {name:"Anglais",emoji:"🇬🇧"},
-  {name:"Latin",emoji:"🏛️"},
-  {name:"Grec",emoji:"🏺"},
-  {name:"EMC",emoji:"⚖️"},
-  {name:"Musique",emoji:"🎵"},
-  {name:"Autres",emoji:"✨"}
-];
-
-const THEMES = [
-  {name:"Violet", primary:"#6758d8", soft:"#eeeaff", dark:"#5144b7"},
-  {name:"Indigo", primary:"#4f46e5", soft:"#eef2ff", dark:"#3730a3"},
-  {name:"Bleu", primary:"#2563eb", soft:"#eff6ff", dark:"#1e40af"},
-  {name:"Cyan", primary:"#0891b2", soft:"#ecfeff", dark:"#155e75"},
-  {name:"Vert", primary:"#059669", soft:"#ecfdf5", dark:"#065f46"},
-  {name:"Émeraude", primary:"#10b981", soft:"#ecfdf5", dark:"#047857"},
-  {name:"Orange", primary:"#ea580c", soft:"#fff7ed", dark:"#9a3412"},
-  {name:"Rose", primary:"#db2777", soft:"#fdf2f8", dark:"#9d174d"},
-  {name:"Fuchsia", primary:"#c026d3", soft:"#fdf4ff", dark:"#86198f"},
-  {name:"Rouge", primary:"#dc2626", soft:"#fef2f2", dark:"#991b1b"},
-  {name:"Slate", primary:"#475569", soft:"#f1f5f9", dark:"#1e293b"},
-  {name:"Teal", primary:"#0d9488", soft:"#f0fdfa", dark:"#115e59"}
-];
-
-const KEY = "revigo_cards_v2";
-const KEY_STREAK = "revigo_streak_v1";
-const KEY_THEME = "revigo_theme_v1";
-const KEY_SEEN = "revigo_seen_v1";
-
-let cards = JSON.parse(localStorage.getItem(KEY) || "[]");
-// Migration from old Q/A format
-if (cards.length && cards[0].question !== undefined) {
-  cards = cards.map(c => ({
-    subject: c.subject || "Autres",
-    title: c.question || "Sans titre",
-    content: c.answer || ""
-  }));
-  localStorage.setItem(KEY, JSON.stringify(cards));
-}
-
-let editing = null;
-let currentCard = null;
-let flipped = false;
-let seenToday = 0;
-let quizCard = null;
-let quizLocked = false;
-let deferredPrompt = null;
-
-const $ = id => document.getElementById(id);
-
-function loadStreak() {
-  try {
-    return JSON.parse(localStorage.getItem(KEY_STREAK) || '{"count":0,"lastDate":null}');
-  } catch { return {count:0, lastDate:null}; }
-}
-
-function saveStreak(data) {
-  localStorage.setItem(KEY_STREAK, JSON.stringify(data));
-}
-
-function todayStr() {
-  const d = new Date();
-  return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
-}
-
-function yesterdayStr() {
-  const d = new Date();
-  d.setDate(d.getDate() - 1);
-  return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
-}
-
-function checkStreak() {
-  const s = loadStreak();
-  const today = todayStr();
-  if (s.lastDate === today) return s;
-  if (s.lastDate === yesterdayStr()) {
-    // still valid, just not yet counted today
-    return s;
-  }
-  // broken
-  if (s.lastDate && s.lastDate !== today) {
-    s.count = 0;
-    saveStreak(s);
-  }
-  return s;
-}
-
-function recordStudyActivity() {
-  const s = loadStreak();
-  const today = todayStr();
-  if (s.lastDate === today) return; // already counted
-  if (s.lastDate === yesterdayStr()) {
-    s.count = (s.count || 0) + 1;
-  } else {
-    s.count = 1;
-  }
-  s.lastDate = today;
-  saveStreak(s);
-  updateStats();
-  renderStreakBanner();
-}
-
-function loadSeen() {
-  try {
-    const data = JSON.parse(localStorage.getItem(KEY_SEEN) || "{}");
-    if (data.date === todayStr()) return data.count || 0;
-  } catch {}
-  return 0;
-}
-
-function saveSeen(n) {
-  localStorage.setItem(KEY_SEEN, JSON.stringify({date: todayStr(), count: n}));
-}
-
-seenToday = loadSeen();
-
-function save() {
-  localStorage.setItem(KEY, JSON.stringify(cards));
-  render();
-  updateStats();
-}
-
-function esc(s) {
-  return String(s ?? "").replace(/[&<>"']/g, c => ({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-  }[c]));
-}
-
-function subjectOptions(includeAll = false) {
-  return (includeAll ? '<option value="all">Toutes les matières</option>' : "") +
-    subjects.map(s => `<option value="${s.name}">${s.emoji} ${s.name}</option>`).join("");
-}
-
-function updateStats() {
-  $("totalCards").textContent = cards.length;
-  const used = new Set(cards.map(c => c.subject));
-  $("totalSubjects").textContent = used.size || subjects.length;
-  $("doneCards").textContent = seenToday;
-  const s = checkStreak();
-  $("streakCount").textContent = s.count || 0;
-}
-
-function renderStreakBanner() {
-  const s = checkStreak();
-  const banner = $("streakBanner");
-  if (s.count > 0) {
-    banner.style.display = "flex";
-    $("streakText").textContent = s.count + " jour" + (s.count > 1 ? "s" : "") + " de suite";
-    if (s.lastDate === todayStr()) {
-      $("streakHint").textContent = "Bien joué ! Reviens demain pour continuer.";
-    } else {
-      $("streakHint").textContent = "Révise aujourd'hui pour prolonger ton streak !";
-    }
-  } else {
-    banner.style.display = "none";
-  }
-}
-
-function switchTab(name) {
-  document.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
-  document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === name));
-  $("bottomAdd").style.display = (name === "assistant") ? "none" : "block";
-  if (name === "study") renderStudy();
-  if (name === "quiz") renderQuiz();
-  if (name === "home") renderStreakBanner();
-}
-
-document.querySelectorAll(".tab").forEach(b => b.onclick = () => switchTab(b.dataset.tab));
-
-function renderHome() {
-  $("subjects").innerHTML = subjects.map(s => {
-    const n = cards.filter(c => c.subject === s.name).length;
-    return `<button class="subject" data-sub="${s.name}">
-      <span class="emoji">${s.emoji}</span>
-      <div><b>${s.name}</b><small>${n} fiche${n > 1 ? "s" : ""}</small></div>
-    </button>`;
-  }).join("");
-  document.querySelectorAll("[data-sub]").forEach(b => b.onclick = () => {
-    $("filterSubject").value = b.dataset.sub;
-    switchTab("cards");
-    renderCards();
-  });
-}
-
-function renderCards() {
-  const q = $("search").value.toLowerCase();
-  const f = $("filterSubject").value;
-  const arr = cards.map((c, i) => ({...c, _i: i}))
-    .filter(c => (f === "all" || c.subject === f) &&
-      (`${c.title} ${c.content} ${c.subject}`).toLowerCase().includes(q));
-  $("cardList").innerHTML = arr.length
-    ? arr.map(c => `<div class="flashrow">
+    <main>
+      <header class="topbar">
         <div>
-          <b>${esc(c.title)}</b>
-          <p>${esc(c.subject)} · ${esc((c.content || "").slice(0, 70))}${(c.content || "").length > 70 ? "…" : ""}</p>
+          <span class="eyebrow">TON ESPACE DE RÉVISION</span>
+          <h1 id="pageTitle">Bonjour ! 👋</h1>
+          <p id="pageSubtitle">Prêt à apprendre quelque chose aujourd'hui ?</p>
         </div>
-        <div class="actions">
-          <button class="mini" data-edit="${c._i}">✎</button>
-          <button class="mini" data-del="${c._i}">×</button>
+        <div class="profile">R</div>
+      </header>
+
+      <section id="homePage" class="page">
+        <div class="welcome-card">
+          <div>
+            <span class="welcome-tag">BIENVENUE SUR RÉVI'GO</span>
+            <h2>Apprendre devient<br>plus simple.</h2>
+            <p>Retrouve tes cours, comprends l'essentiel et progresse à ton rythme.</p>
+            <button class="primary-btn" onclick="showPage('courses')">Voir mes cours <span>→</span></button>
+          </div>
+          <img src="logo.svg" alt="" class="welcome-logo">
         </div>
-      </div>`).join("")
-    : '<div class="empty">Aucune fiche ici pour le moment.<br>Ajoute ta première fiche de cours !</div>';
-  document.querySelectorAll("[data-edit]").forEach(b => b.onclick = () => openModal(+b.dataset.edit));
-  document.querySelectorAll("[data-del]").forEach(b => b.onclick = () => {
-    if (confirm("Supprimer cette fiche ?")) {
-      cards.splice(+b.dataset.del, 1);
-      save();
-    }
-  });
-}
 
-function render() {
-  renderHome();
-  renderCards();
-  renderStreakBanner();
-}
+        <div class="stats-grid">
+          <article class="stat-card">
+            <span class="stat-icon">📚</span>
+            <div><small>Mes cours</small><strong id="courseCount">0</strong></div>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon">🔥</span>
+            <div><small>Série actuelle</small><strong id="streakCount">0 jour</strong></div>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon">📖</span>
+            <div><small>Matières</small><strong>12</strong></div>
+          </article>
+        </div>
 
-function openModal(i = null) {
-  editing = i;
-  $("modalTitle").textContent = i === null ? "Nouvelle fiche" : "Modifier la fiche";
-  const c = i === null
-    ? {subject: subjects[0].name, title: "", content: ""}
-    : cards[i];
-  $("fSubject").value = c.subject;
-  $("fTitle").value = c.title || "";
-  $("fContent").value = c.content || "";
-  $("modal").classList.add("open");
-  setTimeout(() => $("fTitle").focus(), 50);
-}
+        <div class="section-heading">
+          <div><span class="eyebrow">TON APPRENTISSAGE</span><h2>Accès rapide</h2></div>
+        </div>
+        <div class="quick-grid">
+          <button class="quick-card" onclick="showPage('courses')"><span>📚</span><b>Mes cours</b><small>Retrouver mes leçons</small></button>
+          <button class="quick-card" onclick="showPage('add')"><span>✍️</span><b>Créer une fiche</b><small>Ajouter un nouveau cours</small></button>
+          <button class="quick-card" onclick="showPage('subjects')"><span>🗂️</span><b>Mes matières</b><small>Explorer les matières</small></button>
+        </div>
 
-function closeModal() {
-  $("modal").classList.remove("open");
-}
+        <div class="section-heading">
+          <div><span class="eyebrow">DERNIÈRES LEÇONS</span><h2>Reprendre mes cours</h2></div>
+          <button class="text-btn" onclick="showPage('courses')">Tout voir →</button>
+        </div>
+        <div id="recentCourses" class="course-grid"></div>
+      </section>
 
-["quickAdd", "addCard", "bottomAdd"].forEach(id => $(id).onclick = () => openModal());
-$("cancelModal").onclick = closeModal;
+      <section id="coursesPage" class="page hidden">
+        <div class="section-heading">
+          <div><span class="eyebrow">TA BIBLIOTHÈQUE</span><h2>Tous mes cours</h2></div>
+          <button class="primary-btn" onclick="showPage('add')">＋ Nouveau cours</button>
+        </div>
+        <div class="filters">
+          <input id="courseSearch" type="search" placeholder="Rechercher un cours..." oninput="renderCourses()">
+          <select id="subjectFilter" onchange="renderCourses()">
+            <option value="">Toutes les matières</option>
+          </select>
+        </div>
+        <div id="allCourses" class="course-grid"></div>
+      </section>
 
-$("saveCard").onclick = () => {
-  const subject = $("fSubject").value;
-  const title = $("fTitle").value.trim();
-  const content = $("fContent").value.trim();
-  if (!title || !content) {
-    alert("Ajoute un titre et un résumé du cours.");
-    return;
-  }
-  const c = {subject, title, content};
-  if (editing === null) cards.unshift(c);
-  else cards[editing] = c;
-  closeModal();
-  save();
-};
+      <section id="subjectsPage" class="page hidden">
+        <span class="eyebrow">ORGANISE TES RÉVISIONS</span>
+        <h2 class="section-title">Mes matières</h2>
+        <p class="muted">Choisis une matière pour retrouver ses cours.</p>
+        <div id="subjectGrid" class="subject-grid"></div>
+      </section>
 
-$("search").oninput = renderCards;
-$("filterSubject").onchange = renderCards;
+      <section id="addPage" class="page hidden">
+        <span class="eyebrow">TA BIBLIOTHÈQUE GRANDIT</span>
+        <h2 class="section-title">Ajouter un cours</h2>
+        <p class="muted">Crée une fiche de cours complète, avec les notions essentielles à retenir.</p>
+        <form id="courseForm" class="form-card">
+          <label>Titre du cours
+            <input id="newTitle" required maxlength="100" placeholder="Ex. Le théorème de Pythagore">
+          </label>
+          <label>Matière
+            <select id="newSubject" required></select>
+          </label>
+          <label>Résumé du cours
+            <textarea id="newSummary" required rows="5" placeholder="Explique ici les idées principales du cours..."></textarea>
+          </label>
+          <label>Définitions importantes
+            <textarea id="newDefinitions" rows="3" placeholder="Une définition par ligne..."></textarea>
+          </label>
+          <label>Formules ou règles à retenir
+            <textarea id="newRules" rows="3" placeholder="Les formules, dates, règles ou notions importantes..."></textarea>
+          </label>
+          <label>Méthode
+            <textarea id="newMethod" rows="3" placeholder="Les étapes à suivre..."></textarea>
+          </label>
+          <label>Exemple
+            <textarea id="newExample" rows="3" placeholder="Un exemple expliqué..."></textarea>
+          </label>
+          <button class="primary-btn" type="submit">Enregistrer mon cours ✓</button>
+        </form>
 
-function selectSetup() {
-  ["fSubject", "filterSubject", "studySubject", "quizSubject"].forEach(id => {
-    $(id).innerHTML = subjectOptions(id === "filterSubject" || id === "studySubject" || id === "quizSubject");
-  });
-}
+        <div class="import-card">
+          <h3>Importer un cours créé avec ChatGPT</h3>
+          <p>Colle ici le JSON d'une fiche générée pour Révi'Go.</p>
+          <textarea id="importData" rows="5" placeholder='{"title":"Mon cours","subject":"Mathématiques","summary":"..."}'></textarea>
+          <button class="secondary-btn" onclick="importCourse()">Importer la fiche</button>
+        </div>
+      </section>
 
-function renderStudy() {
-  const f = $("studySubject").value || "all";
-  const arr = cards.filter(c => f === "all" || c.subject === f);
-  if (!arr.length) {
-    $("studyArea").innerHTML = '<div class="empty">Pas encore de fiches à réviser dans cette matière.<br>Crée-en une pour commencer !</div>';
-    return;
-  }
-  if (!currentCard || !arr.includes(currentCard)) {
-    currentCard = arr[Math.floor(Math.random() * arr.length)];
-    flipped = false;
-  }
-  const progress = Math.min(100, Math.round((seenToday / Math.max(arr.length, 1)) * 100));
-  $("studyArea").innerHTML = `
-    <div class="progress-bar"><span style="width:${progress}%"></span></div>
-    <div class="studybox">
-      <div class="label">${flipped ? "Résumé du cours" : "Titre"} · ${esc(currentCard.subject)}</div>
-      ${flipped
-        ? `<h2 style="font-size:18px;margin-bottom:6px">${esc(currentCard.title)}</h2>
-           <div class="content">${esc(currentCard.content)}</div>
-           <p class="hint">Prends le temps de bien mémoriser.</p>`
-        : `<h2>${esc(currentCard.title)}</h2>
-           <p class="hint">Essaie de te rappeler le cours avant de retourner la fiche.</p>`
-      }
-    </div>
-    <div class="studycontrols">
-      <button class="btn secondary" id="flip">${flipped ? "Voir le titre" : "Voir le résumé"}</button>
-      <button class="btn" id="next">Fiche suivante →</button>
-    </div>`;
-  $("flip").onclick = () => {
-    flipped = !flipped;
-    if (flipped) {
-      seenToday++;
-      saveSeen(seenToday);
-      recordStudyActivity();
-      updateStats();
-    }
-    renderStudy();
-  };
-  $("next").onclick = () => {
-    const others = arr.filter(c => c !== currentCard);
-    currentCard = others.length
-      ? others[Math.floor(Math.random() * others.length)]
-      : arr[0];
-    flipped = false;
-    renderStudy();
-  };
-}
+      <section id="settingsPage" class="page hidden">
+        <span class="eyebrow">PERSONNALISE TON ESPACE</span>
+        <h2 class="section-title">Paramètres</h2>
+        <div class="settings-card">
+          <h3>🎨 Apparence</h3>
+          <p>Choisis la couleur principale de ton application.</p>
+          <div class="theme-options">
+            <button style="--swatch:#9274d8" onclick="setTheme('#9274d8','#eee8ff')" aria-label="Violet"></button>
+            <button style="--swatch:#df83ad" onclick="setTheme('#df83ad','#fceaf2')" aria-label="Rose"></button>
+            <button style="--swatch:#65a99a" onclick="setTheme('#65a99a','#e5f5f0')" aria-label="Vert"></button>
+            <button style="--swatch:#6398d6" onclick="setTheme('#6398d6','#e8f1fc')" aria-label="Bleu"></button>
+            <button style="--swatch:#df9a58" onclick="setTheme('#df9a58','#fff0df')" aria-label="Orange"></button>
+          </div>
+          <label class="custom-color">Ou choisis ta propre couleur <input id="customColor" type="color" value="#9274d8" onchange="customTheme(this.value)"></label>
+        </div>
+        <div class="settings-card">
+          <h3>🔥 Progression</h3>
+          <p>Ta série augmente lorsque tu consultes un cours chaque jour.</p>
+          <strong id="settingsStreak">0 jour</strong>
+        </div>
+        <div class="settings-card">
+          <h3>💾 Tes données</h3>
+          <p>Tes cours sont enregistrés dans le navigateur de cet appareil.</p>
+          <button class="secondary-btn" onclick="exportCourses()">Exporter mes cours</button>
+        </div>
+      </section>
 
-function renderQuiz() {
-  const f = $("quizSubject").value || "all";
-  const arr = cards.filter(c => f === "all" || c.subject === f);
-  if (arr.length < 2) {
-    $("quizArea").innerHTML = '<div class="empty">Il te faut au moins 2 fiches pour lancer un quiz.</div>';
-    return;
-  }
-  if (!quizCard || !arr.includes(quizCard) || quizLocked) {
-    quizCard = arr[Math.floor(Math.random() * arr.length)];
-    quizLocked = false;
-  }
-  // Show content, guess the title
-  const wrong = arr.filter(c => c !== quizCard).sort(() => Math.random() - .5).slice(0, 3);
-  const opts = [quizCard, ...wrong].sort(() => Math.random() - .5);
-  $("quizArea").innerHTML = `
-    <div class="studybox" style="min-height:140px">
-      <div class="label">Quel est le titre de ce cours ?</div>
-      <div class="content" style="max-height:160px;margin-top:10px">${esc(quizCard.content.slice(0, 280))}${quizCard.content.length > 280 ? "…" : ""}</div>
-    </div>
-    <div style="margin-top:12px">
-      ${opts.map((o, i) => `<button class="quizopt" data-opt="${i}">${esc(o.title)}</button>`).join("")}
-    </div>
-    <div id="quizFeedback" style="font-weight:750;margin:12px 0;min-height:24px"></div>
-    <button class="btn full" id="quizNext" style="display:none">Question suivante →</button>`;
-  document.querySelectorAll("[data-opt]").forEach((b, i) => b.onclick = () => {
-    if (quizLocked) return;
-    quizLocked = true;
-    const correct = opts[i] === quizCard;
-    $("quizFeedback").textContent = correct
-      ? "✅ Exact !"
-      : "↗ Pas tout à fait. C’était : " + quizCard.title;
-    $("quizFeedback").style.color = correct ? "var(--green)" : "var(--red)";
-    document.querySelectorAll("[data-opt]").forEach((x, j) => {
-      x.disabled = true;
-      if (opts[j] === quizCard) x.classList.add("correct");
-      else if (j === i && !correct) x.classList.add("wrong");
-    });
-    $("quizNext").style.display = "block";
-    if (correct) {
-      seenToday++;
-      saveSeen(seenToday);
-      recordStudyActivity();
-      updateStats();
-    }
-  });
-  $("quizNext").onclick = () => {
-    quizCard = null;
-    renderQuiz();
-  };
-}
+      <section id="readerPage" class="page hidden">
+        <button class="text-btn back-btn" onclick="showPage('courses')">← Retour aux cours</button>
+        <article id="courseReader" class="reader-card"></article>
+      </section>
+    </main>
+  </div>
 
-["studySubject", "quizSubject"].forEach(id => {
-  $(id).onchange = () => {
-    currentCard = null;
-    quizCard = null;
-    renderStudy();
-    renderQuiz();
-  };
-});
-
-// AI
-$("askAI").onclick = async () => {
-  const request = $("request").value.trim();
-  if (!request) {
-    alert("Écris d'abord ce que tu veux réviser.");
-    return;
-  }
-  const subjectList = subjects.map(s => s.name).join(", ");
-  const prompt = `Crée des fiches de cours pour l'application Révi'Go.
-Sujet demandé : ${request}
-
-Réponds UNIQUEMENT avec un tableau JSON valide, sans markdown, de 5 à 12 objets ayant exactement ces champs :
-- subject (choisir parmi : ${subjectList})
-- title (titre court de la notion / leçon)
-- content (résumé clair du cours, niveau collège, formules et points clés inclus)
-
-Niveau collège, réponses fiables et bien structurées.`;
-  try {
-    await navigator.clipboard.writeText(prompt);
-    alert("Demande copiée ! Colle-la dans ChatGPT. Ensuite copie le tableau JSON et colle-le dans la zone d'import.");
-  } catch (e) {
-    promptFallback(prompt);
-  }
-  window.open("https://chatgpt.com/", "_blank");
-};
-
-function promptFallback(t) {
-  const w = window.open("", "_blank");
-  if (w) {
-    w.document.write("<textarea style='width:95%;height:90%'></textarea>");
-    w.document.querySelector("textarea").value = t;
-  }
-}
-
-$("importBtn").onclick = () => {
-  try {
-    let raw = $("jsonImport").value.trim()
-      .replace(/^```(?:json)?/i, "")
-      .replace(/```$/, "")
-      .trim();
-    const data = JSON.parse(raw);
-    if (!Array.isArray(data)) throw Error();
-    let added = 0;
-    data.forEach(c => {
-      const subject = subjects.some(s => s.name === c.subject) ? c.subject : "Autres";
-      const title = c.title || c.question;
-      const content = c.content || c.answer;
-      if (title && content) {
-        cards.unshift({subject, title: String(title), content: String(content)});
-        added++;
-      }
-    });
-    if (!added) throw Error();
-    $("jsonImport").value = "";
-    save();
-    alert(`${added} fiche(s) ajoutée(s) !`);
-    switchTab("cards");
-  } catch (e) {
-    alert("Le JSON ne semble pas valide. Demande à ChatGPT de renvoyer uniquement un tableau JSON avec subject, title et content.");
-  }
-};
-
-// Theme
-function applyTheme(theme) {
-  document.documentElement.style.setProperty("--primary", theme.primary);
-  document.documentElement.style.setProperty("--primary-soft", theme.soft);
-  document.documentElement.style.setProperty("--primary-dark", theme.dark);
-  $("themeMeta").setAttribute("content", theme.primary);
-  localStorage.setItem(KEY_THEME, JSON.stringify(theme));
-}
-
-function loadTheme() {
-  try {
-    const t = JSON.parse(localStorage.getItem(KEY_THEME));
-    if (t && t.primary) return t;
-  } catch {}
-  return THEMES[0];
-}
-
-function renderColorGrid() {
-  const current = loadTheme();
-  $("colorGrid").innerHTML = THEMES.map((t, i) =>
-    `<button class="color-swatch ${t.primary === current.primary ? "active" : ""}"
-      style="background:${t.primary}" data-i="${i}" title="${t.name}"></button>`
-  ).join("");
-  document.querySelectorAll(".color-swatch").forEach(b => {
-    b.onclick = () => {
-      applyTheme(THEMES[+b.dataset.i]);
-      renderColorGrid();
-    };
-  });
-}
-
-$("settingsBtn").onclick = () => {
-  renderColorGrid();
-  $("settingsModal").classList.add("open");
-};
-$("closeSettings").onclick = () => $("settingsModal").classList.remove("open");
-
-$("exportBtn").onclick = () => {
-  const blob = new Blob([JSON.stringify(cards, null, 2)], {type: "application/json"});
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = "revigo-fiches.json";
-  a.click();
-  URL.revokeObjectURL(a.href);
-};
-
-$("resetStreak").onclick = () => {
-  if (confirm("Réinitialiser ton streak à 0 ?")) {
-    saveStreak({count: 0, lastDate: null});
-    updateStats();
-    renderStreakBanner();
-  }
-};
-
-$("clearAll").onclick = () => {
-  if (confirm("Supprimer TOUTES les fiches ? Cette action est irréversible.")) {
-    cards = [];
-    save();
-  }
-};
-
-// PWA install
-window.addEventListener("beforeinstallprompt", e => {
-  e.preventDefault();
-  deferredPrompt = e;
-  $("installBtn").style.display = "grid";
-});
-$("installBtn").onclick = async () => {
-  if (deferredPrompt) {
-    deferredPrompt.prompt();
-    await deferredPrompt.userChoice;
-    deferredPrompt = null;
-    $("installBtn").style.display = "none";
-  } else {
-    alert("Dans Chrome : menu ⋮ puis « Ajouter à l'écran d'accueil ».");
-  }
-};
-
-// Init
-selectSetup();
-applyTheme(loadTheme());
-render();
-updateStats();
-renderStreakBanner();
-
-if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
-  navigator.serviceWorker.register("./sw.js").catch(() => {});
-}
-</script>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="script.js"></script>
 </body>
 </html>
