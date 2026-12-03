@@ -4,1229 +4,420 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Révi'Go</title>
-
+<title>Révi'Go | Mon espace de révision</title>
 <style>
-:root {
-  --primary: #7557e8;
-  --bg: #f5f4fa;
-  --surface: #ffffff;
-  --text: #25243a;
-  --muted: #89889b;
-  --border: #eceaf3;
+:root{
+ --primary:#7657e8;--primary-soft:#eeeaff;--bg:#f6f5fb;
+ --surface:#fff;--surface2:#f9f8fd;--text:#25243a;
+ --muted:#89879d;--border:#eceaf3;--shadow:0 12px 35px #2920440b;
+ --radius:20px;--font-size:15px;
+ --important:#d83d48;--example:#23834d;--formula:#356acb;--remember:#b77916;
 }
-
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  font-family: Inter, Arial, sans-serif;
-  background: var(--bg);
-  color: var(--text);
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,Arial,sans-serif;font-size:var(--font-size);transition:.2s}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.app{min-height:100vh;display:flex}
+.sidebar{width:255px;flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);padding:26px 18px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
+.logo{font-size:29px;font-weight:950;letter-spacing:-1.5px;color:var(--primary);padding:4px 10px 32px}
+.logo span{color:var(--text)}
+.logo small{display:block;font-size:10px;letter-spacing:2px;color:var(--muted);font-weight:700;margin-top:1px}
+.nav-label{font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);font-weight:800;margin:20px 11px 10px}
+.nav{display:grid;gap:6px}
+.nav button{border:0;background:transparent;color:var(--muted);padding:13px 14px;text-align:left;border-radius:13px;font-weight:650;transition:.18s}
+.nav button:hover{background:var(--surface2);color:var(--text)}
+.nav button.active{background:var(--primary-soft);color:var(--primary)}
+.side-bottom{margin-top:auto;padding:16px;background:var(--surface2);border:1px solid var(--border);border-radius:16px}
+.side-bottom strong{display:block;font-size:13px;margin-bottom:5px}
+.side-bottom span{font-size:11px;color:var(--muted)}
+.main{width:min(1500px,100%);padding:34px 42px 60px;margin:auto;min-width:0}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:28px}
+h1{font-size:clamp(23px,3vw,31px);letter-spacing:-1px;margin:0;font-weight:850}
+h2{font-size:19px;letter-spacing:-.4px;margin:0}
+.subtitle{color:var(--muted);font-size:13px;margin-top:7px}
+.primary{border:0;border-radius:13px;padding:12px 17px;background:var(--primary);color:white;font-weight:750;box-shadow:0 5px 15px color-mix(in srgb,var(--primary) 25%,transparent);transition:.2s}
+.primary:hover{transform:translateY(-2px);filter:brightness(1.05)}
+.secondary{border:1px solid var(--border);background:var(--surface);color:var(--text);padding:11px 15px;border-radius:12px;font-weight:650}
+.danger{border:1px solid #f4d5d8;background:#fff0f1;color:#c53240;padding:11px 15px;border-radius:12px;font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:25px 0 34px}
+.stat,.panel,.course,.welcome{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}
+.stat{padding:21px 23px;position:relative;overflow:hidden}
+.stat:after{content:"";position:absolute;width:75px;height:75px;border-radius:50%;right:-20px;top:-25px;background:var(--primary-soft)}
+.stat small{color:var(--muted);font-weight:650}
+.stat strong{display:block;font-size:30px;margin-top:10px;letter-spacing:-1px}
+.welcome{padding:27px;background:linear-gradient(120deg,var(--surface),var(--primary-soft));display:flex;justify-content:space-between;align-items:center;gap:20px}
+.welcome p{color:var(--muted);margin:8px 0 0;font-size:14px}
+.welcome-icon{font-size:48px}
+.section-title{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:30px 0 17px}
+.search{width:100%;max-width:390px;padding:13px 15px;border:1px solid var(--border);border-radius:13px;background:var(--surface);color:var(--text);outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--primary)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 13%,transparent)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:17px 0 20px}
+.filter{border:1px solid var(--border);background:var(--surface);color:var(--muted);padding:9px 14px;border-radius:30px;font-size:12px;font-weight:700}
+.filter.active{background:var(--primary);border-color:var(--primary);color:white}
+.courses{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:17px}
+.course{padding:19px;cursor:pointer;transition:.2s;min-width:0}
+.course:hover{transform:translateY(-4px);border-color:var(--primary)}
+.course-icon{width:47px;height:47px;border-radius:15px;background:var(--primary-soft);display:grid;place-items:center;font-size:23px;margin-bottom:15px}
+.tag{display:inline-block;background:var(--primary-soft);color:var(--primary);font-size:10px;font-weight:800;padding:6px 10px;border-radius:30px}
+.course h3{font-size:16px;margin:12px 0 7px;letter-spacing:-.3px}
+.course p{font-size:12px;line-height:1.6;color:var(--muted);min-height:38px;margin:0 0 13px}
+.course-foot{font-size:11px;color:var(--muted);display:flex;justify-content:space-between}
+.page{display:none}.page.active{display:block}
+.panel{padding:24px;margin-bottom:17px}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.field{margin:16px 0}
+.field label{display:block;font-size:12px;font-weight:800;margin-bottom:8px}
+.field input:not([type=color]):not([type=file]),.field textarea,.field select{width:100%;padding:12px 13px;border:1px solid var(--border);border-radius:11px;background:var(--surface2);color:var(--text);outline:none}
+.field textarea{min-height:240px;resize:vertical;line-height:1.7}
+.field small{display:block;color:var(--muted);font-size:11px;margin-top:7px;line-height:1.5}
+.two-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.toolbar{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
+.tool{border:1px solid var(--border);background:var(--surface2);color:var(--text);padding:8px 11px;border-radius:9px;font-size:12px;font-weight:700}
+.tool:hover{border-color:var(--primary);color:var(--primary)}
+.editor-help{background:var(--surface2);border:1px dashed var(--border);border-radius:12px;padding:13px;font-size:11px;line-height:1.8;color:var(--muted)}
+.editor-help code{background:var(--primary-soft);color:var(--primary);padding:2px 5px;border-radius:4px}
+.preview{border:1px solid var(--border);background:var(--surface2);border-radius:14px;padding:18px;min-height:90px}
+.course-content{line-height:1.85;overflow-wrap:anywhere}
+.course-content h2{font-size:22px;margin:22px 0 9px}
+.course-content h3{font-size:17px;margin:18px 0 7px}
+.course-content p{margin:9px 0}
+.course-content ul{padding-left:23px}
+.course-content img{max-width:100%;height:auto;border-radius:15px;margin:12px 0;display:block}
+.callout{padding:14px 16px;border-radius:12px;margin:14px 0;border-left:4px solid;line-height:1.7}
+.callout b{display:block;margin-bottom:4px;font-size:11px;text-transform:uppercase;letter-spacing:.7px}
+.callout.important{background:#fff0f0;color:#a52c37;border-color:var(--important)}
+.callout.example{background:#eaf8ef;color:#176b3c;border-color:var(--example)}
+.callout.formula{background:#edf3ff;color:#2857a5;border-color:var(--formula)}
+.callout.remember{background:#fff6e6;color:#88590c;border-color:var(--remember)}
+.custom-color{font-weight:700}
+.course-hero{width:100%;max-height:300px;object-fit:cover;border-radius:16px;margin:18px 0}
+.detail-title{font-size:30px;letter-spacing:-1px;margin:13px 0 5px}
+.detail-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:24px}
+.empty{grid-column:1/-1;text-align:center;padding:45px 20px;color:var(--muted);background:var(--surface);border:1px dashed var(--border);border-radius:17px}
+.setting-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.color-field{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid var(--border);border-radius:12px;margin:9px 0}
+.color-field label{font-size:12px;font-weight:700}
+input[type=color]{width:43px;height:34px;border:0;background:transparent;padding:0;cursor:pointer}
+.switch-row{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:13px 0;border-bottom:1px solid var(--border);font-size:13px;font-weight:650}
+.switch-row input{accent-color:var(--primary);width:18px;height:18px}
+.back{border:0;background:transparent;color:var(--primary);font-weight:750;padding:8px 0;margin-bottom:15px}
+hr{border:0;border-top:1px solid var(--border);margin:22px 0}
+.toast{position:fixed;bottom:22px;right:22px;background:#242238;color:white;padding:13px 18px;border-radius:12px;box-shadow:var(--shadow);z-index:20;opacity:0;transform:translateY(10px);pointer-events:none;transition:.25s;font-size:13px}
+.toast.show{opacity:1;transform:translateY(0)}
+@media(max-width:850px){.sidebar{width:215px}.main{padding:25px 22px}}
+@media(max-width:650px){
+ .app{display:block}.sidebar{position:relative;width:100%;height:auto;padding:13px 14px;border-right:0;border-bottom:1px solid var(--border)}
+ .logo{padding:0 5px 12px;font-size:24px}.logo small{display:none}
+ .nav-label,.side-bottom{display:none}.nav{display:flex;overflow-x:auto;gap:5px}
+ .nav button{white-space:nowrap;padding:10px 12px;font-size:12px}
+ .main{padding:22px 14px 45px}.stats{gap:9px}.stat{padding:14px}.stat strong{font-size:23px}.stat small{font-size:10px}
+ .welcome{padding:20px}.welcome-icon{font-size:34px}.topbar{align-items:flex-start}.topbar .primary{font-size:11px;padding:10px}
+ .two-cols,.setting-grid{grid-template-columns:1fr}.courses{grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:10px}
+ .course{padding:14px}.course h3{font-size:14px}.course p{font-size:11px}
+ .panel{padding:17px}.search{max-width:none}.detail-title{font-size:25px}
 }
-
-button, input, textarea, select {
-  font: inherit;
+body.dark{
+ --bg:#171622;--surface:#222130;--surface2:#292738;--text:#f2f0fb;--muted:#aaa6bd;--border:#383548;
+ --primary-soft:#352d54;--shadow:0 12px 35px #0003;
 }
-
-.app {
-  display: flex;
-  min-height: 100vh;
-}
-
-.sidebar {
-  width: 245px;
-  background: var(--surface);
-  padding: 28px 18px;
-  border-right: 1px solid var(--border);
-  flex-shrink: 0;
-}
-
-.logo {
-  font-size: 27px;
-  font-weight: 900;
-  color: var(--primary);
-  margin: 0 0 38px 10px;
-}
-
-.logo span { color: var(--text); }
-
-.nav-title {
-  color: var(--muted);
-  font-size: 11px;
-  font-weight: bold;
-  margin: 25px 10px 12px;
-  text-transform: uppercase;
-}
-
-.nav {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-}
-
-.nav button {
-  border: none;
-  background: transparent;
-  padding: 13px;
-  text-align: left;
-  border-radius: 12px;
-  cursor: pointer;
-  color: var(--muted);
-  font-weight: 600;
-}
-
-.nav button.active,
-.nav button:hover {
-  background: color-mix(in srgb, var(--primary) 12%, white);
-  color: var(--primary);
-}
-
-.main {
-  flex: 1;
-  padding: 35px;
-  min-width: 0;
-  max-width: 1500px;
-}
-
-.topbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 15px;
-  margin-bottom: 35px;
-}
-
-.topbar h1 {
-  margin: 0;
-  font-size: 27px;
-}
-
-.subtitle {
-  color: var(--muted);
-  margin-top: 7px;
-  font-size: 14px;
-}
-
-.primary {
-  background: var(--primary);
-  color: white;
-  border: none;
-  border-radius: 12px;
-  padding: 13px 19px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.primary:hover { opacity: .88; }
-
-.stats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 17px;
-  margin-bottom: 30px;
-}
-
-.stat, .panel, .course {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 17px;
-}
-
-.stat { padding: 22px; }
-
-.stat small { color: var(--muted); }
-
-.stat strong {
-  display: block;
-  font-size: 29px;
-  margin-top: 10px;
-}
-
-.section-title {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin: 30px 0 17px;
-}
-
-.section-title h2 { font-size: 19px; }
-
-.search {
-  width: 100%;
-  max-width: 350px;
-  padding: 13px 15px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--surface);
-  outline: none;
-  color: var(--text);
-}
-
-.search:focus, input:focus, textarea:focus {
-  border-color: var(--primary);
-}
-
-.subjects {
-  display: flex;
-  gap: 9px;
-  flex-wrap: wrap;
-  margin-bottom: 20px;
-}
-
-.subject {
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--muted);
-  padding: 10px 15px;
-  border-radius: 30px;
-  cursor: pointer;
-}
-
-.subject.active {
-  background: var(--primary);
-  color: white;
-  border-color: var(--primary);
-}
-
-.courses {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
-  gap: 17px;
-}
-
-.course {
-  padding: 20px;
-  cursor: pointer;
-  transition: .2s;
-}
-
-.course:hover {
-  transform: translateY(-3px);
-  border-color: var(--primary);
-}
-
-.course-icon {
-  width: 46px;
-  height: 46px;
-  background: color-mix(in srgb, var(--primary) 13%, white);
-  display: grid;
-  place-items: center;
-  border-radius: 13px;
-  font-size: 23px;
-  margin-bottom: 15px;
-}
-
-.course h3 { margin: 0 0 9px; }
-
-.course p {
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.5;
-}
-
-.tag {
-  display: inline-block;
-  color: var(--primary);
-  background: color-mix(in srgb, var(--primary) 10%, white);
-  padding: 6px 10px;
-  border-radius: 20px;
-  font-size: 11px;
-  font-weight: bold;
-}
-
-.page { display: none; }
-.page.active { display: block; }
-
-.panel { padding: 25px; margin-bottom: 20px; }
-
-.panel h2 { margin-top: 0; }
-
-.field {
-  margin: 17px 0;
-}
-
-.field label {
-  display: block;
-  font-weight: 600;
-  font-size: 13px;
-  margin-bottom: 8px;
-}
-
-.field input, .field textarea, .field select {
-  width: 100%;
-  border: 1px solid var(--border);
-  border-radius: 11px;
-  padding: 13px;
-  background: var(--surface);
-  color: var(--text);
-  outline: none;
-}
-
-.field textarea {
-  min-height: 180px;
-  resize: vertical;
-  line-height: 1.6;
-}
-
-.course-content {
-  line-height: 1.8;
-  white-space: pre-wrap;
-  color: var(--text);
-}
-
-.back {
-  border: none;
-  background: transparent;
-  color: var(--primary);
-  cursor: pointer;
-  font-weight: bold;
-  margin-bottom: 20px;
-}
-
-.empty {
-  color: var(--muted);
-  padding: 30px;
-  text-align: center;
-  background: var(--surface);
-  border-radius: 15px;
-  grid-column: 1 / -1;
-}
-
-.actions {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-top: 20px;
-}
-
-.danger {
-  border: none;
-  background: #ffe8e8;
-  color: #d94343;
-  padding: 12px 16px;
-  border-radius: 11px;
-  cursor: pointer;
-}
-
-@media(max-width: 750px) {
-  .app { display: block; }
-  .sidebar {
-    width: 100%;
-    padding: 15px;
-    border-right: 0;
-    border-bottom: 1px solid var(--border);
-  }
-  .logo { margin: 0 0 15px; }
-  .nav {
-    flex-direction: row;
-    overflow-x: auto;
-  }
-  .nav button { white-space: nowrap; }
-  .nav-title { display: none; }
-  .main { padding: 20px 15px; }
-  .stats { grid-template-columns: 1fr; }
-  .topbar { align-items: flex-start; }
-  .topbar h1 { font-size: 22px; }
-}
+body.dark .callout.important{background:#42282e;color:#ffc1c5}
+body.dark .callout.example{background:#203c30;color:#b9f1ce}
+body.dark .callout.formula{background:#253652;color:#c3d6ff}
+body.dark .callout.remember{background:#443722;color:#ffdfa0}
+body.dark .danger{background:#45272c;border-color:#694047;color:#ffb8bf}
+body.dark .welcome{background:linear-gradient(120deg,var(--surface),var(--primary-soft))}
 </style>
 </head>
-
 <body>
 <div class="app">
-
 <aside class="sidebar">
-  <div class="logo">Révi'<span>Go</span></div>
-
-  <div class="nav-title">Menu principal</div>
-  <div class="nav">
-    <button class="active" onclick="showPage('home',this)">🏠 Accueil</button>
-    <button onclick="showPage('courses',this)">📚 Mes cours</button>
-    <button onclick="showPage('add',this)">➕ Créer une fiche</button>
-    <button onclick="showPage('settings',this)">⚙️ Paramètres</button>
-  </div>
+ <div class="logo">Révi'<span>Go</span><small>APPRENDRE • COMPRENDRE • RÉUSSIR</small></div>
+ <div class="nav-label">Espace de travail</div>
+ <nav class="nav">
+  <button class="active" data-page="home">⌂ &nbsp;Accueil</button>
+  <button data-page="courses">▤ &nbsp;Mes cours</button>
+  <button data-page="editor">＋ &nbsp;Créer une fiche</button>
+  <button data-page="settings">⚙ &nbsp;Paramètres</button>
+ </nav>
+ <div class="side-bottom"><strong>✦ Chaque jour compte</strong><span>Un petit effort aujourd'hui, un grand progrès demain.</span></div>
 </aside>
-
 <main class="main">
-
 <section class="page active" id="home">
-  <div class="topbar">
-    <div>
-      <h1>Bonjour ! 👋</h1>
-      <div class="subtitle">Prêt à progresser dans tes révisions ?</div>
-    </div>
-    <button class="primary" onclick="showPage('add')">+ Nouvelle fiche</button>
-  </div>
-
-  <div class="stats">
-    <div class="stat">
-      <small>📚 Total des fiches</small>
-      <strong id="total">0</strong>
-    </div>
-    <div class="stat">
-      <small>📖 Matières</small>
-      <strong id="subjectsCount">0</strong>
-    </div>
-    <div class="stat">
-      <small>⭐ Ton espace</small>
-      <strong>Révi'Go</strong>
-    </div>
-  </div>
-
-  <div class="section-title">
-    <h2>Mes dernières fiches</h2>
-  </div>
-  <div class="courses" id="recentCourses"></div>
+ <div class="welcome">
+  <div><h1>Ton espace de révision ✨</h1><p>Organise tes cours, comprends les notions et progresse à ton rythme.</p></div>
+  <div class="welcome-icon">📚</div>
+ </div>
+ <div class="stats">
+  <div class="stat"><small>📚 Fiches enregistrées</small><strong id="total">0</strong></div>
+  <div class="stat"><small>📖 Matières étudiées</small><strong id="subjectCount">0</strong></div>
+  <div class="stat"><small>✍️ Tes cours</small><strong id="customCount">0</strong></div>
+ </div>
+ <div class="section-title"><h2>Reprendre mes révisions</h2><button class="secondary" onclick="go('courses')">Tout voir →</button></div>
+ <div class="courses" id="recent"></div>
 </section>
 
 <section class="page" id="courses">
-  <div class="topbar">
-    <div>
-      <h1>Mes cours 📚</h1>
-      <div class="subtitle">Retrouve tous tes résumés de cours.</div>
-    </div>
-    <button class="primary" onclick="showPage('add')">+ Ajouter</button>
-  </div>
-
-  <input class="search" id="search" placeholder="🔎 Rechercher un cours..." oninput="renderCourses()">
-
-  <div class="section-title"><h2>Filtrer par matière</h2></div>
-  <div class="subjects" id="filters"></div>
-
-  <div class="courses" id="allCourses"></div>
+ <div class="topbar"><div><h1>Mes cours 📚</h1><div class="subtitle">Tous tes résumés réunis au même endroit.</div></div><button class="primary" onclick="newCourse()">＋ Nouvelle fiche</button></div>
+ <input class="search" id="search" placeholder="⌕ Rechercher un cours, une matière...">
+ <div class="filters" id="filters"></div>
+ <div class="courses" id="allCourses"></div>
 </section>
 
-<section class="page" id="add">
-  <div class="topbar">
-    <div>
-      <h1>Créer une fiche ✨</h1>
-      <div class="subtitle">Ajoute un nouveau résumé de cours.</div>
-    </div>
-  </div>
-
+<section class="page" id="editor">
+ <div class="topbar"><div><h1 id="editorTitle">Créer une fiche ✨</h1><div class="subtitle">Construis un cours clair, illustré et facile à retenir.</div></div></div>
+ <form id="courseForm">
   <div class="panel">
-    <form onsubmit="saveCourse(event)">
-      <div class="field">
-        <label>Titre du cours</label>
-        <input id="title" placeholder="Ex : Le théorème de Pythagore" required>
-      </div>
-
-      <div class="field">
-        <label>Matière</label>
-        <select id="subject">
-          <option>Mathématiques</option>
-          <option>Français</option>
-          <option>Histoire-Géographie</option>
-          <option>SVT</option>
-          <option>Physique-Chimie</option>
-          <option>Anglais</option>
-          <option>Technologie</option>
-          <option>Autre</option>
-        </select>
-      </div>
-
-      <div class="field">
-        <label>Niveau</label>
-        <select id="level">
-          <option>6ème</option>
-          <option>5ème</option>
-          <option>4ème</option>
-          <option selected>3ème</option>
-          <option>Seconde</option>
-          <option>Première</option>
-          <option>Terminale</option>
-        </select>
-      </div>
-
-      <div class="field">
-        <label>Résumé du cours</label>
-        <textarea id="content" placeholder="Écris ici ton cours, les définitions, les formules et les exemples..." required></textarea>
-      </div>
-
-      <button class="primary" type="submit">Enregistrer la fiche</button>
-    </form>
+   <div class="panel-head"><h2>① Informations du cours</h2></div>
+   <div class="field"><label for="title">Titre de la fiche</label><input id="title" required maxlength="100" placeholder="Ex : Le théorème de Pythagore"></div>
+   <div class="two-cols">
+    <div class="field"><label for="subject">Matière</label><select id="subject">
+     <option>Mathématiques</option><option>Français</option><option>Histoire-Géographie</option><option>SVT</option><option>Physique-Chimie</option><option>Anglais</option><option>Technologie</option><option>Autre</option>
+    </select></div>
+    <div class="field"><label for="level">Niveau</label><select id="level"><option>6ème</option><option>5ème</option><option>4ème</option><option selected>3ème</option><option>Seconde</option><option>Première</option><option>Terminale</option></select></div>
+   </div>
+   <div class="field"><label for="imageUrl">Image de couverture (facultatif)</label><input id="imageUrl" placeholder="https://exemple.com/image.jpg"><small>Tu peux coller le lien d'une image ou importer une image depuis ton appareil.</small></div>
+   <div class="field"><label for="imageFile">Importer une image</label><input id="imageFile" type="file" accept="image/*"><small>L'image sera enregistrée dans ta fiche. Évite les images trop volumineuses.</small></div>
+   <img id="imagePreview" style="display:none;max-width:100%;max-height:180px;border-radius:12px;object-fit:cover" alt="Aperçu de l'image">
   </div>
+  <div class="panel">
+   <div class="panel-head"><h2>② Contenu de ton cours</h2><button type="button" class="secondary" onclick="togglePreview()">👁 Aperçu</button></div>
+   <div class="toolbar">
+    <button type="button" class="tool" onclick="insertText('# Titre\n')">T Titre</button>
+    <button type="button" class="tool" onclick="insertText('## Sous-titre\n')">Sous-titre</button>
+    <button type="button" class="tool" onclick="insertText('\n[[important]]Texte important[[/important]]\n')">🔴 Important</button>
+    <button type="button" class="tool" onclick="insertText('\n[[example]]Ton exemple ici[[/example]]\n')">🟢 Exemple</button>
+    <button type="button" class="tool" onclick="insertText('\n[[formula]]Ta formule ici[[/formula]]\n')">🔵 Formule</button>
+    <button type="button" class="tool" onclick="insertText('\n[[remember]]À retenir ici[[/remember]]\n')">🟠 À retenir</button>
+    <button type="button" class="tool" onclick="insertText('\n- Élément de liste\n')">• Liste</button>
+    <button type="button" class="tool" onclick="insertText('\n[color=#a855f7]Texte coloré[/color]\n')">🎨 Texte coloré</button>
+   </div>
+   <div class="field"><label for="content">Ton résumé</label><textarea id="content" required placeholder="# Le titre du cours&#10;&#10;Écris ici ton cours...&#10;&#10;[[important]]La règle à connaître absolument ![[/important]]&#10;&#10;[[example]]Un exemple pour comprendre.[[/example]]"></textarea></div>
+   <div class="editor-help">
+    <b>Petite légende pour mettre en forme ton cours :</b><br>
+    <code># Titre</code> pour un grand titre · <code>## Sous-titre</code> pour un sous-titre<br>
+    <code>[[important]]...[[/important]]</code> pour une information importante<br>
+    <code>[[example]]...[[/example]]</code> pour un exemple · <code>[[formula]]...[[/formula]]</code> pour une formule<br>
+    <code>[[remember]]...[[/remember]]</code> pour un rappel · <code>- texte</code> pour une liste<br>
+    <code>[color=#ff0000]texte[/color]</code> pour choisir la couleur d'un texte.<br>
+    Pour ajouter une image dans le cours, écris <code>![Description](URL_IMAGE)</code>.
+   </div>
+   <div id="previewWrap" style="display:none;margin-top:18px"><h3>Aperçu de ta fiche</h3><div class="preview course-content" id="editorPreview"></div></div>
+  </div>
+  <div class="detail-actions"><button class="primary" type="submit">💾 Enregistrer la fiche</button><button type="button" class="secondary" onclick="cancelEdit()">Annuler</button></div>
+ </form>
 </section>
 
 <section class="page" id="settings">
-  <div class="topbar">
-    <div>
-      <h1>Paramètres ⚙️</h1>
-      <div class="subtitle">Personnalise ton expérience Révi'Go.</div>
-    </div>
+ <div class="topbar"><div><h1>Personnalisation ⚙️</h1><div class="subtitle">Fais de Révi'Go un espace qui te ressemble.</div></div></div>
+ <div class="panel">
+  <div class="panel-head"><h2>🎨 Apparence générale</h2></div>
+  <div class="switch-row"><span>Thème sombre</span><input type="checkbox" id="darkMode"></div>
+  <div class="color-field"><label>Couleur principale</label><input type="color" id="primaryColor" value="#7657e8"></div>
+  <div class="color-field"><label>Couleur du fond</label><input type="color" id="backgroundColor" value="#f6f5fb"></div>
+  <div class="color-field"><label>Couleur des cartes</label><input type="color" id="surfaceColor" value="#ffffff"></div>
+  <div class="field"><label for="fontSize">Taille du texte</label><select id="fontSize"><option value="14px">Petite</option><option value="15px" selected>Normale</option><option value="17px">Grande</option><option value="19px">Très grande</option></select></div>
+  <div class="field"><label for="cardStyle">Style des cartes</label><select id="cardStyle"><option value="20px">Arrondies</option><option value="12px">Légèrement arrondies</option><option value="5px">Carrées</option></select></div>
+  <button class="danger" onclick="resetSettings()">Réinitialiser l'apparence</button>
+ </div>
+ <div class="panel">
+  <div class="panel-head"><h2>🖍️ Couleurs des encadrés</h2></div>
+  <p class="subtitle">Personnalise les couleurs utilisées dans tes cours.</p>
+  <div class="color-field"><label>🔴 Important</label><input type="color" id="importantColor" value="#d83d48"></div>
+  <div class="color-field"><label>🟢 Exemple</label><input type="color" id="exampleColor" value="#23834d"></div>
+  <div class="color-field"><label>🔵 Formule</label><input type="color" id="formulaColor" value="#356acb"></div>
+  <div class="color-field"><label>🟠 À retenir</label><input type="color" id="rememberColor" value="#b77916"></div>
+ </div>
+ <div class="panel">
+  <div class="panel-head"><h2>💾 Tes données</h2></div>
+  <p class="subtitle">Tes fiches sont stockées dans le navigateur de cet appareil.</p>
+  <div class="detail-actions">
+   <button class="primary" onclick="exportData()">↓ Exporter mes fiches</button>
+   <button class="secondary" onclick="document.getElementById('importFile').click()">↑ Importer des fiches</button>
+   <input type="file" id="importFile" accept=".json,application/json" hidden>
   </div>
-
-  <div class="panel">
-    <h2>🎨 Apparence</h2>
-    <div class="field">
-      <label>Couleur principale</label>
-      <input type="color" id="colorPicker" value="#7557e8" oninput="changeColor(this.value)">
-    </div>
-    <div class="field">
-      <label>Couleur du décor</label>
-      <input type="color" id="bgPicker" value="#f5f4fa" oninput="changeBg(this.value)">
-    </div>
-    <button class="danger" onclick="resetColors()">Réinitialiser les couleurs</button>
-  </div>
-
-  <div class="panel">
-    <h2>💾 Données</h2>
-    <p>Les fiches et les préférences sont enregistrées dans ton navigateur.</p>
-    <button class="danger" onclick="exportData()">Exporter mes fiches</button>
-  </div>
+  <p class="subtitle">Astuce : exporte régulièrement tes fiches pour garder une copie de sauvegarde.</p>
+ </div>
 </section>
 
 <section class="page" id="detail">
-  <button class="back" onclick="showPage('courses')">← Retour aux cours</button>
-  <div class="panel">
-    <span class="tag" id="detailSubject"></span>
-    <h1 id="detailTitle"></h1>
-    <p class="subtitle" id="detailLevel"></p>
-    <hr style="border:0;border-top:1px solid var(--border);margin:25px 0">
-    <div class="course-content" id="detailContent"></div>
-    <div class="actions">
-      <button class="danger" id="deleteButton">Supprimer la fiche</button>
-    </div>
+ <button class="back" onclick="go('courses')">← Retour à mes cours</button>
+ <div class="panel">
+  <span class="tag" id="detailSubject"></span>
+  <h1 class="detail-title" id="detailTitle"></h1>
+  <div class="subtitle" id="detailLevel"></div>
+  <img id="detailImage" class="course-hero" style="display:none" alt="">
+  <hr>
+  <div class="course-content" id="detailContent"></div>
+  <div class="detail-actions">
+   <button class="primary" id="editButton">✏️ Modifier</button>
+   <button class="danger" id="deleteButton">Supprimer la fiche</button>
   </div>
+ </div>
 </section>
-
 </main>
 </div>
-
+<div class="toast" id="toast"></div>
 <script>
-
-const defaultCourses = [
-{
-id:1,title:"Le théorème de Pythagore",subject:"Mathématiques",level:"3ème",
-content:`LE THÉORÈME DE PYTHAGORE
-
-Dans un triangle rectangle, le carré de la longueur de l'hypoténuse est égal à la somme des carrés des deux autres côtés.
-
-FORMULE :
-AB² + AC² = BC²
-
-Exemple :
-AB = 3 cm et AC = 4 cm.
-BC² = 3² + 4²
-BC² = 9 + 16 = 25
-BC = 5 cm.
-
-À RETENIR :
-L'hypoténuse est le côté opposé à l'angle droit.`
-},
-{
-id:2,title:"Les fractions",subject:"Mathématiques",level:"3ème",
-content:`LES FRACTIONS
-
-Une fraction représente une division.
-
-Le numérateur est en haut.
-Le dénominateur est en bas.
-
-SIMPLIFIER :
-On divise le numérateur et le dénominateur par un même nombre non nul.
-
-Exemple :
-12/18 = 2/3.
-
-ADDITIONNER :
-Il faut avoir le même dénominateur.
-
-MULTIPLIER :
-On multiplie les numérateurs entre eux et les dénominateurs entre eux.
-
-DIVISER :
-On multiplie par l'inverse de la deuxième fraction.`
-},
-{
-id:3,title:"Le théorème de Thalès",subject:"Mathématiques",level:"3ème",
-content:`LE THÉORÈME DE THALÈS
-
-Thalès permet de calculer des longueurs dans une configuration de triangles emboîtés ou avec des droites parallèles.
-
-PROPRIÉTÉ :
-Dans un triangle ABC, si M appartient à [AB], N appartient à [AC] et si (MN) est parallèle à (BC), alors :
-
-AM/AB = AN/AC = MN/BC.
-
-EXEMPLE :
-AM = 3 cm, AB = 6 cm et AC = 8 cm.
-AN/8 = 3/6.
-AN = 4 cm.
-
-À RETENIR :
-Il faut vérifier le parallélisme avant d'utiliser le théorème.`
-},
-{
-id:4,title:"Les nombres relatifs",subject:"Mathématiques",level:"5ème",
-content:`LES NOMBRES RELATIFS
-
-Un nombre relatif peut être positif ou négatif.
-
-Exemples :
-+5 ; -3 ; +12 ; -8.
-
-ADDITION :
-Même signe : on additionne les distances à zéro et on garde le signe.
-Signes différents : on soustrait les distances à zéro et on garde le signe du nombre ayant la plus grande distance à zéro.
-
-MULTIPLICATION :
-Même signe : résultat positif.
-Signes différents : résultat négatif.
-
-OPPOSÉ :
-L'opposé de +7 est -7.`
-},
-{
-id:5,title:"Les puissances",subject:"Mathématiques",level:"4ème",
-content:`LES PUISSANCES
-
-Une puissance permet d'écrire plus simplement une multiplication répétée.
-
-Exemple :
-2⁴ = 2 × 2 × 2 × 2 = 16.
-
-VOCABULAIRE :
-2 est la base.
-4 est l'exposant.
-
-RÈGLES :
-10² = 100.
-10³ = 1 000.
-10⁰ = 1.
-
-Pour multiplier deux puissances de même base, on additionne les exposants :
-2³ × 2² = 2⁵.`
-},
-{
-id:6,title:"Les équations",subject:"Mathématiques",level:"3ème",
-content:`LES ÉQUATIONS
-
-Une équation est une égalité contenant une inconnue, souvent représentée par x.
-
-OBJECTIF :
-Trouver la valeur de x qui rend l'égalité vraie.
-
-EXEMPLE :
-2x + 4 = 10
-2x = 10 - 4
-2x = 6
-x = 3.
-
-VÉRIFICATION :
-2 × 3 + 4 = 10.
-
-À RETENIR :
-On effectue la même opération sur les deux membres de l'équation.`
-},
-{
-id:7,title:"La trigonométrie",subject:"Mathématiques",level:"3ème",
-content:`LA TRIGONOMÉTRIE
-
-Dans un triangle rectangle, la trigonométrie permet de calculer un angle ou une longueur.
-
-LES TROIS FORMULES :
-
-sinus = côté opposé / hypoténuse
-
-cosinus = côté adjacent / hypoténuse
-
-tangente = côté opposé / côté adjacent
-
-ASTUCE :
-SOH CAH TOA aide à mémoriser les formules.
-
-Attention : l'angle choisi détermine les côtés opposé et adjacent.`
-},
-{
-id:8,title:"Les figures de style",subject:"Français",level:"3ème",
-content:`LES FIGURES DE STYLE
-
-Une figure de style permet de rendre un texte plus expressif.
-
-LA COMPARAISON :
-Rapproche deux éléments avec un outil de comparaison.
-Exemple : Il est rapide comme l'éclair.
-
-LA MÉTAPHORE :
-Rapproche deux éléments sans outil de comparaison.
-Exemple : Cette femme est un soleil.
-
-LA PERSONNIFICATION :
-Attribue des caractéristiques humaines à un objet ou un animal.
-Exemple : Le vent murmure.
-
-L'HYPERBOLE :
-Exagère une idée.
-Exemple : Je t'ai attendu mille ans.
-
-L'ANAPHORE :
-Répète un mot ou groupe de mots au début de plusieurs phrases.`
-},
-{
-id:9,title:"Les classes grammaticales",subject:"Français",level:"3ème",
-content:`LES CLASSES GRAMMATICALES
-
-La classe grammaticale indique la nature d'un mot.
-
-NOM :
-Désigne une personne, un animal ou une chose.
-
-VERBE :
-Exprime une action ou un état.
-
-ADJECTIF :
-Donne une précision sur un nom.
-
-DÉTERMINANT :
-Accompagne un nom.
-
-PRONOM :
-Remplace un nom ou un groupe nominal.
-
-ADVERBE :
-Précise le sens d'un verbe, d'un adjectif ou d'un autre adverbe.
-
-PRÉPOSITION :
-Introduit un complément.
-
-CONJONCTION :
-Relie des mots ou des propositions.`
-},
-{
-id:10,title:"Les fonctions grammaticales",subject:"Français",level:"3ème",
-content:`LES FONCTIONS GRAMMATICALES
-
-La fonction indique le rôle d'un mot ou d'un groupe de mots dans une phrase.
-
-SUJET :
-Indique qui fait l'action ou de qui on parle.
-
-COD :
-Complément d'objet direct. Répond généralement à la question qui ? ou quoi ? après le verbe.
-
-COI :
-Complément d'objet indirect. Il est introduit par une préposition.
-
-ATTRIBUT DU SUJET :
-Donne une caractéristique au sujet après un verbe d'état.
-
-COMPLÉMENT CIRCONSTANCIEL :
-Apporte une précision sur le lieu, le temps, la manière ou la cause.`
-},
-{
-id:11,title:"Les temps de l'indicatif",subject:"Français",level:"3ème",
-content:`LES TEMPS DE L'INDICATIF
-
-PRÉSENT :
-Exprime une action actuelle, une habitude ou une vérité générale.
-
-IMPARFAIT :
-Exprime une habitude ou une description dans le passé.
-
-PASSÉ SIMPLE :
-Utilisé notamment dans les récits pour raconter des actions passées.
-
-PASSÉ COMPOSÉ :
-Formé avec être ou avoir au présent + participe passé.
-
-PLUS-QUE-PARFAIT :
-Formé avec être ou avoir à l'imparfait + participe passé.
-
-FUTUR SIMPLE :
-Exprime une action qui aura lieu plus tard.`
-},
-{
-id:12,title:"La Première Guerre mondiale",subject:"Histoire-Géographie",level:"3ème",
-content:`LA PREMIÈRE GUERRE MONDIALE (1914-1918)
-
-La Première Guerre mondiale oppose principalement les Alliés aux Empires centraux.
-
-LES DATES IMPORTANTES :
-1914 : début de la guerre.
-1916 : bataille de Verdun.
-1917 : entrée en guerre des États-Unis et révolutions russes.
-1918 : armistice du 11 novembre.
-
-LA GUERRE DES TRANCHÉES :
-Les soldats vivent dans des tranchées dans des conditions très difficiles.
-
-UNE GUERRE TOTALE :
-Les populations, les économies et les industries participent à l'effort de guerre.
-
-CONSÉQUENCES :
-La guerre provoque de nombreuses destructions et transforme profondément l'Europe.`
-},
-{
-id:13,title:"La Seconde Guerre mondiale",subject:"Histoire-Géographie",level:"3ème",
-content:`LA SECONDE GUERRE MONDIALE (1939-1945)
-
-Cette guerre oppose principalement les Alliés aux puissances de l'Axe.
-
-DATES IMPORTANTES :
-1939 : invasion de la Pologne et début de la guerre.
-1940 : défaite française et mise en place du régime de Vichy.
-1944 : débarquement en Normandie et libération de Paris.
-1945 : fin de la guerre en Europe puis en Asie.
-
-UNE GUERRE D'ANÉANTISSEMENT :
-Le conflit vise aussi les populations civiles.
-
-LE GÉNOCIDE :
-Le régime nazi organise l'extermination des Juifs d'Europe et persécute également les Tsiganes.
-
-CONSÉQUENCES :
-L'Europe est dévastée et l'ONU est créée en 1945.`
-},
-{
-id:14,title:"La guerre froide",subject:"Histoire-Géographie",level:"3ème",
-content:`LA GUERRE FROIDE (1947-1991)
-
-La guerre froide est une période de tensions entre deux grandes puissances :
-
-LES ÉTATS-UNIS :
-Ils défendent le modèle capitaliste et libéral.
-
-L'URSS :
-Elle défend le modèle communiste.
-
-LES GRANDES ÉTAPES :
-1947 : début de la guerre froide.
-1961 : construction du mur de Berlin.
-1962 : crise des missiles de Cuba.
-1989 : chute du mur de Berlin.
-1991 : disparition de l'URSS.
-
-Cette période est marquée par une rivalité politique, militaire, économique et idéologique.`
-},
-{
-id:15,title:"Les espaces urbains",subject:"Histoire-Géographie",level:"3ème",
-content:`LES ESPACES URBAINS
-
-Un espace urbain est un territoire organisé autour d'une ville.
-
-LA MÉTROPOLE :
-Grande ville qui concentre des habitants, des activités économiques et des fonctions de commandement.
-
-LA MÉTROPOLISATION :
-Concentration des populations et des activités dans les grandes villes.
-
-L'ÉTALEMENT URBAIN :
-Extension des villes vers les espaces périphériques.
-
-LES ENJEUX :
-Transports, logements, pollution, accès aux services et développement durable.`
-},
-{
-id:16,title:"La génétique",subject:"SVT",level:"3ème",
-content:`LA GÉNÉTIQUE
-
-La génétique étudie la transmission des caractères héréditaires.
-
-L'ADN :
-Molécule qui porte l'information génétique.
-
-LES CHROMOSOMES :
-Structures contenant l'ADN.
-
-LES GÈNES :
-Portions d'ADN qui participent à la détermination des caractères.
-
-LES ALLÈLES :
-Différentes versions d'un même gène.
-
-HÉRÉDITÉ :
-Les individus reçoivent une partie de leur information génétique de chacun de leurs parents.
-
-Les caractères peuvent dépendre de plusieurs gènes et aussi de l'environnement.`
-},
-{
-id:17,title:"La reproduction humaine",subject:"SVT",level:"3ème",
-content:`LA REPRODUCTION HUMAINE
-
-La reproduction humaine permet la naissance d'un nouvel individu.
-
-LES GAMÈTES :
-Les spermatozoïdes sont les cellules reproductrices masculines.
-Les ovules sont les cellules reproductrices féminines.
-
-LA FÉCONDATION :
-Rencontre et fusion d'un spermatozoïde et d'un ovule.
-
-EMBRYON :
-Après la fécondation, la cellule-œuf se divise et se développe.
-
-GROSSESSE :
-L'embryon puis le fœtus se développent dans l'utérus.
-
-La reproduction humaine est sexuée.`
-},
-{
-id:18,title:"Le système immunitaire",subject:"SVT",level:"3ème",
-content:`LE SYSTÈME IMMUNITAIRE
-
-Le système immunitaire protège l'organisme contre les agents pathogènes.
-
-LES BARRIÈRES NATURELLES :
-La peau et les muqueuses empêchent de nombreux microbes d'entrer dans l'organisme.
-
-IMMUNITÉ INNÉE :
-Réponse rapide et non spécifique, notamment grâce à l'inflammation et aux phagocytes.
-
-IMMUNITÉ ADAPTATIVE :
-Réponse spécifique faisant intervenir les lymphocytes.
-
-ANTICORPS :
-Protéines capables de reconnaître des antigènes.
-
-VACCINATION :
-Permet de préparer le système immunitaire à reconnaître certains agents pathogènes.`
-},
-{
-id:19,title:"La planète Terre",subject:"SVT",level:"3ème",
-content:`LA PLANÈTE TERRE
-
-La Terre est une planète active composée de plusieurs enveloppes.
-
-STRUCTURE :
-Croûte terrestre, manteau et noyau.
-
-TECTONIQUE DES PLAQUES :
-La lithosphère est divisée en plaques qui se déplacent lentement.
-
-PHÉNOMÈNES :
-Les mouvements des plaques sont associés aux séismes, au volcanisme et à la formation des montagnes.
-
-RISQUES :
-Les populations peuvent être exposées à des risques naturels.
-
-PRÉVENTION :
-Surveillance, information et aménagements permettent de réduire les conséquences des catastrophes.`
-},
-{
-id:20,title:"La vitesse",subject:"Physique-Chimie",level:"3ème",
-content:`LA VITESSE
-
-La vitesse correspond à la distance parcourue pendant une durée donnée.
-
-FORMULE :
-v = d / t
-
-v : vitesse
-d : distance
-t : durée
-
-EXEMPLE :
-Une voiture parcourt 100 km en 2 heures.
-
-v = 100 / 2
-v = 50 km/h.
-
-CONVERSIONS :
-Pour passer de m/s à km/h, on multiplie par 3,6.
-Pour passer de km/h à m/s, on divise par 3,6.`
-},
-{
-id:21,title:"Les circuits électriques",subject:"Physique-Chimie",level:"4ème",
-content:`LES CIRCUITS ÉLECTRIQUES
-
-Un circuit électrique permet au courant de circuler lorsqu'il est fermé.
-
-LES COMPOSANTS :
-Pile : fournit de l'énergie électrique.
-Lampe : convertit l'énergie électrique en lumière.
-Interrupteur : ouvre ou ferme le circuit.
-
-SÉRIE :
-Les dipôles sont placés les uns à la suite des autres. Le courant est le même partout dans un circuit en série.
-
-DÉRIVATION :
-Le circuit possède plusieurs branches. La tension est la même aux bornes des branches en dérivation.
-
-SÉCURITÉ :
-Ne jamais manipuler une installation électrique dangereuse.`
-},
-{
-id:22,title:"Les atomes et molécules",subject:"Physique-Chimie",level:"3ème",
-content:`LES ATOMES ET LES MOLÉCULES
-
-Un atome est une petite entité constituant la matière.
-
-STRUCTURE :
-Un noyau contenant des protons et des neutrons.
-Des électrons autour du noyau.
-
-CHARGE :
-Protons : charge positive.
-Neutrons : charge nulle.
-Électrons : charge négative.
-
-MOLÉCULE :
-Assemblage d'atomes liés entre eux.
-
-EXEMPLES :
-H₂O : eau.
-CO₂ : dioxyde de carbone.
-O₂ : dioxygène.
-
-Une formule chimique indique les types et le nombre d'atomes présents.`
-},
-{
-id:23,title:"Le prétérit",subject:"Anglais",level:"3ème",
-content:`THE PAST SIMPLE (LE PRÉTÉRIT)
-
-Le prétérit permet de raconter une action terminée dans le passé.
-
-VERBES RÉGULIERS :
-On ajoute généralement -ed au verbe.
-
-Exemple :
-I played football yesterday.
-
-VERBES IRRÉGULIERS :
-Ils ont une forme particulière à apprendre.
-
-Exemple :
-Go → went.
-See → saw.
-Have → had.
-
-NÉGATION :
-Sujet + didn't + base verbale.
-
-QUESTION :
-Did + sujet + base verbale ?
-
-REPÈRES :
-Yesterday, last week, two days ago.`
-},
-{
-id:24,title:"Le present perfect",subject:"Anglais",level:"3ème",
-content:`THE PRESENT PERFECT
-
-Le present perfect relie le passé au présent.
-
-FORMATION :
-Have ou has + participe passé.
-
-EXEMPLES :
-I have finished my homework.
-She has visited London.
-
-UTILISATIONS :
-Une expérience vécue.
-Une action passée ayant un résultat dans le présent.
-Une situation commencée dans le passé qui continue.
-
-MOTS INDICATEURS :
-Already, yet, just, ever, never, since, for.
-
-ATTENTION :
-Le present perfect ne s'utilise pas de la même façon que le prétérit.`
-},
-{
-id:25,title:"Les auxiliaires modaux",subject:"Anglais",level:"3ème",
-content:`MODAL AUXILIARIES
-
-Les auxiliaires modaux permettent d'exprimer une capacité, une obligation, une possibilité ou un conseil.
-
-CAN :
-Capacité ou possibilité.
-I can swim.
-
-MUST :
-Obligation forte.
-You must study.
-
-SHOULD :
-Conseil.
-You should sleep.
-
-MAY :
-Possibilité ou permission.
-It may rain.
-
-RÈGLE :
-Après un modal, on utilise généralement la base verbale sans to.
-
-Exemple :
-She can play tennis.`
-}
+const seed=[
+["Le théorème de Pythagore","Mathématiques","3ème","Dans un triangle rectangle, le carré de l'hypoténuse est égal à la somme des carrés des deux autres côtés.\n\n## Formule\n[[formula]]a² + b² = c²[[/formula]]\n\n[[example]]Avec des côtés de 3 cm et 4 cm : c² = 9 + 16 = 25, donc c = 5 cm.[[/example]]\n\n[[remember]]L'hypoténuse est le côté opposé à l'angle droit.[[/remember]]"],
+["Les fractions","Mathématiques","3ème","Une fraction représente une division.\n\n## Vocabulaire\nLe numérateur est en haut. Le dénominateur est en bas.\n\n## Simplifier\nOn divise le numérateur et le dénominateur par un même nombre non nul.\n\n[[example]]12/18 = 2/3.[[/example]]\n\n## Opérations\n- Addition : mettre au même dénominateur.\n- Multiplication : multiplier les numérateurs et les dénominateurs.\n- Division : multiplier par l'inverse de la deuxième fraction."],
+["Le théorème de Thalès","Mathématiques","3ème","Thalès permet de calculer des longueurs lorsque des droites sont parallèles.\n\n## Propriété\n[[formula]]AM/AB = AN/AC = MN/BC[[/formula]]\n\n[[example]]AM = 3 cm, AB = 6 cm et AC = 8 cm. AN/8 = 3/6, donc AN = 4 cm.[[/example]]\n\n[[remember]]Il faut vérifier le parallélisme avant d'utiliser le théorème.[[/remember]]"],
+["Les nombres relatifs","Mathématiques","5ème","Un nombre relatif peut être positif ou négatif.\n\nExemples : +5 ; -3 ; +12 ; -8.\n\n## Addition\n- Même signe : on additionne et on garde le signe.\n- Signes différents : on soustrait les distances à zéro.\n\n## Multiplication\n[[important]]Même signe : résultat positif. Signes différents : résultat négatif.[[/important]]"],
+["Les puissances","Mathématiques","4ème","Une puissance permet d'écrire une multiplication répétée.\n\n[[example]]2⁴ = 2 × 2 × 2 × 2 = 16.[[/example]]\n\n## Vocabulaire\n2 est la base et 4 est l'exposant.\n\n## Règles\n- 10² = 100\n- 10³ = 1 000\n- 10⁰ = 1\n\n[[formula]]aᵐ × aⁿ = aᵐ⁺ⁿ[[/formula]]"],
+["Les équations","Mathématiques","3ème","Une équation est une égalité contenant une inconnue, souvent x.\n\n## Objectif\nTrouver la valeur de x qui rend l'égalité vraie.\n\n[[example]]2x + 4 = 10, donc 2x = 6 et x = 3.[[/example]]\n\n[[remember]]On effectue la même opération sur les deux membres de l'équation.[[/remember]]"],
+["La trigonométrie","Mathématiques","3ème","Dans un triangle rectangle, la trigonométrie permet de calculer un angle ou une longueur.\n\n## Les formules\n[[formula]]sinus = opposé / hypoténuse\ncosinus = adjacent / hypoténuse\ntangente = opposé / adjacent[[/formula]]\n\n[[remember]]SOH CAH TOA aide à mémoriser les formules.[[/remember]]"],
+["Les figures de style","Français","3ème","Une figure de style rend un texte plus expressif.\n\n## Les principales figures\n- Comparaison : rapproche deux éléments avec un outil de comparaison.\n- Métaphore : rapproche deux éléments sans outil de comparaison.\n- Personnification : attribue des caractéristiques humaines.\n- Hyperbole : exagère une idée.\n- Anaphore : répète un groupe de mots au début de plusieurs phrases.\n\n[[example]]« Il est rapide comme l'éclair » est une comparaison.[[/example]]"],
+["Les classes grammaticales","Français","3ème","La classe grammaticale indique la nature d'un mot.\n\n- Nom : désigne une personne, un animal ou une chose.\n- Verbe : exprime une action ou un état.\n- Adjectif : précise un nom.\n- Déterminant : accompagne un nom.\n- Pronom : remplace un nom ou un groupe nominal.\n- Adverbe : précise le sens d'un mot.\n- Préposition : introduit un complément.\n- Conjonction : relie des mots ou propositions."],
+["Les fonctions grammaticales","Français","3ème","La fonction indique le rôle d'un mot dans une phrase.\n\n- Sujet : indique de qui ou de quoi on parle.\n- COD : complément d'objet direct.\n- COI : complément d'objet indirect.\n- Attribut du sujet : donne une caractéristique au sujet.\n- Complément circonstanciel : précise le lieu, le temps, la manière ou la cause."],
+["Les temps de l'indicatif","Français","3ème","## Les temps principaux\n- Présent : action actuelle, habitude ou vérité générale.\n- Imparfait : habitude ou description dans le passé.\n- Passé simple : action passée dans un récit.\n- Passé composé : auxiliaire au présent + participe passé.\n- Plus-que-parfait : auxiliaire à l'imparfait + participe passé.\n- Futur simple : action à venir."],
+["La Première Guerre mondiale","Histoire-Géographie","3ème","La Première Guerre mondiale se déroule de 1914 à 1918.\n\n## Dates importantes\n- 1914 : début de la guerre.\n- 1916 : bataille de Verdun.\n- 1917 : entrée en guerre des États-Unis.\n- 1918 : armistice du 11 novembre.\n\n## Une guerre totale\nLes populations, les économies et les industries participent à l'effort de guerre. Les soldats vivent dans des conditions très difficiles dans les tranchées."],
+["La Seconde Guerre mondiale","Histoire-Géographie","3ème","La Seconde Guerre mondiale se déroule de 1939 à 1945.\n\n## Dates importantes\n- 1939 : invasion de la Pologne.\n- 1940 : défaite française et régime de Vichy.\n- 1944 : débarquement en Normandie et libération de Paris.\n- 1945 : fin de la guerre.\n\n[[important]]Le régime nazi organise le génocide des Juifs d'Europe et persécute également les Tsiganes.[[/important]]"],
+["La guerre froide","Histoire-Géographie","3ème","La guerre froide (1947-1991) oppose principalement les États-Unis et l'URSS.\n\n- États-Unis : modèle capitaliste et libéral.\n- URSS : modèle communiste.\n\n## Dates importantes\n1947 : début ; 1961 : construction du mur de Berlin ; 1962 : crise de Cuba ; 1989 : chute du mur ; 1991 : disparition de l'URSS."],
+["Les espaces urbains","Histoire-Géographie","3ème","Un espace urbain est un territoire organisé autour d'une ville.\n\n- Métropole : grande ville qui concentre habitants et activités.\n- Métropolisation : concentration des populations et activités dans les grandes villes.\n- Étalement urbain : extension des villes vers les périphéries.\n\n[[remember]]Les enjeux sont les transports, les logements, la pollution et le développement durable.[[/remember]]"],
+["La génétique","SVT","3ème","La génétique étudie la transmission des caractères héréditaires.\n\n- ADN : molécule qui porte l'information génétique.\n- Chromosomes : structures contenant l'ADN.\n- Gènes : portions d'ADN.\n- Allèles : différentes versions d'un même gène.\n\nLes individus reçoivent une partie de leur information génétique de chacun de leurs parents. Les caractères peuvent aussi dépendre de l'environnement."],
+["La reproduction humaine","SVT","3ème","La reproduction humaine permet la naissance d'un nouvel individu.\n\n- Spermatozoïdes : cellules reproductrices masculines.\n- Ovules : cellules reproductrices féminines.\n- Fécondation : rencontre et fusion d'un spermatozoïde et d'un ovule.\n\nAprès la fécondation, la cellule-œuf se divise et se développe. L'embryon puis le fœtus se développent dans l'utérus."],
+["Le système immunitaire","SVT","3ème","Le système immunitaire protège l'organisme contre les agents pathogènes.\n\n- Barrières naturelles : peau et muqueuses.\n- Immunité innée : réponse rapide et non spécifique.\n- Immunité adaptative : réponse spécifique faisant intervenir les lymphocytes.\n- Anticorps : protéines capables de reconnaître des antigènes.\n\n[[remember]]La vaccination prépare le système immunitaire à reconnaître certains agents pathogènes.[[/remember]]"],
+["La planète Terre","SVT","3ème","La Terre est une planète active composée de plusieurs enveloppes : croûte, manteau et noyau.\n\n## Tectonique des plaques\nLa lithosphère est divisée en plaques qui se déplacent lentement.\n\nCes mouvements sont associés aux séismes, au volcanisme et à la formation des montagnes.\n\nLa surveillance et la prévention permettent de réduire les conséquences des risques naturels."],
+["La vitesse","Physique-Chimie","3ème","La vitesse correspond à la distance parcourue pendant une durée donnée.\n\n[[formula]]v = d / t[[/formula]]\n\nv : vitesse ; d : distance ; t : durée.\n\n[[example]]Une voiture parcourt 100 km en 2 h. Sa vitesse moyenne est 100 / 2 = 50 km/h.[[/example]]\n\nPour passer de m/s à km/h, on multiplie par 3,6. Pour passer de km/h à m/s, on divise par 3,6."],
+["Les circuits électriques","Physique-Chimie","4ème","Un circuit électrique permet au courant de circuler lorsqu'il est fermé.\n\n- Pile : fournit de l'énergie électrique.\n- Lampe : convertit l'énergie électrique en lumière.\n- Interrupteur : ouvre ou ferme le circuit.\n\nEn série, le courant est le même partout. En dérivation, la tension est la même aux bornes des branches.\n\n[[important]]Ne manipule jamais une installation électrique dangereuse.[[/important]]"],
+["Les atomes et molécules","Physique-Chimie","3ème","Un atome est une petite entité constituant la matière.\n\n## Structure\nLe noyau contient des protons et des neutrons. Des électrons se trouvent autour du noyau.\n\n- Protons : charge positive.\n- Neutrons : charge nulle.\n- Électrons : charge négative.\n\nUne molécule est un assemblage d'atomes.\n\n[[example]]H₂O : eau ; CO₂ : dioxyde de carbone ; O₂ : dioxygène.[[/example]]"],
+["Le prétérit","Anglais","3ème","The past simple permet de raconter une action terminée dans le passé.\n\n- Verbes réguliers : on ajoute généralement -ed.\n- Verbes irréguliers : leur forme doit être apprise.\n\n[[example]]I played football yesterday. Go → went. See → saw.[[/example]]\n\nNégation : sujet + didn't + base verbale. Question : Did + sujet + base verbale ?\n\nRepères : yesterday, last week, two days ago."],
+["Le present perfect","Anglais","3ème","Le present perfect relie le passé au présent.\n\n[[formula]]Have / has + participe passé[[/formula]]\n\n[[example]]I have finished my homework. She has visited London.[[/example]]\n\nIl exprime une expérience, une action passée ayant un résultat présent ou une situation commencée dans le passé qui continue.\n\nMots indicateurs : already, yet, just, ever, never, since, for."],
+["Les auxiliaires modaux","Anglais","3ème","Les auxiliaires modaux expriment une capacité, une obligation, une possibilité ou un conseil.\n\n- Can : capacité ou possibilité.\n- Must : obligation.\n- Should : conseil.\n- May : possibilité ou permission.\n\n[[important]]Après un modal, on utilise généralement la base verbale sans « to ».[[/important]]\n\n[[example]]She can play tennis.[[/example]]"]
 ];
-
-
-let courses = JSON.parse(localStorage.getItem("revigo_courses") || "null") || defaultCourses;
-let activeFilter = "Toutes";
-let currentCourse = null;
-
-const icons = {
- "Mathématiques":"📐",
- "Français":"📖",
- "Histoire-Géographie":"🌍",
- "SVT":"🧬",
- "Physique-Chimie":"🧪",
- "Anglais":"🇬🇧",
- "Technologie":"💻",
- "Autre":"📚"
-};
-
-function saveData() {
- localStorage.setItem("revigo_courses", JSON.stringify(courses));
-}
-
-function showPage(id, button) {
- document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
- document.getElementById(id).classList.add("active");
-
- if(button) {
-  document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
-  button.classList.add("active");
- }
-
- updateDashboard();
-}
-
-function card(course) {
- return `
- <article class="course" onclick="openCourse(${course.id})">
-  <div class="course-icon">${icons[course.subject] || "📚"}</div>
-  <span class="tag">${course.subject}</span>
-  <h3>${escapeHTML(course.title)}</h3>
-  <p>${escapeHTML(course.content.slice(0,100))}...</p>
-  <small style="color:var(--muted)">${escapeHTML(course.level)}</small>
- </article>`;
-}
-
-function escapeHTML(value) {
- return String(value).replace(/[&<>"']/g, c => ({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
-}
-
-function updateDashboard() {
- document.getElementById("total").textContent = courses.length;
- document.getElementById("subjectsCount").textContent =
-  new Set(courses.map(c=>c.subject)).size;
-
- document.getElementById("recentCourses").innerHTML =
-  courses.slice(-4).reverse().map(card).join("") ||
-  '<div class="empty">Aucune fiche pour le moment. Crée ta première fiche !</div>';
-}
-
-function renderCourses() {
- const query = document.getElementById("search").value.toLowerCase();
-
- const subjects = ["Toutes", ...new Set(courses.map(c=>c.subject))];
-
- document.getElementById("filters").innerHTML = subjects.map(s=>`
-  <button class="subject ${activeFilter===s?"active":""}"
-  onclick="setFilter('${escapeHTML(s)}')">${escapeHTML(s)}</button>
- `).join("");
-
- const filtered = courses.filter(c =>
-  (activeFilter==="Toutes" || c.subject===activeFilter) &&
-  (c.title.toLowerCase().includes(query) ||
-   c.content.toLowerCase().includes(query))
- );
-
- document.getElementById("allCourses").innerHTML =
-  filtered.map(card).join("") ||
-  '<div class="empty">Aucun cours trouvé.</div>';
-}
-
-function setFilter(s) {
- activeFilter = s;
- renderCourses();
-}
-
-function saveCourse(event) {
- event.preventDefault();
-
- const course = {
-  id: Date.now(),
-  title: document.getElementById("title").value.trim(),
-  subject: document.getElementById("subject").value,
-  level: document.getElementById("level").value,
-  content: document.getElementById("content").value.trim()
- };
-
- if(!course.title || !course.content) return;
-
- courses.push(course);
+const icons={"Mathématiques":"📐","Français":"📖","Histoire-Géographie":"🌍","SVT":"🧬","Physique-Chimie":"🧪","Anglais":"🇬🇧","Technologie":"💻","Autre":"📚"};
+const KEY="revigo_courses";
+let courses=[],activeFilter="Toutes",editingId=null,currentId=null,uploadedImage="";
+const $=id=>document.getElementById(id);
+function loadCourses(){
+ try{const saved=JSON.parse(localStorage.getItem(KEY));courses=Array.isArray(saved)?saved:seed.map((x,i)=>({id:i+1,title:x[0],subject:x[1],level:x[2],content:x[3],image:""}));}
+ catch{courses=seed.map((x,i)=>({id:i+1,title:x[0],subject:x[1],level:x[2],content:x[3],image:""}));}
+ courses=courses.map((c,i)=>({...c,id:c.id??Date.now()+i,image:c.image||""}));
  saveData();
- event.target.reset();
-
- showPage("courses");
- renderCourses();
 }
-
-function openCourse(id) {
- const course = courses.find(c=>c.id===id);
- if(!course) return;
-
- currentCourse = id;
-
- document.getElementById("detailTitle").textContent = course.title;
- document.getElementById("detailSubject").textContent = course.subject;
- document.getElementById("detailLevel").textContent = course.level;
- document.getElementById("detailContent").textContent = course.content;
-
- document.getElementById("deleteButton").onclick = () => {
-  if(confirm("Supprimer définitivement cette fiche ?")) {
-   courses = courses.filter(c=>c.id!==id);
-   saveData();
-   showPage("courses");
-   renderCourses();
-  }
- };
-
- showPage("detail");
+function saveData(){localStorage.setItem(KEY,JSON.stringify(courses))}
+function toast(msg){$("toast").textContent=msg;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),2400)}
+function go(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ $(id).classList.add("active");
+ document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id || (id==="detail"&&b.dataset.page==="courses")));
+ if(id==="courses")renderCourses();
+ updateDashboard();
+ window.scrollTo({top:0,behavior:"smooth"});
 }
-
-function changeColor(value) {
- document.documentElement.style.setProperty("--primary",value);
- localStorage.setItem("revigo_color",value);
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));
+function escapeHTML(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function safeUrl(url){
+ try{const u=new URL(url,location.href);return ["http:","https:","data:"].includes(u.protocol)?u.href:""}catch{return ""}
 }
-
-function changeBg(value) {
- document.documentElement.style.setProperty("--bg",value);
- localStorage.setItem("revigo_bg",value);
+function renderContent(raw){
+ let text=escapeHTML(raw||"");
+ text=text.replace(/!\[([^\]]*)\]\((https?:\/\/[^)\s]+)\)/g,(_,alt,url)=>`<img src="${safeUrl(url)}" alt="${alt}" loading="lazy">`);
+ text=text.replace(/\[color=(#[0-9a-fA-F]{3,8})\]([\s\S]*?)\[\/color\]/g,'<span class="custom-color" style="color:$1">$2</span>');
+ const blocks=[["important","IMPORTANT"],["example","EXEMPLE"],["formula","FORMULE"],["remember","À RETENIR"]];
+ blocks.forEach(([key,label])=>{const re=new RegExp("\\[\\["+key+"\\]\\]([\\s\\S]*?)\\[\\[\\/"+key+"\\]\\]","g");text=text.replace(re,`<div class="callout ${key}"><b>${label}</b>$1</div>`)});
+ const lines=text.split("\n"),out=[];let inList=false;
+ for(let line of lines){
+  if(line.startsWith("# ")){if(inList){out.push("</ul>");inList=false}out.push("<h2>"+line.slice(2)+"</h2>")}
+  else if(line.startsWith("## ")){if(inList){out.push("</ul>");inList=false}out.push("<h3>"+line.slice(3)+"</h3>")}
+  else if(line.startsWith("- ")){if(!inList){out.push("<ul>");inList=true}out.push("<li>"+line.slice(2)+"</li>")}
+  else{if(inList){out.push("</ul>");inList=false}if(line.trim())out.push("<p>"+line+"</p>")}
+ }
+ if(inList)out.push("</ul>");
+ return out.join("");
 }
-
-function resetColors() {
- changeColor("#7557e8");
- changeBg("#f5f4fa");
- document.getElementById("colorPicker").value="#7557e8";
- document.getElementById("bgPicker").value="#f5f4fa";
+function card(c){return `<article class="course" data-id="${escapeHTML(c.id)}"><div class="course-icon">${icons[c.subject]||"📚"}</div><span class="tag">${escapeHTML(c.subject)}</span><h3>${escapeHTML(c.title)}</h3><p>${escapeHTML(c.content.replace(/\[\[.*?\]\]/g,"").replace(/[#\n]/g," ").slice(0,105))}…</p><div class="course-foot"><span>${escapeHTML(c.level)}</span><span>Ouvrir →</span></div></article>`}
+function bindCards(container){container.querySelectorAll(".course").forEach(el=>el.addEventListener("click",()=>openCourse(el.dataset.id)))}
+function updateDashboard(){
+ $("total").textContent=courses.length;
+ $("subjectCount").textContent=new Set(courses.map(c=>c.subject)).size;
+ $("customCount").textContent=courses.filter(c=>Number(c.id)>25).length;
+ $("recent").innerHTML=courses.slice().reverse().slice(0,4).map(card).join("")||'<div class="empty">Aucune fiche pour le moment.</div>';
+ bindCards($("recent"));
 }
-
-function exportData() {
- const blob = new Blob([JSON.stringify(courses,null,2)],{type:"application/json"});
- const url = URL.createObjectURL(blob);
- const a = document.createElement("a");
- a.href=url;
- a.download="mes-fiches-revigo.json";
- a.click();
- URL.revokeObjectURL(url);
+function renderCourses(){
+ const q=$("search").value.toLowerCase();
+ const subjects=["Toutes",...new Set(courses.map(c=>c.subject))];
+ $("filters").innerHTML=subjects.map(s=>`<button class="filter ${s===activeFilter?"active":""}" data-filter="${escapeHTML(s)}">${escapeHTML(s)}</button>`).join("");
+ $("filters").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{activeFilter=b.dataset.filter;renderCourses()}));
+ const filtered=courses.filter(c=>(activeFilter==="Toutes"||c.subject===activeFilter)&&(c.title+" "+c.subject+" "+c.content).toLowerCase().includes(q));
+ $("allCourses").innerHTML=filtered.map(card).join("")||'<div class="empty">Aucun cours trouvé. Essaie une autre recherche !</div>';
+ bindCards($("allCourses"));
 }
-
-document.getElementById("search").addEventListener("input",renderCourses);
-
-const savedColor=localStorage.getItem("revigo_color");
-const savedBg=localStorage.getItem("revigo_bg");
-
-if(savedColor) {
- changeColor(savedColor);
- document.getElementById("colorPicker").value=savedColor;
+$("search").addEventListener("input",renderCourses);
+function newCourse(){editingId=null;uploadedImage="";$("courseForm").reset();$("editorTitle").textContent="Créer une fiche ✨";$("imagePreview").style.display="none";$("previewWrap").style.display="none";go("editor")}
+function openCourse(id){
+ const c=courses.find(x=>String(x.id)===String(id));if(!c)return;currentId=c.id;
+ $("detailTitle").textContent=c.title;$("detailSubject").textContent=c.subject;$("detailLevel").textContent=c.level;
+ $("detailContent").innerHTML=renderContent(c.content);
+ $("detailImage").style.display=c.image?"block":"none";if(c.image)$("detailImage").src=c.image;
+ $("editButton").onclick=()=>editCourse(c.id);
+ $("deleteButton").onclick=()=>{if(confirm("Supprimer définitivement cette fiche ?")){courses=courses.filter(x=>String(x.id)!==String(c.id));saveData();go("courses");toast("Fiche supprimée.")}};
+ go("detail");
 }
-if(savedBg) {
- changeBg(savedBg);
- document.getElementById("bgPicker").value=savedBg;
+function editCourse(id){
+ const c=courses.find(x=>String(x.id)===String(id));if(!c)return;
+ editingId=c.id;uploadedImage=c.image||"";
+ $("editorTitle").textContent="Modifier ma fiche ✏️";$("title").value=c.title;$("subject").value=c.subject;$("level").value=c.level;$("content").value=c.content;$("imageUrl").value=c.image||"";
+ $("imagePreview").style.display=c.image?"block":"none";if(c.image)$("imagePreview").src=c.image;
+ $("previewWrap").style.display="none";go("editor");
 }
-
-saveData();
-updateDashboard();
-renderCourses();
+function cancelEdit(){editingId=null;newCourse();go("courses")}
+$("courseForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const title=$("title").value.trim(),content=$("content").value.trim();
+ if(!title||!content)return;
+ const image=uploadedImage||safeUrl($("imageUrl").value.trim());
+ const item={id:editingId??Date.now(),title,subject:$("subject").value,level:$("level").value,content,image};
+ if(editingId!==null){const i=courses.findIndex(c=>String(c.id)===String(editingId));if(i>=0)courses[i]=item;toast("Fiche modifiée !")}
+ else{courses.push(item);toast("Nouvelle fiche enregistrée !")}
+ editingId=null;uploadedImage="";saveData();e.target.reset();$("imagePreview").style.display="none";$("previewWrap").style.display="none";go("courses");
+});
+function insertText(value){const t=$("content"),a=t.selectionStart,b=t.selectionEnd;t.setRangeText(value,a,b,"end");t.focus()}
+function togglePreview(){
+ const visible=$("previewWrap").style.display!=="none";
+ $("previewWrap").style.display=visible?"none":"block";
+ $("editorPreview").innerHTML=renderContent($("content").value);
+}
+$("content").addEventListener("input",()=>{if($("previewWrap").style.display!=="none")$("editorPreview").innerHTML=renderContent($("content").value)});
+$("imageUrl").addEventListener("input",()=>{if(!uploadedImage&&safeUrl($("imageUrl").value)){$("imagePreview").src=safeUrl($("imageUrl").value);$("imagePreview").style.display="block"}});
+$("imageFile").addEventListener("change",e=>{
+ const file=e.target.files[0];if(!file)return;
+ if(file.size>2*1024*1024){toast("Image trop lourde : choisis une image de moins de 2 Mo.");e.target.value="";return}
+ const reader=new FileReader();reader.onload=()=>{uploadedImage=reader.result;$("imagePreview").src=uploadedImage;$("imagePreview").style.display="block";$("imageUrl").value="";toast("Image ajoutée !")};reader.readAsDataURL(file);
+});
+const settingKeys=["primaryColor","backgroundColor","surfaceColor","fontSize","cardStyle","importantColor","exampleColor","formulaColor","rememberColor"];
+function applySettings(){
+ const s=JSON.parse(localStorage.getItem("revigo_settings")||"{}");
+ $("darkMode").checked=!!s.dark;
+ document.body.classList.toggle("dark",!!s.dark);
+ const map={primaryColor:"--primary",backgroundColor:"--bg",surfaceColor:"--surface",importantColor:"--important",exampleColor:"--example",formulaColor:"--formula",rememberColor:"--remember"};
+ settingKeys.forEach(k=>{const el=$(k);if(s[k])el.value=s[k];if(map[k]&&s[k])document.documentElement.style.setProperty(map[k],s[k])});
+ if(s.fontSize)document.documentElement.style.setProperty("--font-size",s.fontSize);
+ if(s.cardStyle)document.documentElement.style.setProperty("--radius",s.cardStyle);
+}
+function storeSettings(){
+ const s={dark:$("darkMode").checked};settingKeys.forEach(k=>s[k]=$(k).value);
+ localStorage.setItem("revigo_settings",JSON.stringify(s));applySettings();
+}
+settingKeys.forEach(k=>$(k).addEventListener("input",storeSettings));
+$("darkMode").addEventListener("change",storeSettings);
+function resetSettings(){if(!confirm("Réinitialiser tous les paramètres d'apparence ?"))return;localStorage.removeItem("revigo_settings");settingKeys.forEach(k=>{const defaults={primaryColor:"#7657e8",backgroundColor:"#f6f5fb",surfaceColor:"#ffffff",fontSize:"15px",cardStyle:"20px",importantColor:"#d83d48",exampleColor:"#23834d",formulaColor:"#356acb",rememberColor:"#b77916"};$(k).value=defaults[k]});$("darkMode").checked=false;applySettings();storeSettings();toast("Apparence réinitialisée.")}
+function exportData(){
+ const blob=new Blob([JSON.stringify({app:"ReviGo",version:2,courses},null,2)],{type:"application/json"});
+ const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="mes-fiches-revigo.json";a.click();URL.revokeObjectURL(url);toast("Export prêt !");
+}
+$("importFile").addEventListener("change",async e=>{
+ const file=e.target.files[0];if(!file)return;
+ try{
+  const data=JSON.parse(await file.text()),incoming=Array.isArray(data)?data:data.courses;
+  if(!Array.isArray(incoming))throw Error("Format invalide");
+  if(!confirm("Importer "+incoming.length+" fiche(s) ? Les fiches portant un identifiant identique seront remplacées."))return;
+  incoming.forEach(c=>{if(!c.title||!c.content)return;const i=courses.findIndex(x=>String(x.id)===String(c.id));if(i>=0)courses[i]={...courses[i],...c};else courses.push({...c,id:c.id??Date.now()+Math.random()})});
+  saveData();renderCourses();updateDashboard();toast("Importation terminée !");
+ }catch{toast("Impossible de lire ce fichier JSON.")}finally{e.target.value=""}
+});
+loadCourses();applySettings();updateDashboard();renderCourses();
 </script>
 </body>
 </html>
