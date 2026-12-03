@@ -2,187 +2,741 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f4fc">
-  <meta name="description" content="Révi'Go : tes cours, tes fiches et tes révisions.">
-  <title>Révi'Go</title>
-  <link rel="icon" href="logo.svg" type="image/svg+xml">
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Révi'Go</title>
+
+<style>
+:root {
+  --primary: #7557e8;
+  --bg: #f5f4fa;
+  --surface: #ffffff;
+  --text: #25243a;
+  --muted: #89889b;
+  --border: #eceaf3;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Inter, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+button, input, textarea, select {
+  font: inherit;
+}
+
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 245px;
+  background: var(--surface);
+  padding: 28px 18px;
+  border-right: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.logo {
+  font-size: 27px;
+  font-weight: 900;
+  color: var(--primary);
+  margin: 0 0 38px 10px;
+}
+
+.logo span { color: var(--text); }
+
+.nav-title {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: bold;
+  margin: 25px 10px 12px;
+  text-transform: uppercase;
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.nav button {
+  border: none;
+  background: transparent;
+  padding: 13px;
+  text-align: left;
+  border-radius: 12px;
+  cursor: pointer;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.nav button.active,
+.nav button:hover {
+  background: color-mix(in srgb, var(--primary) 12%, white);
+  color: var(--primary);
+}
+
+.main {
+  flex: 1;
+  padding: 35px;
+  min-width: 0;
+  max-width: 1500px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 35px;
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: 27px;
+}
+
+.subtitle {
+  color: var(--muted);
+  margin-top: 7px;
+  font-size: 14px;
+}
+
+.primary {
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 13px 19px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.primary:hover { opacity: .88; }
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 17px;
+  margin-bottom: 30px;
+}
+
+.stat, .panel, .course {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 17px;
+}
+
+.stat { padding: 22px; }
+
+.stat small { color: var(--muted); }
+
+.stat strong {
+  display: block;
+  font-size: 29px;
+  margin-top: 10px;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 30px 0 17px;
+}
+
+.section-title h2 { font-size: 19px; }
+
+.search {
+  width: 100%;
+  max-width: 350px;
+  padding: 13px 15px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  outline: none;
+  color: var(--text);
+}
+
+.search:focus, input:focus, textarea:focus {
+  border-color: var(--primary);
+}
+
+.subjects {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.subject {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  padding: 10px 15px;
+  border-radius: 30px;
+  cursor: pointer;
+}
+
+.subject.active {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+
+.courses {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+  gap: 17px;
+}
+
+.course {
+  padding: 20px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.course:hover {
+  transform: translateY(-3px);
+  border-color: var(--primary);
+}
+
+.course-icon {
+  width: 46px;
+  height: 46px;
+  background: color-mix(in srgb, var(--primary) 13%, white);
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  font-size: 23px;
+  margin-bottom: 15px;
+}
+
+.course h3 { margin: 0 0 9px; }
+
+.course p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.tag {
+  display: inline-block;
+  color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 10%, white);
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.page { display: none; }
+.page.active { display: block; }
+
+.panel { padding: 25px; margin-bottom: 20px; }
+
+.panel h2 { margin-top: 0; }
+
+.field {
+  margin: 17px 0;
+}
+
+.field label {
+  display: block;
+  font-weight: 600;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.field input, .field textarea, .field select {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 13px;
+  background: var(--surface);
+  color: var(--text);
+  outline: none;
+}
+
+.field textarea {
+  min-height: 180px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.course-content {
+  line-height: 1.8;
+  white-space: pre-wrap;
+  color: var(--text);
+}
+
+.back {
+  border: none;
+  background: transparent;
+  color: var(--primary);
+  cursor: pointer;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.empty {
+  color: var(--muted);
+  padding: 30px;
+  text-align: center;
+  background: var(--surface);
+  border-radius: 15px;
+  grid-column: 1 / -1;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+.danger {
+  border: none;
+  background: #ffe8e8;
+  color: #d94343;
+  padding: 12px 16px;
+  border-radius: 11px;
+  cursor: pointer;
+}
+
+@media(max-width: 750px) {
+  .app { display: block; }
+  .sidebar {
+    width: 100%;
+    padding: 15px;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .logo { margin: 0 0 15px; }
+  .nav {
+    flex-direction: row;
+    overflow-x: auto;
+  }
+  .nav button { white-space: nowrap; }
+  .nav-title { display: none; }
+  .main { padding: 20px 15px; }
+  .stats { grid-template-columns: 1fr; }
+  .topbar { align-items: flex-start; }
+  .topbar h1 { font-size: 22px; }
+}
+</style>
 </head>
+
 <body>
-  <div class="app">
-    <aside class="sidebar">
-      <a class="brand" href="#" onclick="showPage('home');return false">
-        <img src="logo.svg" alt="Logo Révi'Go">
-        <span>Révi'<b>Go</b></span>
-      </a>
+<div class="app">
 
-      <p class="nav-label">MENU PRINCIPAL</p>
-      <nav>
-        <button class="nav-btn active" data-page="home" onclick="showPage('home')"><span>⌂</span> Accueil</button>
-        <button class="nav-btn" data-page="courses" onclick="showPage('courses')"><span>▤</span> Mes cours</button>
-        <button class="nav-btn" data-page="subjects" onclick="showPage('subjects')"><span>▦</span> Matières</button>
-        <button class="nav-btn" data-page="add" onclick="showPage('add')"><span>＋</span> Ajouter un cours</button>
-        <button class="nav-btn" data-page="settings" onclick="showPage('settings')"><span>⚙</span> Paramètres</button>
-      </nav>
+<aside class="sidebar">
+  <div class="logo">Révi'<span>Go</span></div>
 
-      <div class="sidebar-bottom">
-        <div class="streak-card">
-          <span>🔥 Série de révisions</span>
-          <strong id="sideStreak">0 jour</strong>
-          <small id="sideStreakText">Commence aujourd'hui !</small>
-        </div>
-        <p class="version">Révi'Go · Version 2.0</p>
-      </div>
-    </aside>
+  <div class="nav-title">Menu principal</div>
+  <div class="nav">
+    <button class="active" onclick="showPage('home',this)">🏠 Accueil</button>
+    <button onclick="showPage('courses',this)">📚 Mes cours</button>
+    <button onclick="showPage('add',this)">➕ Créer une fiche</button>
+    <button onclick="showPage('settings',this)">⚙️ Paramètres</button>
+  </div>
+</aside>
 
-    <main>
-      <header class="topbar">
-        <div>
-          <span class="eyebrow">TON ESPACE DE RÉVISION</span>
-          <h1 id="pageTitle">Bonjour ! 👋</h1>
-          <p id="pageSubtitle">Prêt à apprendre quelque chose aujourd'hui ?</p>
-        </div>
-        <div class="profile">R</div>
-      </header>
+<main class="main">
 
-      <section id="homePage" class="page">
-        <div class="welcome-card">
-          <div>
-            <span class="welcome-tag">BIENVENUE SUR RÉVI'GO</span>
-            <h2>Apprendre devient<br>plus simple.</h2>
-            <p>Retrouve tes cours, comprends l'essentiel et progresse à ton rythme.</p>
-            <button class="primary-btn" onclick="showPage('courses')">Voir mes cours <span>→</span></button>
-          </div>
-          <img src="logo.svg" alt="" class="welcome-logo">
-        </div>
-
-        <div class="stats-grid">
-          <article class="stat-card">
-            <span class="stat-icon">📚</span>
-            <div><small>Mes cours</small><strong id="courseCount">0</strong></div>
-          </article>
-          <article class="stat-card">
-            <span class="stat-icon">🔥</span>
-            <div><small>Série actuelle</small><strong id="streakCount">0 jour</strong></div>
-          </article>
-          <article class="stat-card">
-            <span class="stat-icon">📖</span>
-            <div><small>Matières</small><strong>12</strong></div>
-          </article>
-        </div>
-
-        <div class="section-heading">
-          <div><span class="eyebrow">TON APPRENTISSAGE</span><h2>Accès rapide</h2></div>
-        </div>
-        <div class="quick-grid">
-          <button class="quick-card" onclick="showPage('courses')"><span>📚</span><b>Mes cours</b><small>Retrouver mes leçons</small></button>
-          <button class="quick-card" onclick="showPage('add')"><span>✍️</span><b>Créer une fiche</b><small>Ajouter un nouveau cours</small></button>
-          <button class="quick-card" onclick="showPage('subjects')"><span>🗂️</span><b>Mes matières</b><small>Explorer les matières</small></button>
-        </div>
-
-        <div class="section-heading">
-          <div><span class="eyebrow">DERNIÈRES LEÇONS</span><h2>Reprendre mes cours</h2></div>
-          <button class="text-btn" onclick="showPage('courses')">Tout voir →</button>
-        </div>
-        <div id="recentCourses" class="course-grid"></div>
-      </section>
-
-      <section id="coursesPage" class="page hidden">
-        <div class="section-heading">
-          <div><span class="eyebrow">TA BIBLIOTHÈQUE</span><h2>Tous mes cours</h2></div>
-          <button class="primary-btn" onclick="showPage('add')">＋ Nouveau cours</button>
-        </div>
-        <div class="filters">
-          <input id="courseSearch" type="search" placeholder="Rechercher un cours..." oninput="renderCourses()">
-          <select id="subjectFilter" onchange="renderCourses()">
-            <option value="">Toutes les matières</option>
-          </select>
-        </div>
-        <div id="allCourses" class="course-grid"></div>
-      </section>
-
-      <section id="subjectsPage" class="page hidden">
-        <span class="eyebrow">ORGANISE TES RÉVISIONS</span>
-        <h2 class="section-title">Mes matières</h2>
-        <p class="muted">Choisis une matière pour retrouver ses cours.</p>
-        <div id="subjectGrid" class="subject-grid"></div>
-      </section>
-
-      <section id="addPage" class="page hidden">
-        <span class="eyebrow">TA BIBLIOTHÈQUE GRANDIT</span>
-        <h2 class="section-title">Ajouter un cours</h2>
-        <p class="muted">Crée une fiche de cours complète, avec les notions essentielles à retenir.</p>
-        <form id="courseForm" class="form-card">
-          <label>Titre du cours
-            <input id="newTitle" required maxlength="100" placeholder="Ex. Le théorème de Pythagore">
-          </label>
-          <label>Matière
-            <select id="newSubject" required></select>
-          </label>
-          <label>Résumé du cours
-            <textarea id="newSummary" required rows="5" placeholder="Explique ici les idées principales du cours..."></textarea>
-          </label>
-          <label>Définitions importantes
-            <textarea id="newDefinitions" rows="3" placeholder="Une définition par ligne..."></textarea>
-          </label>
-          <label>Formules ou règles à retenir
-            <textarea id="newRules" rows="3" placeholder="Les formules, dates, règles ou notions importantes..."></textarea>
-          </label>
-          <label>Méthode
-            <textarea id="newMethod" rows="3" placeholder="Les étapes à suivre..."></textarea>
-          </label>
-          <label>Exemple
-            <textarea id="newExample" rows="3" placeholder="Un exemple expliqué..."></textarea>
-          </label>
-          <button class="primary-btn" type="submit">Enregistrer mon cours ✓</button>
-        </form>
-
-        <div class="import-card">
-          <h3>Importer un cours créé avec ChatGPT</h3>
-          <p>Colle ici le JSON d'une fiche générée pour Révi'Go.</p>
-          <textarea id="importData" rows="5" placeholder='{"title":"Mon cours","subject":"Mathématiques","summary":"..."}'></textarea>
-          <button class="secondary-btn" onclick="importCourse()">Importer la fiche</button>
-        </div>
-      </section>
-
-      <section id="settingsPage" class="page hidden">
-        <span class="eyebrow">PERSONNALISE TON ESPACE</span>
-        <h2 class="section-title">Paramètres</h2>
-        <div class="settings-card">
-          <h3>🎨 Apparence</h3>
-          <p>Choisis la couleur principale de ton application.</p>
-          <div class="theme-options">
-            <button style="--swatch:#9274d8" onclick="setTheme('#9274d8','#eee8ff')" aria-label="Violet"></button>
-            <button style="--swatch:#df83ad" onclick="setTheme('#df83ad','#fceaf2')" aria-label="Rose"></button>
-            <button style="--swatch:#65a99a" onclick="setTheme('#65a99a','#e5f5f0')" aria-label="Vert"></button>
-            <button style="--swatch:#6398d6" onclick="setTheme('#6398d6','#e8f1fc')" aria-label="Bleu"></button>
-            <button style="--swatch:#df9a58" onclick="setTheme('#df9a58','#fff0df')" aria-label="Orange"></button>
-          </div>
-          <label class="custom-color">Ou choisis ta propre couleur <input id="customColor" type="color" value="#9274d8" onchange="customTheme(this.value)"></label>
-        </div>
-        <div class="settings-card">
-          <h3>🔥 Progression</h3>
-          <p>Ta série augmente lorsque tu consultes un cours chaque jour.</p>
-          <strong id="settingsStreak">0 jour</strong>
-        </div>
-        <div class="settings-card">
-          <h3>💾 Tes données</h3>
-          <p>Tes cours sont enregistrés dans le navigateur de cet appareil.</p>
-          <button class="secondary-btn" onclick="exportCourses()">Exporter mes cours</button>
-        </div>
-      </section>
-
-      <section id="readerPage" class="page hidden">
-        <button class="text-btn back-btn" onclick="showPage('courses')">← Retour aux cours</button>
-        <article id="courseReader" class="reader-card"></article>
-      </section>
-    </main>
+<section class="page active" id="home">
+  <div class="topbar">
+    <div>
+      <h1>Bonjour ! 👋</h1>
+      <div class="subtitle">Prêt à progresser dans tes révisions ?</div>
+    </div>
+    <button class="primary" onclick="showPage('add')">+ Nouvelle fiche</button>
   </div>
 
-  <div id="toast" class="toast" role="status"></div>
-  <script src="script.js"></script>
+  <div class="stats">
+    <div class="stat">
+      <small>📚 Total des fiches</small>
+      <strong id="total">0</strong>
+    </div>
+    <div class="stat">
+      <small>📖 Matières</small>
+      <strong id="subjectsCount">0</strong>
+    </div>
+    <div class="stat">
+      <small>⭐ Ton espace</small>
+      <strong>Révi'Go</strong>
+    </div>
+  </div>
+
+  <div class="section-title">
+    <h2>Mes dernières fiches</h2>
+  </div>
+  <div class="courses" id="recentCourses"></div>
+</section>
+
+<section class="page" id="courses">
+  <div class="topbar">
+    <div>
+      <h1>Mes cours 📚</h1>
+      <div class="subtitle">Retrouve tous tes résumés de cours.</div>
+    </div>
+    <button class="primary" onclick="showPage('add')">+ Ajouter</button>
+  </div>
+
+  <input class="search" id="search" placeholder="🔎 Rechercher un cours..." oninput="renderCourses()">
+
+  <div class="section-title"><h2>Filtrer par matière</h2></div>
+  <div class="subjects" id="filters"></div>
+
+  <div class="courses" id="allCourses"></div>
+</section>
+
+<section class="page" id="add">
+  <div class="topbar">
+    <div>
+      <h1>Créer une fiche ✨</h1>
+      <div class="subtitle">Ajoute un nouveau résumé de cours.</div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <form onsubmit="saveCourse(event)">
+      <div class="field">
+        <label>Titre du cours</label>
+        <input id="title" placeholder="Ex : Le théorème de Pythagore" required>
+      </div>
+
+      <div class="field">
+        <label>Matière</label>
+        <select id="subject">
+          <option>Mathématiques</option>
+          <option>Français</option>
+          <option>Histoire-Géographie</option>
+          <option>SVT</option>
+          <option>Physique-Chimie</option>
+          <option>Anglais</option>
+          <option>Technologie</option>
+          <option>Autre</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Niveau</label>
+        <select id="level">
+          <option>6ème</option>
+          <option>5ème</option>
+          <option>4ème</option>
+          <option selected>3ème</option>
+          <option>Seconde</option>
+          <option>Première</option>
+          <option>Terminale</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Résumé du cours</label>
+        <textarea id="content" placeholder="Écris ici ton cours, les définitions, les formules et les exemples..." required></textarea>
+      </div>
+
+      <button class="primary" type="submit">Enregistrer la fiche</button>
+    </form>
+  </div>
+</section>
+
+<section class="page" id="settings">
+  <div class="topbar">
+    <div>
+      <h1>Paramètres ⚙️</h1>
+      <div class="subtitle">Personnalise ton expérience Révi'Go.</div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>🎨 Apparence</h2>
+    <div class="field">
+      <label>Couleur principale</label>
+      <input type="color" id="colorPicker" value="#7557e8" oninput="changeColor(this.value)">
+    </div>
+    <div class="field">
+      <label>Couleur du décor</label>
+      <input type="color" id="bgPicker" value="#f5f4fa" oninput="changeBg(this.value)">
+    </div>
+    <button class="danger" onclick="resetColors()">Réinitialiser les couleurs</button>
+  </div>
+
+  <div class="panel">
+    <h2>💾 Données</h2>
+    <p>Les fiches et les préférences sont enregistrées dans ton navigateur.</p>
+    <button class="danger" onclick="exportData()">Exporter mes fiches</button>
+  </div>
+</section>
+
+<section class="page" id="detail">
+  <button class="back" onclick="showPage('courses')">← Retour aux cours</button>
+  <div class="panel">
+    <span class="tag" id="detailSubject"></span>
+    <h1 id="detailTitle"></h1>
+    <p class="subtitle" id="detailLevel"></p>
+    <hr style="border:0;border-top:1px solid var(--border);margin:25px 0">
+    <div class="course-content" id="detailContent"></div>
+    <div class="actions">
+      <button class="danger" id="deleteButton">Supprimer la fiche</button>
+    </div>
+  </div>
+</section>
+
+</main>
+</div>
+
+<script>
+const defaultCourses = [
+{
+ id: 1,
+ title: "Le théorème de Pythagore",
+ subject: "Mathématiques",
+ level: "3ème",
+ content: `1. À quoi sert le théorème de Pythagore ?
+
+Le théorème de Pythagore permet de calculer la longueur d'un côté d'un triangle rectangle lorsque les deux autres longueurs sont connues.
+
+2. La propriété
+
+Dans un triangle rectangle, le carré de la longueur de l'hypoténuse est égal à la somme des carrés des longueurs des deux autres côtés.
+
+Formule :
+AB² + AC² = BC²
+
+Ici, BC est l'hypoténuse.
+
+3. Exemple
+
+Un triangle ABC est rectangle en A.
+AB = 3 cm et AC = 4 cm.
+
+BC² = 3² + 4²
+BC² = 9 + 16
+BC² = 25
+BC = 5 cm
+
+4. La réciproque
+
+Si le carré du plus grand côté est égal à la somme des carrés des deux autres côtés, alors le triangle est rectangle.
+
+5. À retenir
+
+• L'hypoténuse est toujours le côté le plus long.
+• Elle se trouve en face de l'angle droit.
+• Ne pas oublier les unités dans la réponse.`
+},
+{
+ id: 2,
+ title: "Les fractions",
+ subject: "Mathématiques",
+ level: "3ème",
+ content: `1. Définition
+
+Une fraction représente une division entre deux nombres.
+
+Le numérateur est le nombre du haut.
+Le dénominateur est le nombre du bas.
+
+2. Simplifier une fraction
+
+On divise le numérateur et le dénominateur par un même nombre non nul.
+
+Exemple :
+12/18 = 2/3
+
+3. Additionner
+
+Pour additionner deux fractions, elles doivent avoir le même dénominateur.
+
+Exemple :
+2/5 + 1/5 = 3/5
+
+4. Multiplier
+
+On multiplie les numérateurs entre eux et les dénominateurs entre eux.`
+}
+];
+
+let courses = JSON.parse(localStorage.getItem("revigo_courses") || "null") || defaultCourses;
+let activeFilter = "Toutes";
+let currentCourse = null;
+
+const icons = {
+ "Mathématiques":"📐",
+ "Français":"📖",
+ "Histoire-Géographie":"🌍",
+ "SVT":"🧬",
+ "Physique-Chimie":"🧪",
+ "Anglais":"🇬🇧",
+ "Technologie":"💻",
+ "Autre":"📚"
+};
+
+function saveData() {
+ localStorage.setItem("revigo_courses", JSON.stringify(courses));
+}
+
+function showPage(id, button) {
+ document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+
+ if(button) {
+  document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
+  button.classList.add("active");
+ }
+
+ updateDashboard();
+}
+
+function card(course) {
+ return `
+ <article class="course" onclick="openCourse(${course.id})">
+  <div class="course-icon">${icons[course.subject] || "📚"}</div>
+  <span class="tag">${course.subject}</span>
+  <h3>${escapeHTML(course.title)}</h3>
+  <p>${escapeHTML(course.content.slice(0,100))}...</p>
+  <small style="color:var(--muted)">${escapeHTML(course.level)}</small>
+ </article>`;
+}
+
+function escapeHTML(value) {
+ return String(value).replace(/[&<>"']/g, c => ({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+function updateDashboard() {
+ document.getElementById("total").textContent = courses.length;
+ document.getElementById("subjectsCount").textContent =
+  new Set(courses.map(c=>c.subject)).size;
+
+ document.getElementById("recentCourses").innerHTML =
+  courses.slice(-4).reverse().map(card).join("") ||
+  '<div class="empty">Aucune fiche pour le moment. Crée ta première fiche !</div>';
+}
+
+function renderCourses() {
+ const query = document.getElementById("search").value.toLowerCase();
+
+ const subjects = ["Toutes", ...new Set(courses.map(c=>c.subject))];
+
+ document.getElementById("filters").innerHTML = subjects.map(s=>`
+  <button class="subject ${activeFilter===s?"active":""}"
+  onclick="setFilter('${escapeHTML(s)}')">${escapeHTML(s)}</button>
+ `).join("");
+
+ const filtered = courses.filter(c =>
+  (activeFilter==="Toutes" || c.subject===activeFilter) &&
+  (c.title.toLowerCase().includes(query) ||
+   c.content.toLowerCase().includes(query))
+ );
+
+ document.getElementById("allCourses").innerHTML =
+  filtered.map(card).join("") ||
+  '<div class="empty">Aucun cours trouvé.</div>';
+}
+
+function setFilter(s) {
+ activeFilter = s;
+ renderCourses();
+}
+
+function saveCourse(event) {
+ event.preventDefault();
+
+ const course = {
+  id: Date.now(),
+  title: document.getElementById("title").value.trim(),
+  subject: document.getElementById("subject").value,
+  level: document.getElementById("level").value,
+  content: document.getElementById("content").value.trim()
+ };
+
+ if(!course.title || !course.content) return;
+
+ courses.push(course);
+ saveData();
+ event.target.reset();
+
+ showPage("courses");
+ renderCourses();
+}
+
+function openCourse(id) {
+ const course = courses.find(c=>c.id===id);
+ if(!course) return;
+
+ currentCourse = id;
+
+ document.getElementById("detailTitle").textContent = course.title;
+ document.getElementById("detailSubject").textContent = course.subject;
+ document.getElementById("detailLevel").textContent = course.level;
+ document.getElementById("detailContent").textContent = course.content;
+
+ document.getElementById("deleteButton").onclick = () => {
+  if(confirm("Supprimer définitivement cette fiche ?")) {
+   courses = courses.filter(c=>c.id!==id);
+   saveData();
+   showPage("courses");
+   renderCourses();
+  }
+ };
+
+ showPage("detail");
+}
+
+function changeColor(value) {
+ document.documentElement.style.setProperty("--primary",value);
+ localStorage.setItem("revigo_color",value);
+}
+
+function changeBg(value) {
+ document.documentElement.style.setProperty("--bg",value);
+ localStorage.setItem("revigo_bg",value);
+}
+
+function resetColors() {
+ changeColor("#7557e8");
+ changeBg("#f5f4fa");
+ document.getElementById("colorPicker").value="#7557e8";
+ document.getElementById("bgPicker").value="#f5f4fa";
+}
+
+function exportData() {
+ const blob = new Blob([JSON.stringify(courses,null,2)],{type:"application/json"});
+ const url = URL.createObjectURL(blob);
+ const a = document.createElement("a");
+ a.href=url;
+ a.download="mes-fiches-revigo.json";
+ a.click();
+ URL.revokeObjectURL(url);
+}
+
+document.getElementById("search").addEventListener("input",renderCourses);
+
+const savedColor=localStorage.getItem("revigo_color");
+const savedBg=localStorage.getItem("revigo_bg");
+
+if(savedColor) {
+ changeColor(savedColor);
+ document.getElementById("colorPicker").value=savedColor;
+}
+if(savedBg) {
+ changeBg(savedBg);
+ document.getElementById("bgPicker").value=savedBg;
+}
+
+saveData();
+updateDashboard();
+renderCourses();
+</script>
 </body>
 </html>
