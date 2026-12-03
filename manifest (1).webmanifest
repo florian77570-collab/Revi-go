@@ -1,18 +1,21 @@
+
 {
+  "id": "./",
   "name": "Révi'Go",
   "short_name": "Révi'Go",
-  "description": "Tes fiches de cours, tes révisions et ton streak au même endroit.",
+  "description": "Tes cours et tes révisions dans une seule application.",
+  "lang": "fr-FR",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#f4f3fb",
-  "theme_color": "#6758d8",
-  "orientation": "portrait-primary",
+  "background_color": "#f8f7fb",
+  "theme_color": "#9274d8",
   "icons": [
     {
-      "src": "icon.svg",
+      "src": "logo.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }
