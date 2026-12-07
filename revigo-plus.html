@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#7657e8">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>Révi'Go | Révise intelligemment</title>
+<style>
+:root{--primary:#7657e8;--soft:#eeeaff;--bg:#f6f5fb;--surface:#fff;--surface2:#faf9fd;--text:#25243a;--muted:#89879d;--border:#eceaf3;--radius:20px;--shadow:0 12px 35px #2920440b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,Arial,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:flex}.sidebar{width:245px;background:var(--surface);border-right:1px solid var(--border);padding:24px 17px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;flex-shrink:0}.logo{font-size:29px;font-weight:950;color:var(--primary);padding:5px 10px 30px}.logo span{color:var(--text)}.logo small{display:block;font-size:9px;letter-spacing:2px;color:var(--muted)}.nav-label{font-size:10px;color:var(--muted);font-weight:800;margin:15px 10px}.nav{display:grid;gap:6px}.nav button{border:0;background:transparent;text-align:left;color:var(--muted);padding:12px;border-radius:12px;font-weight:700}.nav button.active,.nav button:hover{background:var(--soft);color:var(--primary)}.side-bottom{margin-top:auto;background:var(--surface2);padding:15px;border-radius:14px;font-size:12px;color:var(--muted)}.side-bottom strong{display:block;color:var(--text);margin-bottom:5px}.main{width:min(1450px,100%);padding:34px 40px 60px;margin:auto;min-width:0}.page{display:none}.page.active{display:block}h1{font-size:30px;letter-spacing:-1px;margin:0}h2{font-size:19px;margin:0}.subtitle{color:var(--muted);font-size:13px;margin-top:7px}.topbar,.section-title,.panel-head{display:flex;align-items:center;justify-content:space-between;gap:15px}.topbar{margin-bottom:25px}.primary,.secondary,.danger{border:0;border-radius:12px;padding:12px 16px;font-weight:750}.primary{background:var(--primary);color:white}.secondary{background:var(--surface);border:1px solid var(--border);color:var(--text)}.danger{background:#fff0f1;color:#c53240;border:1px solid #f4d5d8}.welcome,.panel,.stat,.course{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}.welcome{padding:27px;background:linear-gradient(120deg,var(--surface),var(--soft));display:flex;justify-content:space-between;align-items:center}.welcome p{color:var(--muted);font-size:14px}.welcome-icon{font-size:45px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin:24px 0 32px}.stat{padding:20px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:28px;margin-top:8px}.section-title{margin:30px 0 16px}.courses{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}.course{padding:18px;cursor:pointer;transition:.2s;min-width:0}.course:hover{transform:translateY(-3px);border-color:var(--primary)}.course-icon{width:45px;height:45px;border-radius:14px;background:var(--soft);display:grid;place-items:center;font-size:22px;margin-bottom:13px}.tag{display:inline-block;background:var(--soft);color:var(--primary);padding:5px 9px;border-radius:30px;font-size:10px;font-weight:800}.course h3{font-size:16px;margin:12px 0 7px}.course p{font-size:12px;line-height:1.6;color:var(--muted);min-height:38px}.course-foot{font-size:11px;color:var(--muted);display:flex;justify-content:space-between}.search{width:100%;max-width:450px;padding:13px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--text)}.filters{display:flex;gap:8px;flex-wrap:wrap;margin:17px 0}.filter{border:1px solid var(--border);background:var(--surface);padding:8px 13px;border-radius:30px;color:var(--muted)}.filter.active{background:var(--primary);color:white}.panel{padding:23px;margin-bottom:17px}.field{margin:16px 0}.field label{display:block;font-size:12px;font-weight:800;margin-bottom:8px}.field input:not([type=file]):not([type=color]),.field textarea,.field select{width:100%;padding:12px;border:1px solid var(--border);border-radius:11px;background:var(--surface2);color:var(--text)}.field textarea{min-height:230px;line-height:1.7;resize:vertical}.field small{display:block;color:var(--muted);font-size:11px;margin-top:6px}.two-cols,.setting-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.toolbar{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}.tool{padding:8px 11px;border:1px solid var(--border);border-radius:9px;background:var(--surface2);color:var(--text);font-size:12px}.preview{padding:18px;border:1px solid var(--border);background:var(--surface2);border-radius:14px}.course-content{line-height:1.85;overflow-wrap:anywhere}.course-content h2{margin:20px 0 8px}.course-content h3{margin:16px 0 7px}.course-content img{max-width:100%;border-radius:13px}.callout{padding:13px 15px;border-radius:12px;margin:13px 0;border-left:4px solid}.callout b{display:block;font-size:11px;margin-bottom:4px}.important{background:#fff0f0;color:#a52c37;border-color:#d83d48}.example{background:#eaf8ef;color:#176b3c;border-color:#23834d}.formula{background:#edf3ff;color:#2857a5;border-color:#356acb}.remember{background:#fff6e6;color:#88590c;border-color:#b77916}.detail-title{font-size:30px;margin:12px 0}.course-hero{width:100%;max-height:270px;object-fit:cover;border-radius:14px;margin:15px 0}.detail-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}.back{border:0;background:none;color:var(--primary);font-weight:800;margin-bottom:15px}.color-field{display:flex;justify-content:space-between;align-items:center;padding:12px;border:1px solid var(--border);border-radius:12px;margin:9px 0}input[type=color]{width:45px;height:34px;border:0;background:none}.switch-row{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--border)}.empty{grid-column:1/-1;text-align:center;padding:40px;color:var(--muted);border:1px dashed var(--border);border-radius:15px}.toast{position:fixed;bottom:20px;right:20px;background:#242238;color:white;padding:13px 18px;border-radius:12px;opacity:0;pointer-events:none;transition:.2s;z-index:200}.toast.show{opacity:1}.profile-overlay{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:15px;background:#171326c9;backdrop-filter:blur(8px)}.profile-overlay.show{display:flex}.profile-box{width:min(480px,100%);max-height:92vh;overflow:auto;background:var(--surface);color:var(--text);padding:27px;border-radius:24px;box-shadow:0 25px 90px #0004}.profile-logo{text-align:center;font-size:31px;font-weight:950;color:var(--primary)}.profile-intro{text-align:center;color:var(--muted);font-size:13px;line-height:1.6;margin:8px 0 22px}.profile-box label{display:block;font-size:12px;font-weight:800;margin:15px 0 7px}.profile-box input{width:100%;padding:13px;border:1px solid var(--border);border-radius:11px;background:var(--surface2);color:var(--text)}.school-results{display:grid;gap:7px;margin-top:8px;max-height:210px;overflow:auto}.school-result{width:100%;text-align:left;padding:12px;border:1px solid var(--border);border-radius:11px;background:var(--surface2);color:var(--text)}.school-result strong,.school-result small{display:block}.school-result small{font-size:11px;color:var(--muted);margin-top:4px}.school-status{font-size:11px;color:var(--muted);margin-top:8px;min-height:16px}.school-selected{padding:12px;background:var(--soft);border:1px solid var(--primary);border-radius:11px;font-size:12px;margin-top:10px}.profile-note{font-size:11px;line-height:1.5;color:var(--muted);margin-top:15px}.profile-user{display:flex;gap:12px;align-items:center;padding:13px;border:1px solid var(--border);border-radius:13px;background:var(--surface2)}.profile-avatar{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:var(--soft);color:var(--primary);font-weight:900;font-size:18px}.flame{font-size:62px;filter:drop-shadow(0 5px 12px #f59e0b55);animation:flicker 1.4s infinite alternate;display:inline-block}@keyframes flicker{from{transform:rotate(-5deg) scale(.96)}to{transform:rotate(5deg) scale(1.05)}}.quiz-option{display:block;width:100%;text-align:left;padding:13px;margin:8px 0;border:1px solid var(--border);border-radius:12px;background:var(--surface2);color:var(--text)}.quiz-option:hover{border-color:var(--primary)}.install-button[hidden]{display:none!important}.install-button{display:inline-flex;align-items:center;gap:8px;margin-top:12px}.install-hint{font-size:11px;color:var(--muted);margin-top:8px;line-height:1.5}.notice{padding:13px 15px;border-radius:12px;background:#fff7e8;color:#80560b;font-size:12px;line-height:1.6}.notice strong{display:block;margin-bottom:4px}body.dark{--bg:#171622;--surface:#222130;--surface2:#292738;--text:#f2f0fb;--muted:#aaa6bd;--border:#383548;--soft:#352d54;--shadow:0 12px 35px #0003}body.dark .important{background:#42282e;color:#ffc1c5}body.dark .example{background:#203c30;color:#b9f1ce}body.dark .formula{background:#253652;color:#c3d6ff}body.dark .remember{background:#443722;color:#ffdfa0}body.dark .danger{background:#45272c;color:#ffb8bf}
+
+/* Level circle */
+.level-circle{position:relative;width:90px;height:90px;margin:0 auto 12px}
+.level-circle svg{transform:rotate(-90deg)}
+.level-circle .bg{fill:none;stroke:var(--border);stroke-width:8}
+.level-circle .progress{fill:none;stroke:var(--primary);stroke-width:8;stroke-linecap:round;transition:stroke-dashoffset .6s ease}
+.level-circle .level-num{position:absolute;inset:0;display:grid;place-items:center;font-weight:900;font-size:22px;color:var(--primary)}
+
+/* Mascot floating */
+.mascot-btn{display:none!important;position:fixed;bottom:24px;right:24px;width:68px;height:68px;border-radius:50%;border:3px solid var(--primary);background:var(--surface);box-shadow:0 10px 30px #7657e855;cursor:pointer;z-index:150;overflow:hidden;display:grid;place-items:center;transition:transform .2s}
+.mascot-btn:hover{transform:scale(1.08)}
+.mascot-btn img{width:100%;height:100%;object-fit:cover}
+.mascot-panel{position:fixed;bottom:100px;right:24px;width:min(360px,calc(100vw - 32px));max-height:480px;background:var(--surface);border:1px solid var(--border);border-radius:22px;box-shadow:0 20px 60px #0003;z-index:160;display:none;flex-direction:column;overflow:hidden}
+.mascot-panel.show{display:flex}
+.mascot-header{padding:14px 16px;background:linear-gradient(120deg,var(--soft),var(--surface));display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--border)}
+.mascot-header img{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid var(--primary)}
+.mascot-header strong{display:block;font-size:15px}
+.mascot-header small{color:var(--muted);font-size:11px}
+.mascot-messages{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;min-height:220px;max-height:280px}
+.msg{max-width:85%;padding:10px 13px;border-radius:14px;font-size:13px;line-height:1.5}
+.msg.bot{background:var(--soft);align-self:flex-start;border-bottom-left-radius:4px}
+.msg.user{background:var(--primary);color:white;align-self:flex-end;border-bottom-right-radius:4px}
+.mascot-input{display:flex;gap:8px;padding:12px;border-top:1px solid var(--border)}
+.mascot-input input{flex:1;padding:11px 13px;border:1px solid var(--border);border-radius:12px;background:var(--surface2)}
+.mascot-input button{padding:11px 14px;border:0;border-radius:12px;background:var(--primary);color:white;font-weight:700}
+
+/* Custom modal */
+.modal-overlay{position:fixed;inset:0;background:#171326c9;backdrop-filter:blur(6px);z-index:300;display:none;align-items:center;justify-content:center;padding:20px}
+.modal-overlay.show{display:flex}
+.modal-box{background:var(--surface);border-radius:22px;padding:28px;width:min(400px,100%);text-align:center;box-shadow:0 25px 80px #0005}
+.modal-box h3{margin:0 0 10px;font-size:20px}
+.modal-box p{color:var(--muted);font-size:14px;line-height:1.5;margin:0 0 22px}
+.modal-actions{display:flex;gap:10px;justify-content:center}
+.modal-actions button{min-width:110px}
+
+/* Groups */
+.group-card{padding:16px;border:1px solid var(--border);border-radius:14px;margin-bottom:12px;background:var(--surface2)}
+.chat-bubble{padding:10px 13px;border-radius:12px;margin:8px 0;font-size:13px;max-width:90%}
+.chat-bubble.me{background:var(--primary);color:white;margin-left:auto}
+.chat-bubble.other{background:var(--soft)}
+.chat-meta{font-size:10px;opacity:.7;margin-top:4px}
+
+@media(max-width:850px){.sidebar{width:205px}.main{padding:25px 20px}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){.app{display:block}.sidebar{width:100%;height:auto;position:relative;padding:12px}.logo{padding:0 5px 12px;font-size:24px}.logo small,.nav-label,.side-bottom{display:none}.nav{display:flex;overflow-x:auto}.nav button{white-space:nowrap;font-size:12px;padding:10px}.main{padding:20px 13px 45px}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:22px}.two-cols,.setting-grid{grid-template-columns:1fr}.courses{grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px}.course{padding:13px}.course h3{font-size:14px}.welcome{padding:18px;flex-direction:column;gap:12px}.mascot-btn{display:none!important;bottom:16px;right:16px;width:58px;height:58px}}
+
+.messenger{display:grid;grid-template-columns:300px 1fr;border:1px solid var(--border);border-radius:18px;overflow:hidden;background:var(--surface);min-height:520px;box-shadow:var(--shadow)}
+.messenger-list{border-right:1px solid var(--border);background:var(--surface2);display:flex;flex-direction:column;min-height:520px}
+.messenger-list-head{padding:14px;border-bottom:1px solid var(--border)}
+.messenger-list-head h2{font-size:16px;margin:0 0 10px}
+.messenger-search{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+.messenger-convs{flex:1;overflow-y:auto}
+.conv-item{display:flex;gap:12px;align-items:center;padding:12px 14px;cursor:pointer;border-bottom:1px solid var(--border)}
+.conv-item:hover,.conv-item.active{background:var(--soft)}
+.conv-avatar{width:44px;height:44px;border-radius:50%;background:var(--primary);color:#fff;display:grid;place-items:center;font-weight:900;flex-shrink:0}
+.conv-meta{min-width:0;flex:1}
+.conv-meta strong{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.conv-meta small{display:block;color:var(--muted);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.messenger-chat{display:flex;flex-direction:column;min-height:520px;background:var(--bg)}
+.messenger-chat-head{padding:12px 16px;background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.messenger-chat-head .info strong{display:block}
+.messenger-chat-head .info small{color:var(--muted);font-size:11px}
+.messenger-messages{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:8px}
+.bubble{max-width:75%;padding:10px 14px;border-radius:16px;font-size:14px;line-height:1.45;white-space:pre-wrap;word-break:break-word}
+.bubble.me{align-self:flex-end;background:var(--primary);color:#fff;border-bottom-right-radius:4px}
+.bubble.other{align-self:flex-start;background:var(--surface);border:1px solid var(--border);border-bottom-left-radius:4px}
+.bubble.system{align-self:center;color:var(--muted);font-size:12px;font-style:italic;text-align:center;max-width:90%;background:transparent}
+.bubble .who{font-size:10px;opacity:.8;margin-bottom:3px;font-weight:700}
+.bubble .when{font-size:10px;opacity:.65;margin-top:4px}
+.messenger-compose{display:flex;gap:8px;padding:12px;background:var(--surface);border-top:1px solid var(--border);align-items:center}
+.messenger-compose input{flex:1;padding:12px 14px;border:1px solid var(--border);border-radius:24px;background:var(--surface2)}
+.messenger-compose button{border:0;border-radius:50%;width:44px;height:44px;background:var(--primary);color:#fff;font-size:18px}
+.messenger-empty{flex:1;display:grid;place-items:center;color:var(--muted);text-align:center;padding:30px}
+.messenger-actions{display:flex;gap:6px;flex-wrap:wrap}
+.messenger-actions button{padding:8px 10px;font-size:12px}
+.invite-code{font-family:ui-monospace,monospace;background:var(--soft);padding:4px 8px;border-radius:8px;font-weight:800;color:var(--primary)}
+@media(max-width:850px){.messenger{grid-template-columns:1fr}.messenger-list{min-height:200px;max-height:220px}.messenger-chat{min-height:420px}}
+
+
+.avatar-preview{width:72px!important;height:72px!important;max-width:72px!important;max-height:72px!important;border-radius:50%!important;object-fit:cover!important;object-position:center;border:3px solid var(--primary);background:var(--soft);display:block}
+.avatar-upload{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:8px}
+.profile-avatar{width:52px;height:52px;overflow:hidden;border-radius:50%;display:grid;place-items:center;flex-shrink:0}
+.profile-avatar img{width:100%!important;height:100%!important;object-fit:cover!important;border-radius:50%}
+.mascot-btn{display:none!important;width:68px;height:68px;padding:0;overflow:hidden;border-radius:50%}
+.mascot-btn img{width:100%!important;height:100%!important;object-fit:cover!important;display:block}
+.mascot-header img{width:48px!important;height:48px!important;border-radius:50%;object-fit:cover!important;border:2px solid var(--primary)}
+
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap');
+:root{
+  --primary:#6d4cff;
+  --primary2:#9b7bff;
+  --soft:#efeaff;
+  --bg:#f4f2fb;
+  --surface:#ffffff;
+  --surface2:#faf8ff;
+  --text:#1f1d33;
+  --muted:#7c7994;
+  --border:#e8e4f4;
+  --radius:22px;
+  --shadow:0 16px 40px rgba(61,40,120,.10);
+  --shadow-sm:0 6px 18px rgba(61,40,120,.07);
+  --ok:#1f9d55; --warn:#c47b0a; --danger:#d64550;
+}
+body{font-family:Inter,system-ui,sans-serif;background:
+  radial-gradient(1200px 600px at 10% -10%, #ddd4ff 0%, transparent 50%),
+  radial-gradient(900px 500px at 100% 0%, #e8e0ff 0%, transparent 45%),
+  var(--bg); letter-spacing:-.01em}
+.sidebar{backdrop-filter:blur(12px);background:rgba(255,255,255,.9);box-shadow:var(--shadow-sm)}
+.logo{background:linear-gradient(135deg,var(--primary),var(--primary2));-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:950}
+.nav button{transition:all .18s ease;border-radius:14px}
+.nav button.active,.nav button:hover{background:linear-gradient(135deg,var(--soft),#f5f1ff);color:var(--primary);transform:translateX(3px);box-shadow:inset 3px 0 0 var(--primary)}
+.primary{background:linear-gradient(135deg,var(--primary),var(--primary2));box-shadow:0 8px 20px rgba(109,76,255,.28);transition:transform .15s,box-shadow .15s}
+.primary:hover{transform:translateY(-1px);box-shadow:0 12px 28px rgba(109,76,255,.35)}
+.secondary,.danger{transition:transform .15s,background .15s}
+.secondary:hover{background:var(--soft)}
+.welcome,.panel,.stat,.course,.group-card{transition:transform .18s,box-shadow .18s;border:1px solid var(--border)}
+.welcome:hover,.panel:hover,.course:hover{box-shadow:var(--shadow)}
+.course:hover{transform:translateY(-3px)}
+.welcome{background:linear-gradient(135deg,#fff 0%,var(--soft) 100%);border:1px solid #e4ddff}
+.stat strong{background:linear-gradient(135deg,var(--primary),var(--primary2));-webkit-background-clip:text;background-clip:text;color:transparent}
+h1{font-weight:900;letter-spacing:-1.2px}
+.tag{background:var(--soft);color:var(--primary);border-radius:999px;padding:4px 10px;font-size:11px;font-weight:800}
+.level-wrap{filter:drop-shadow(0 8px 16px rgba(109,76,255,.15))}
+.messenger{border:1px solid #e4ddff;box-shadow:var(--shadow)}
+.conv-item.active{background:linear-gradient(135deg,var(--soft),#f7f4ff);box-shadow:inset 3px 0 0 var(--primary)}
+.bubble.me{background:linear-gradient(135deg,var(--primary),var(--primary2));box-shadow:0 6px 14px rgba(109,76,255,.25)}
+.bubble.other{box-shadow:var(--shadow-sm)}
+.mascot-panel{border:1px solid #e4ddff;box-shadow:0 20px 50px rgba(61,40,120,.18);backdrop-filter:blur(8px)}
+.mascot-btn{display:none!important;box-shadow:0 10px 28px rgba(109,76,255,.35);border:3px solid #fff;transition:transform .2s}
+.mascot-btn:hover{transform:scale(1.06)}
+.msg.bot{background:var(--soft);border:1px solid #e4ddff}
+.msg.user{background:linear-gradient(135deg,var(--primary),var(--primary2));color:#fff}
+input,textarea,select{border-radius:14px!important;border:1px solid var(--border)!important;transition:border .15s,box-shadow .15s}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--primary)!important;box-shadow:0 0 0 4px rgba(109,76,255,.12)}
+.toast{backdrop-filter:blur(10px);box-shadow:var(--shadow)}
+.modal{border:1px solid #e4ddff;box-shadow:0 24px 60px rgba(40,20,90,.25)}
+.empty{border-style:dashed;background:rgba(255,255,255,.6)}
+.progress-ring-bg{stroke:#ebe6ff}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-thumb{background:#cbbfff;border-radius:8px}
+::-webkit-scrollbar-track{background:transparent}
+@media(max-width:900px){.sidebar{width:72px;padding:16px 10px}.logo small,.nav-label,.side-bottom span,.nav button{font-size:0}.nav button{text-align:center;padding:12px 8px}}
+
+
+/* ===== Révi'Go refresh + study toolbox ===== */
+:root{--hub-shadow:0 18px 48px rgba(67,48,125,.09)}
+body{background:radial-gradient(ellipse at 10% 0%,rgba(119,87,232,.08),transparent 36%),var(--bg)}
+.main{max-width:1500px}
+.sidebar{background:linear-gradient(180deg,var(--surface),var(--surface2));border-right:1px solid var(--border);box-shadow:8px 0 35px rgba(43,31,86,.035)}
+.logo{letter-spacing:-.7px}
+.nav button{border-radius:14px;margin:4px 0;transition:transform .18s,background .18s}
+.nav button:hover{transform:translateX(3px)}
+.nav button.active{background:linear-gradient(110deg,var(--soft),rgba(255,255,255,.65));box-shadow:inset 3px 0 0 var(--primary)}
+.page{animation:pageIn .28s ease both}
+@keyframes pageIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.welcome{border-radius:26px;padding:30px;box-shadow:var(--hub-shadow);position:relative;overflow:hidden}
+.welcome:after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;right:8%;top:-135px;background:rgba(255,255,255,.42)}
+.welcome h1{font-size:clamp(25px,3vw,38px)}
+.stats{gap:14px}
+.stat,.panel,.course{border-radius:20px;box-shadow:var(--hub-shadow);border:1px solid var(--border)}
+.stat{padding:18px 20px;transition:transform .2s}
+.stat:hover,.course:hover{transform:translateY(-3px)}
+.panel{padding:22px}
+.course{padding:18px}
+.primary{box-shadow:0 8px 18px rgba(109,76,255,.18);transition:transform .18s,box-shadow .18s}
+.primary:hover{transform:translateY(-1px);box-shadow:0 12px 24px rgba(109,76,255,.25)}
+.secondary,.danger{transition:transform .18s}
+.secondary:hover,.danger:hover{transform:translateY(-1px)}
+.study-hub{margin:28px 0 34px;padding:24px;border-radius:26px;background:linear-gradient(135deg,#f1edff 0%,#fbfaff 55%,#f0f7ff 100%);border:1px solid #e6deff;box-shadow:var(--hub-shadow)}
+body.dark .study-hub{background:linear-gradient(135deg,#28233e,#242638);border-color:var(--border)}
+.hub-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.hub-heading h2{margin:4px 0;font-size:24px}
+.hub-heading p{margin:0;color:#77718c;font-size:13px}
+body.dark .hub-heading p{color:var(--muted)}
+.hub-kicker{font-size:10px;font-weight:900;letter-spacing:1.6px;color:var(--primary)}
+.hub-spark{font-size:42px;color:var(--primary);opacity:.65}
+.hub-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.hub-card{min-width:0;background:rgba(255,255,255,.86);border:1px solid rgba(220,212,248,.9);border-radius:20px;padding:17px;box-shadow:0 8px 25px rgba(61,44,114,.055)}
+body.dark .hub-card{background:var(--surface);border-color:var(--border)}
+.hub-card-top{display:flex;justify-content:space-between;align-items:center}
+.hub-icon{font-size:23px}
+.hub-tag{font-size:9px;font-weight:900;letter-spacing:1px;color:var(--primary);background:var(--soft);padding:5px 8px;border-radius:20px}
+.hub-card h3{font-size:15px;margin:12px 0 8px}
+.hub-card p{font-size:12px;line-height:1.5;color:var(--muted);min-height:37px}
+.timer-display{font-size:38px;letter-spacing:1px;font-weight:900;text-align:center;color:var(--primary);font-variant-numeric:tabular-nums;margin:7px 0}
+.timer-presets{display:flex;gap:5px;justify-content:center;margin:8px 0}
+.timer-preset{border:1px solid var(--border);border-radius:20px;padding:5px 9px;background:var(--surface2);color:var(--text);font-size:10px}
+.timer-preset.active{background:var(--soft);border-color:var(--primary);color:var(--primary);font-weight:800}
+.timer-actions{display:flex;gap:7px}
+.timer-actions .primary{flex:1}
+.timer-actions button{padding:9px 10px}
+.hub-hint,.hub-mini-note{font-size:10px!important;color:var(--muted);margin:9px 0 0!important;min-height:unset!important}
+.hub-wide{width:100%;margin-top:5px}
+.note-card textarea{width:100%;resize:vertical;min-height:75px;padding:10px;background:var(--surface2);color:var(--text);font:inherit;font-size:12px}
+.note-footer{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:10px;color:var(--muted)}
+.note-footer button{font-size:11px;padding:8px 11px}
+.study-check{display:flex;gap:8px;align-items:center;font-size:12px;margin:11px 0;color:var(--text)}
+.study-check input{accent-color:var(--primary);width:15px;height:15px}
+.check-progress{height:7px;border-radius:9px;background:var(--soft);overflow:hidden;margin-top:15px}
+.check-progress span{display:block;width:0;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--primary),var(--primary2));transition:width .25s}
+.checklist-card small{font-size:10px;color:var(--muted)}
+.firebase-status-card{display:flex;gap:15px;align-items:center;background:linear-gradient(120deg,var(--surface),var(--soft))}
+.firebase-orb{width:52px;height:52px;flex-shrink:0;display:grid;place-items:center;border-radius:17px;background:var(--soft);font-size:25px}
+.firebase-status-card h2{margin:0 0 5px}
+.firebase-status-card .subtitle{margin:0}
+.firebase-state{font-size:12px;font-weight:800;color:var(--primary);margin:8px 0 0}
+.messenger{border-radius:20px;overflow:hidden}
+.messenger-chat-head{padding:16px}
+.messenger-messages{padding:18px;background:linear-gradient(180deg,var(--surface2),var(--surface))}
+.messenger-compose{padding:14px}
+.messenger-compose input{min-width:0}
+@media(max-width:1150px){.hub-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.study-hub{padding:16px;margin:20px 0}.hub-grid{grid-template-columns:1fr}.hub-heading h2{font-size:21px}.welcome{padding:22px}.firebase-status-card{align-items:flex-start}}
+
+
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&family=Press+Start+2P&display=swap');
+:root{
+  --primary:#6d4cff; --primary2:#9b7bff; --soft:#efeaff; --bg:#f3f0fb;
+  --surface:#fff; --surface2:#faf8ff; --text:#1e1b33; --muted:#7a7694;
+  --border:#e6e1f5; --radius:22px; --shadow:0 18px 44px rgba(55,35,120,.12);
+  --pixel:#5b4bd6; --xp-gold:#f5b942;
+}
+body{font-family:Nunito,Inter,system-ui,sans-serif;background:
+  radial-gradient(1000px 500px at 0% -10%,#ddd6ff 0%,transparent 55%),
+  radial-gradient(800px 400px at 100% 0%,#efe8ff 0%,transparent 50%),
+  var(--bg); color:var(--text)}
+h1,h2,.logo{font-family:Nunito,system-ui,sans-serif;letter-spacing:-.02em}
+.logo{font-weight:900;background:linear-gradient(135deg,var(--primary),var(--primary2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.primary{background:linear-gradient(135deg,var(--primary),var(--primary2));box-shadow:0 10px 24px rgba(109,76,255,.28)}
+.primary:hover{filter:brightness(1.05)}
+.nav button.active,.nav button:hover{background:linear-gradient(135deg,var(--soft),#f7f4ff);box-shadow:inset 3px 0 0 var(--primary)}
+.welcome,.panel,.stat,.course{box-shadow:var(--shadow);border-color:var(--border)}
+.course:hover{transform:translateY(-4px)}
+.stat strong{background:linear-gradient(135deg,var(--primary),var(--primary2));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* Pixel cat companion */
+.pixel-cat-wrap{position:fixed;z-index:180;width:72px;height:72px;cursor:grab;user-select:none;touch-action:none}
+.pixel-cat-wrap.dragging{cursor:grabbing;z-index:200}
+.pixel-cat{width:64px;height:64px;image-rendering:pixelated;animation:cat-bob 1.2s ease-in-out infinite;filter:drop-shadow(0 8px 12px rgba(80,50,160,.25))}
+.pixel-cat.walk{animation:cat-walk 0.4s steps(2) infinite}
+@keyframes cat-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes cat-walk{0%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-3px) rotate(2deg)}100%{transform:translateY(0) rotate(-2deg)}}
+.pixel-cat-bubble{position:absolute;bottom:70px;left:50%;transform:translateX(-50%);background:#fff;border:2px solid var(--primary);border-radius:12px;padding:6px 10px;font-size:11px;font-weight:800;white-space:nowrap;max-width:180px;overflow:hidden;text-overflow:ellipsis;box-shadow:var(--shadow);display:none}
+.pixel-cat-bubble.show{display:block;animation:pop .25s ease}
+@keyframes pop{from{transform:translateX(-50%) scale(.8);opacity:0}to{transform:translateX(-50%) scale(1);opacity:1}}
+
+/* Progression route */
+.route{display:flex;flex-direction:column;gap:0;position:relative;padding:10px 0 10px 28px}
+.route:before{content:"";position:absolute;left:18px;top:12px;bottom:12px;width:4px;background:linear-gradient(180deg,var(--primary),var(--primary2),#c4b5ff);border-radius:4px}
+.route-step{position:relative;padding:14px 16px 14px 22px;margin:8px 0;background:var(--surface);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow-sm,0 6px 16px rgba(60,40,120,.06))}
+.route-step:before{content:"";position:absolute;left:-22px;top:22px;width:16px;height:16px;border-radius:50%;background:var(--border);border:3px solid #fff;box-shadow:0 0 0 2px var(--primary)}
+.route-step.done:before{background:var(--primary)}
+.route-step.current:before{background:var(--xp-gold);box-shadow:0 0 0 2px #f0c96a,0 0 12px #f5b94288}
+.route-step h3{margin:0 0 4px;font-size:15px}
+.route-step p{margin:0;color:var(--muted);font-size:12px}
+.route-reward{display:inline-block;margin-top:8px;background:linear-gradient(135deg,#fff6d9,#ffe8a3);color:#8a6500;font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px}
+.badge-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+.badge{padding:14px;border-radius:16px;border:1px solid var(--border);background:var(--surface2);text-align:center}
+.badge.locked{opacity:.45;filter:grayscale(.8)}
+.badge .ico{font-size:28px;display:block;margin-bottom:6px}
+.badge strong{display:block;font-size:12px}
+
+.mascot-panel{border:1px solid #e0d8ff;box-shadow:0 22px 55px rgba(50,30,100,.2)}
+.msg.bot{border:1px solid #e4ddff}
+
+/* hide legacy mascot btn */
+button.mascot-btn,.mascot-btn{display:none!important;}
+.pixel-cat-wrap{display:block}
+</style>
+</head>
+<body>
+<div class="profile-overlay" id="profileOverlay"><div class="profile-box"><div class="profile-logo">Révi'Go</div><p class="profile-intro">Bienvenue ! Créons ton profil pour personnaliser ton espace de révision.</p><form id="profileForm"><label for="profileName">Ton prénom ou ton pseudo</label><input id="profileName" maxlength="30" required placeholder="Exemple : Florian"><label for="schoolSearch">Ton collège ou ton lycée</label><input id="schoolSearch" autocomplete="off" placeholder="Nom ou ville de ton établissement..."><div class="school-status" id="schoolStatus">Écris au moins 3 lettres pour rechercher.</div><div class="school-results" id="schoolResults"></div><div class="school-selected" id="schoolSelected" hidden></div><button class="primary" type="submit" style="width:100%;margin-top:20px">Enregistrer mon profil →</button></form><p class="profile-note">Ton profil local reste sur cet appareil. La synchronisation entre appareils nécessite un compte en ligne.</p></div></div>
+
+<!-- Custom delete modal -->
+<div class="modal-overlay" id="deleteModal">
+  <div class="modal-box">
+    <div style="font-size:42px;margin-bottom:8px">🗑️</div>
+    <h3>Supprimer cette fiche ?</h3>
+    <p id="deleteModalText">Cette action est définitive. Tu ne pourras plus récupérer la fiche.</p>
+    <div class="modal-actions">
+      <button class="secondary" id="cancelDelete">Annuler</button>
+      <button class="danger" id="confirmDelete">Supprimer</button>
+    </div>
+  </div>
+</div>
+
+<div class="app"><aside class="sidebar"><div class="logo">Révi'<span>Go</span><small>APPRENDRE • COMPRENDRE • RÉUSSIR</small></div><div class="nav-label">ESPACE DE TRAVAIL</div><nav class="nav">
+<button class="active" data-page="home">⌂ Accueil</button>
+<button data-page="courses">▤ Mes cours</button>
+<button data-page="editor">＋ Créer une fiche</button>
+<button data-page="quiz">🧠 Quiz</button>
+<button data-page="streak">🔥 Série & XP</button>
+<button data-page="route">🗺️ Route</button>
+<button data-page="groups">👥 Groupes</button>
+<button data-page="settings">⚙ Paramètres</button>
+</nav>
+<div class="side-bottom">
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+    <div class="level-circle" style="width:48px;height:48px;margin:0">
+      <svg width="48" height="48" viewBox="0 0 90 90">
+        <circle class="bg" cx="45" cy="45" r="38"></circle>
+        <circle class="progress" id="sideLevelProgress" cx="45" cy="45" r="38" stroke-dasharray="239" stroke-dashoffset="239"></circle>
+      </svg>
+      <div class="level-num" id="sideLevelNum" style="font-size:13px">1</div>
+    </div>
+    <div>
+      <strong id="sideLevelLabel">Niveau 1</strong>
+      <div style="font-size:11px;color:var(--muted)" id="sideXpText">0 XP</div>
+    </div>
+  </div>
+  <strong>✦ Chaque jour compte</strong>Un petit effort aujourd'hui, un grand progrès demain.
+</div>
+</aside>
+
+<main class="main">
+<section class="page active" id="home">
+  <div class="welcome">
+    <div>
+      <h1 id="welcomeTitle">Ton espace de révision ✨</h1>
+      <p>Organise tes cours, comprends les notions et progresse à ton rythme.</p>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:8px">
+      <div class="welcome-icon">📚</div>
+      <button class="primary install-button" id="installAppBtn" type="button" hidden>⬇ Installer Révi'Go</button>
+      <div class="install-hint" id="installHint">Ajoute l’application à ton appareil.</div>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat"><small>📚 Fiches</small><strong id="total">0</strong></div>
+    <div class="stat"><small>📖 Matières</small><strong id="subjectCount">0</strong></div>
+    <div class="stat"><small>🔥 Série</small><strong id="streakCount">0</strong></div>
+    <div class="stat"><small>⭐ Niveau</small><strong id="homeLevel">1</strong></div>
+  </div>
+  <section class="study-hub">
+    <div class="hub-heading">
+      <div><span class="hub-kicker">TON COIN PRODUCTIVITÉ</span><h2>On s'y met ? 🚀</h2><p>Des outils rapides pour réviser sans perdre de temps.</p></div>
+      <div class="hub-spark">✦</div>
+    </div>
+    <div class="hub-grid">
+      <article class="hub-card timer-card">
+        <div class="hub-card-top"><span class="hub-icon">⏱️</span><span class="hub-tag">FOCUS</span></div>
+        <h3>Minuteur de révision</h3>
+        <div class="timer-display" id="focusTimerDisplay">25:00</div>
+        <div class="timer-presets">
+          <button type="button" class="timer-preset active" data-min="25" onclick="setFocusMinutes(25,this)">25 min</button>
+          <button type="button" class="timer-preset" data-min="15" onclick="setFocusMinutes(15,this)">15 min</button>
+          <button type="button" class="timer-preset" data-min="5" onclick="setFocusMinutes(5,this)">5 min</button>
+        </div>
+        <div class="timer-actions"><button class="primary" id="focusStartBtn" type="button" onclick="toggleFocusTimer()">▶ Démarrer</button><button class="secondary" type="button" onclick="resetFocusTimer()">↺</button></div>
+        <p class="hub-hint" id="focusTimerHint">Une session concentrée, puis une pause bien méritée.</p>
+      </article>
+      <article class="hub-card quick-card">
+        <div class="hub-card-top"><span class="hub-icon">🎲</span><span class="hub-tag">ANTI-PANNE</span></div>
+        <h3>Choisis une fiche au hasard</h3>
+        <p>Tu ne sais pas quoi réviser ? Mochi choisit pour toi.</p>
+        <button class="secondary hub-wide" type="button" onclick="openRandomCourse()">🎯 Surprends-moi</button>
+        <div class="hub-mini-note" id="randomCourseHint">Tes fiches t'attendent.</div>
+      </article>
+      <article class="hub-card note-card">
+        <div class="hub-card-top"><span class="hub-icon">📝</span><span class="hub-tag">PENSE-BÊTE</span></div>
+        <h3>Mes notes rapides</h3>
+        <textarea id="quickNotes" rows="3" maxlength="1200" placeholder="Un devoir à faire, une notion à revoir, une question à poser…"></textarea>
+        <div class="note-footer"><span id="quickNotesCount">0 / 1200</span><button class="primary" type="button" onclick="saveQuickNotes()">Enregistrer</button></div>
+      </article>
+      <article class="hub-card checklist-card">
+        <div class="hub-card-top"><span class="hub-icon">✅</span><span class="hub-tag">PETIT PLAN</span></div>
+        <h3>Ma mini-session</h3>
+        <label class="study-check"><input type="checkbox" class="daily-check"> Relire une fiche</label>
+        <label class="study-check"><input type="checkbox" class="daily-check"> Réciter sans regarder</label>
+        <label class="study-check"><input type="checkbox" class="daily-check"> Faire un quiz</label>
+        <div class="check-progress"><span id="checkProgressFill"></span></div><small id="checkProgressText">0 / 3 étapes terminées</small>
+      </article>
+    </div>
+  </section>
+  <div class="section-title"><h2>Reprendre mes révisions</h2><button class="secondary" onclick="go('courses')">Tout voir →</button></div>
+  <div class="courses" id="recent"></div>
+</section>
+
+<section class="page" id="courses">
+  <div class="topbar"><div><h1>Mes cours 📚</h1><div class="subtitle">Tous tes résumés réunis au même endroit.</div></div><button class="primary" onclick="newCourse()">＋ Nouvelle fiche</button></div>
+  <input class="search" id="search" placeholder="⌕ Rechercher un cours, une matière...">
+  <div class="filters" id="filters"></div>
+  <div class="courses" id="allCourses"></div>
+</section>
+
+<section class="page" id="editor">
+  <div class="topbar"><div><h1 id="editorTitle">Créer une fiche ✨</h1><div class="subtitle">Construis un cours clair et facile à retenir.</div></div></div>
+  <form id="courseForm">
+    <div class="panel"><h2>① Informations du cours</h2>
+      <div class="field"><label for="title">Titre de la fiche</label><input id="title" required maxlength="100" placeholder="Ex : Le théorème de Pythagore"></div>
+      <div class="two-cols">
+        <div class="field"><label for="subject">Matière</label><select id="subject"><option>Mathématiques</option><option>Français</option><option>Histoire-Géographie</option><option>SVT</option><option>Physique-Chimie</option><option>Anglais</option><option>Technologie</option><option>Autre</option></select></div>
+        <div class="field"><label for="level">Niveau</label><select id="level"><option>6ème</option><option>5ème</option><option>4ème</option><option selected>3ème</option><option>Seconde</option><option>Première</option><option>Terminale</option></select></div>
+      </div>
+      <div class="field"><label for="imageUrl">Image de couverture (facultatif)</label><input id="imageUrl" placeholder="https://exemple.com/image.jpg"></div>
+      <div class="field"><label for="imageFile">Importer une image</label><input id="imageFile" type="file" accept="image/*"></div>
+      <img id="imagePreview" style="display:none;max-width:100%;max-height:180px;border-radius:12px" alt="Aperçu">
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h2>② Contenu de ton cours</h2><button type="button" class="secondary" onclick="togglePreview()">👁 Aperçu</button></div>
+      <div class="toolbar">
+        <button type="button" class="tool" onclick="insertText('# Titre\n')">T Titre</button>
+        <button type="button" class="tool" onclick="insertText('## Sous-titre\n')">Sous-titre</button>
+        <button type="button" class="tool" onclick="insertText('\n[[important]]Texte important[[/important]]\n')">🔴 Important</button>
+        <button type="button" class="tool" onclick="insertText('\n[[example]]Ton exemple ici[[/example]]\n')">🟢 Exemple</button>
+        <button type="button" class="tool" onclick="insertText('\n[[formula]]Ta formule ici[[/formula]]\n')">🔵 Formule</button>
+        <button type="button" class="tool" onclick="insertText('\n[[remember]]À retenir ici[[/remember]]\n')">🟠 À retenir</button>
+        <button type="button" class="tool" onclick="insertText('\n- Élément de liste\n')">• Liste</button>
+        <label class="tool" style="display:flex;align-items:center;gap:6px">Couleur <input type="color" id="textColor" value="#d83d48"></label>
+        <button type="button" class="tool" onclick="insertColor()">Appliquer couleur</button>
+        <label class="tool" style="display:flex;align-items:center;gap:6px">Image <input type="file" id="inlineImage" accept="image/*" hidden></label>
+        <button type="button" class="tool" onclick="$('inlineImage').click()">＋ Ajouter image</button>
+      </div>
+      <div class="field"><label for="content">Ton résumé</label><textarea id="content" required placeholder="# Le titre du cours&#10;&#10;Écris ici ton cours..."></textarea></div>
+      <div class="preview" id="previewWrap" style="display:none"><div class="course-content" id="editorPreview"></div></div>
+      <small style="color:var(--muted)">Sélectionne un texte puis clique sur « Appliquer couleur ». Les encadrés et titres restent disponibles.</small>
+    </div>
+    <div class="detail-actions"><button class="primary" type="submit">💾 Enregistrer la fiche</button><button type="button" class="secondary" onclick="cancelEdit()">Annuler</button></div>
+  </form>
+</section>
+
+<section class="page" id="quiz">
+  <div class="topbar"><div><h1>Quiz 🧠</h1><div class="subtitle">Entraîne-toi et gagne de l'XP à chaque bonne réponse.</div></div></div>
+  <div class="panel"><h2>Créer un mini-quiz</h2>
+    <p class="subtitle">Ajoute tes questions. Chaque bonne réponse te rapporte de l'XP !</p>
+    <div class="field"><label for="quizTitle">Nom du quiz</label><input id="quizTitle" placeholder="Ex : Révisions de maths"></div>
+    <div class="field"><label for="quizQuestion">Question</label><input id="quizQuestion" placeholder="Ex : Quelle est la formule de Pythagore ?"></div>
+    <div class="field"><label for="quizA">Réponse A</label><input id="quizA" placeholder="Réponse A"></div>
+    <div class="field"><label for="quizB">Réponse B</label><input id="quizB" placeholder="Réponse B"></div>
+    <div class="field"><label for="quizC">Réponse C (facultatif)</label><input id="quizC" placeholder="Réponse C"></div>
+    <div class="field"><label for="quizCorrect">Bonne réponse</label><select id="quizCorrect"><option value="0">A</option><option value="1">B</option><option value="2">C</option></select></div>
+    <button class="primary" onclick="addQuestion()">＋ Ajouter la question</button>
+    <div id="draftCount" class="subtitle">0 question ajoutée</div>
+    <button class="secondary" onclick="saveQuiz()">Enregistrer le quiz</button>
+  </div>
+  <div class="panel"><h2>Mes quiz</h2><div id="quizList"></div></div>
+  <div class="panel" id="quizPlay" hidden>
+    <div class="panel-head"><h2 id="playTitle"></h2><span class="tag" id="playProgress"></span></div>
+    <h3 id="playQuestion"></h3>
+    <div id="playOptions"></div>
+    <div id="playFeedback" class="subtitle"></div>
+    <button class="primary" id="nextQuestion" onclick="nextQuizQuestion()" hidden>Suivant →</button>
+  </div>
+</section>
+
+<section class="page" id="streak">
+  <div class="topbar"><div><h1>Ma progression 🔥</h1><div class="subtitle">XP, niveaux et série de révision.</div></div></div>
+  
+  <div class="panel" style="text-align:center">
+    <div class="level-circle">
+      <svg width="90" height="90" viewBox="0 0 90 90">
+        <circle class="bg" cx="45" cy="45" r="38"></circle>
+        <circle class="progress" id="levelProgress" cx="45" cy="45" r="38" stroke-dasharray="239" stroke-dashoffset="239"></circle>
+      </svg>
+      <div class="level-num" id="levelNum">1</div>
+    </div>
+    <h2 id="levelTitle">Niveau 1</h2>
+    <p class="subtitle" id="xpText">0 / 100 XP pour le prochain niveau</p>
+    <div style="margin:16px 0;font-size:13px;color:var(--muted)">Tu gagnes de l'XP en répondant correctement aux quiz et en validant une vraie session de révision.</div>
+  </div>
+
+  <div class="panel" style="text-align:center">
+    <div class="flame">🔥</div>
+    <h1><span id="streakBig">0</span> jour(s)</h1>
+    <p class="subtitle">Ta série actuelle</p>
+    <p id="streakMessage">Commence ta série aujourd'hui !</p>
+    <button class="primary" onclick="markStudy()">J'ai révisé aujourd'hui ✓ <small style="opacity:.8">(+15 XP)</small></button>
+  </div>
+  <div class="panel">
+    <h2>Ton activité</h2>
+    <p id="lastStudy" class="subtitle">Aucune session enregistrée.</p>
+    <p class="subtitle">La série et l'XP de révision ne s'augmentent qu'une fois par jour maximum. Pas de farming possible.</p>
+  </div>
+</section>
+
+<section class="page" id="groups">
+  <div class="topbar"><div><h1>Messages 💬</h1><div class="subtitle">Messagerie de groupes en temps réel</div></div></div>
+  <div class="panel" style="margin-bottom:14px">
+    <div class="two-cols">
+      <div>
+        <h2 style="font-size:15px;margin-bottom:8px">Créer un groupe</h2>
+        <div class="field" style="margin:0"><input id="groupName" placeholder="Nom du groupe"></div>
+        <button class="primary" style="margin-top:10px" onclick="createGroup()">Créer</button>
+      </div>
+      <div>
+        <h2 style="font-size:15px;margin-bottom:8px">Rejoindre avec un code</h2>
+        <div class="field" style="margin:0"><input id="joinCode" placeholder="RVG-XXXXXX" style="text-transform:uppercase"></div>
+        <button class="secondary" style="margin-top:10px" onclick="joinGroupByCode()">Rejoindre</button>
+      </div>
+    </div>
+    <p class="subtitle" id="groupSchoolInfo" style="margin-top:12px">Établissement : —</p>
+    <p class="subtitle" id="firebaseStatusGroups">Firebase : …</p>
+  </div>
+  <div class="messenger">
+    <div class="messenger-list">
+      <div class="messenger-list-head">
+        <h2>Conversations</h2>
+        <input class="messenger-search" id="convSearch" placeholder="Rechercher…" oninput="renderGroups()">
+      </div>
+      <div class="messenger-convs" id="groupList"></div>
+    </div>
+    <div class="messenger-chat">
+      <div class="messenger-empty" id="chatPlaceholder">
+        <div><div style="font-size:42px;margin-bottom:8px">💬</div><strong>Sélectionne une conversation</strong><p class="subtitle">Crée un groupe et partage le code.</p></div>
+      </div>
+      <div id="groupChatPanel" hidden style="display:none;flex-direction:column;height:100%;min-height:520px">
+        <div class="messenger-chat-head">
+          <div class="info">
+            <strong id="activeGroupName">Groupe</strong>
+            <small>Code : <span class="invite-code" id="activeGroupCode">—</span> · <span id="activeGroupMembers">0 membre(s)</span></small>
+          </div>
+          <div class="messenger-actions">
+            <button class="secondary" onclick="shareFicheToGroup()">📎 Fiche</button>
+            <button class="danger" onclick="leaveActiveGroup()">Quitter</button>
+          </div>
+        </div>
+        <div class="messenger-messages" id="groupMessages"></div>
+        <div class="messenger-compose">
+          <input id="groupMessage" placeholder="Écris un message…" maxlength="2000" onkeydown="if(event.key==='Enter'){event.preventDefault();sendGroupMessage();}">
+          <button type="button" onclick="sendGroupMessage()">➤</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:14px">
+    <h2>Export / import fiches</h2>
+    <div id="shareChecks"></div>
+    <div class="detail-actions">
+      <button class="primary" onclick="exportSelected()">Exporter des fiches</button>
+      <input type="file" id="groupImport" accept=".json,application/json" hidden>
+      <button class="secondary" onclick="$('groupImport').click()">Importer un pack</button>
+    </div>
+  </div>
+</section>
+
+
+<section class="page" id="route">
+  <div class="topbar">
+    <div>
+      <h1>Route de progression 🗺️</h1>
+      <div class="subtitle">Gagne des badges en révisant. Chaque palier débloque une récompense.</div>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="panel-head"><h2>Ton chemin</h2><span class="tag" id="routeLevelTag">Niveau 1</span></div>
+    <div class="route" id="routeSteps"></div>
+  </div>
+  <div class="panel">
+    <h2>Badges</h2>
+    <div class="badge-grid" id="badgeGrid"></div>
+  </div>
+</section>
+
+<section class="page" id="settings">
+  <div class="topbar"><div><h1>Paramètres ⚙️</h1><div class="subtitle">Personnalise ton espace Révi'Go.</div></div></div>
+  
+  <div class="panel">
+    <div class="panel-head"><h2>👤 Mon profil</h2></div>
+    <div id="profileInfo"></div>
+    <div class="field" style="margin-top:14px"><label>Photo de profil</label>
+      <div class="avatar-upload">
+        <img id="profilePhotoPreview" class="avatar-preview" alt="" style="display:none">
+        <div>
+          <input type="file" id="profilePhotoInput" accept="image/*" hidden>
+          <button class="secondary" type="button" onclick="$('profilePhotoInput').click()">📷 Choisir</button>
+          <button class="danger" type="button" onclick="removeProfilePhoto()">Supprimer</button>
+        </div>
+      </div>
+    </div>
+    <div class="detail-actions"><button class="primary" onclick="openProfileEditor()">✏️ Modifier mon profil</button></div>
+  </div>
+
+  <div class="panel">
+    <h2>🐈 Ton compagnon</h2>
+    <p class="subtitle">Personnalise le chat qui t'aide à réviser.</p>
+    <div class="field"><label for="petName">Prénom</label><input id="petName" maxlength="20" placeholder="Mochi"></div>
+    <div class="field"><label for="petPersonality">Personnalité</label>
+      <select id="petPersonality">
+        <option value="motivant">Motivant</option>
+        <option value="drole">Drôle</option>
+        <option value="calme">Calme</option>
+        <option value="strict">Strict</option>
+        <option value="hyper">Hyper</option>
+      </select>
+    </div>
+    <div class="field"><label>Photo du chat</label>
+      <div class="avatar-upload">
+        <img id="petPhotoPreview" class="avatar-preview" alt="Chat">
+        <div>
+          <input type="file" id="petPhotoInput" accept="image/*" hidden>
+          <button class="secondary" type="button" onclick="$('petPhotoInput').click()">📷 Changer</button>
+          <button class="danger" type="button" onclick="resetPetPhoto()">Réinitialiser</button>
+        </div>
+      </div>
+    </div>
+    <button class="primary" type="button" onclick="savePetSettings()">Enregistrer le compagnon</button>
+  </div>
+
+  <div class="panel">
+    <h2>📷 Fiche depuis une photo (ChatGPT)</h2>
+    <p class="subtitle">Prends une photo de ton cours, puis utilise le prompt ci-dessous dans ChatGPT (avec l'image).</p>
+    <button class="primary" onclick="generatePhotoPrompt()">✨ Générer le prompt ChatGPT</button>
+    <div id="photoPromptBox" style="display:none;margin-top:14px">
+      <textarea id="photoPromptText" style="width:100%;min-height:180px;padding:12px;border-radius:12px;border:1px solid var(--border);background:var(--surface2);font-size:13px;line-height:1.5"></textarea>
+      <button class="secondary" style="margin-top:8px" onclick="copyPhotoPrompt()">📋 Copier le prompt</button>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>🎨 Apparence générale</h2>
+    <div class="switch-row"><span>Thème sombre</span><input type="checkbox" id="darkMode"></div>
+    <div class="color-field"><label>Couleur principale</label><input type="color" id="primaryColor" value="#7657e8"></div>
+    <div class="color-field"><label>Couleur du fond</label><input type="color" id="backgroundColor" value="#f6f5fb"></div>
+    <div class="color-field"><label>Couleur des cartes</label><input type="color" id="surfaceColor" value="#ffffff"></div>
+    <div class="field"><label for="fontSize">Taille du texte</label><select id="fontSize"><option value="14px">Petite</option><option value="15px" selected>Normale</option><option value="17px">Grande</option><option value="19px">Très grande</option></select></div>
+    <button class="danger" onclick="resetSettings()">Réinitialiser l'apparence</button>
+  </div>
+
+  <div class="panel">
+    <h2>🖍️ Couleurs des encadrés</h2>
+    <div class="color-field"><label>🔴 Important</label><input type="color" id="importantColor" value="#d83d48"></div>
+    <div class="color-field"><label>🟢 Exemple</label><input type="color" id="exampleColor" value="#23834d"></div>
+    <div class="color-field"><label>🔵 Formule</label><input type="color" id="formulaColor" value="#356acb"></div>
+    <div class="color-field"><label>🟠 À retenir</label><input type="color" id="rememberColor" value="#b77916"></div>
+  </div>
+
+  <div class="panel">
+    <h2>💾 Tes données</h2>
+    <p class="subtitle">Export régulier conseillé pour garder une copie de tes fiches.</p>
+    <div class="detail-actions">
+      <button class="primary" onclick="exportData()">↓ Exporter mes données</button>
+      <button class="secondary" onclick="$('importFile').click()">↑ Importer des données</button>
+      <input type="file" id="importFile" accept=".json,application/json" hidden>
+    </div>
+  </div>
+
+  <div class="panel firebase-status-card">
+    <div class="firebase-orb">☁️</div>
+    <div>
+      <h2>💬 Messagerie connectée automatiquement</h2>
+      <p class="subtitle">Révi'Go se connecte tout seul pour envoyer et recevoir les messages. Tu n'as rien à recopier dans Firebase.</p>
+      <p class="firebase-state" id="firebaseStatus">Connexion en cours…</p>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="detail">
+  <button class="back" onclick="go('courses')">← Retour à mes cours</button>
+  <div class="panel">
+    <span class="tag" id="detailSubject"></span>
+    <h1 class="detail-title" id="detailTitle"></h1>
+    <div class="subtitle" id="detailLevel"></div>
+    <img id="detailImage" class="course-hero" style="display:none" alt="">
+    <hr>
+    <div class="course-content" id="detailContent"></div>
+    <div class="detail-actions">
+      <button class="primary" id="editButton">✏️ Modifier</button>
+      <button class="danger" id="deleteButton">Supprimer la fiche</button>
+    </div>
+  </div>
+</section>
+</main></div>
+
+<div class="toast" id="toast"></div>
+
+<!-- Mascot floating button + panel -->
+<button class="mascot-btn" id="mascotBtn" title="Parler à Mochi">
+  <img id="mascotImg" alt="Mochi" src="">
+</button>
+
+<div class="pixel-cat-wrap" id="pixelCatWrap" title="Glisse-moi • Clique pour parler">
+  <div class="pixel-cat-bubble" id="pixelCatBubble">Miaou !</div>
+  <canvas class="pixel-cat" id="pixelCat" width="64" height="64"></canvas>
+</div>
+
+<div class="mascot-panel" id="mascotPanel">
+  <div class="mascot-header">
+    <img id="mascotAvatar" alt="Mochi">
+    <div>
+      <strong id="mascotNameLabel">Mochi 🐱</strong>
+      <small>Ton assistant de révision</small>
+    </div>
+  </div>
+  <div class="mascot-messages" id="mascotMessages"></div>
+  <div class="mascot-input">
+    <input id="mascotInput" placeholder="Demande-moi comment faire une affiche..." maxlength="200">
+    <button onclick="sendMascotMessage()">➤</button>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js">
+/* Démarrage automatique de la messagerie : aucune config à recopier à chaque visite. */
+initStudyTools();
+window.addEventListener("load",function(){
+  if(typeof firebase!=="undefined") initFirebase();
+  else setFirebaseStatus("SDK Firebase indisponible. Vérifie ta connexion internet.");
+});
+
+</script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const KEY="revigo_courses",PROFILE_KEY="revigo_profile",QUIZ_KEY="revigo_quizzes",STREAK_KEY="revigo_streak",XP_KEY="revigo_xp",GROUPS_KEY="revigo_groups",PET_KEY="revigo_pet";
+
+// Mascot image (chibi gray cat with white spots)
+const MASCOT_B64 = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAAAAAAD/6zSUSlACEQAAAAEAADSKanVtYgAAAB5qdW1kYzJwYQARABCAAACqADibcQNjMnBhAAAANGRqdW1iAAAAR2p1bWRjMm1hABEAEIAAAKoAOJtxA3VybjpjMnBhOjI5NDliNWQ1LWJhZTUtNDY5YS1iYzg2LWU2YjFjMTRhM2ZmNgAAAAJaanVtYgAAAClqdW1kYzJhcwARABCAAACqADibcQNjMnBhLmFzc2VydGlvbnMAAAAA5Wp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoERx/Rh1e3DzEzrZ5K/wFEQAAAJxjYm9yoWdhY3Rpb25zgaNmYWN0aW9ubGMycGEuY3JlYXRlZG1zb2Z0d2FyZUFnZW50bEdyb2sgSW1hZ2luZXFkaWdpdGFsU291cmNlVHlwZXhGaHR0cDovL2N2LmlwdGMub3JnL25ld3Njb2Rlcy9kaWdpdGFsc291cmNldHlwZS90cmFpbmVkQWxnb3JpdGhtaWNNZWRpYQAAAH9qdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuY3JlYXRpdmVfd29yawAAAAAYYzJzaLmmK4H/TftQGJHskepUQmYAAAAzY2JvcqFmYXV0aG9ygaJlQHR5cGVsT3JnYW5pemF0aW9uZG5hbWVoU3BhY2VYQUkAAADFanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaDPlhmCetNBbf4AhhlPglnIAAAB9Y2JvcqVqZXhjbHVzaW9uc4GiZXN0YXJ0GQHsZmxlbmd0aBk0lmRuYW1lbmp1bWJmIG1hbmlmZXN0Y2FsZ2ZzaGEyNTZkaGFzaFggrLTV3eMjf21OzBK9PSqwWD5x47tz6a0gR4DW0P3ul3NjcGFkSQAAAAAAAAAAAAAAAoxqdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACXWNib3Knamluc3RhbmNlSUR4LHhtcDppaWQ6ZWMzNzEzYzgtYjEyOS00YTZiLTg4NjMtM2UyMzM4YTM1YjFldGNsYWltX2dlbmVyYXRvcl9pbmZvo2RuYW1lbEdyb2sgSW1hZ2luZWd2ZXJzaW9uZTAuMC4wd29yZy5jb250ZW50YXV0aC5jMnBhX3JzZjAuNzYuMmlzaWduYXR1cmV4TXNlbGYjanVtYmY9L2MycGEvdXJuOmMycGE6Mjk0OWI1ZDUtYmFlNS00NjlhLWJjODYtZTZiMWMxNGEzZmY2L2MycGEuc2lnbmF0dXJlcmNyZWF0ZWRfYXNzZXJ0aW9uc4GiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggm2xY93EXfWdvu3HuXxcVQSPcdvCurTFadTzjDoVQtjpzZ2F0aGVyZWRfYXNzZXJ0aW9uc4KiY3VybHgqc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5hY3Rpb25zLnYyZGhhc2hYIDZuCN4oQhGHtQMWuQ8m6uWbbp58gFZlgOrx+WAIhzAcomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuY3JlYXRpdmVfd29ya2RoYXNoWCAm5p7torEpftJZ2oEAf9NqnWyIHhKTOtMNxDeNJEATk2hkYzp0aXRsZXgkYTY3ZjNjNGQtNzNlNi00M2VmLWI2NTAtZWFlMGU2MWJkMmZmY2FsZ2ZzaGEyNTYAAC8vanVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAAC7/Y2JvctKEWQPzogEnGCGCWQItMIICKTCCAdugAwIBAgIIAKqo7M9ND8MwBQYDK2VwMGAxIDAeBgNVBAMTF2MycGEtZXBoZW1lcmFsLWNhLmxvY2FsMTwwOgYDVQQKEzNTZWxmLXNpZ25lZCBlcGhlbWVyYWwgQ0EgKENvbnRlbnQgQXV0aGVudGljaXR5IFNESykwHhcNMjYxMjAzMTc0ODMzWhcNMjcxMjA0MTc0ODMzWjB0MRkwFwYDVQQDExB4QUkgR3JvayBJbWFnaW5lMVcwVQYDVQQKE05TZWxmLXNpZ25lZCBlcGhlbWVyYWwgY2VydGlmaWNhdGUgKENvbnRlbnQgQXV0aGVudGljaXR5IFNESykgLS0gTE9DQUwgVVNFIE9OTFkwKjAFBgMrZXADIQDZVWgCJSuZClv6lazmejoX8Tk4WFbH4L3d9HQC8iw/F6OBnjCBmzAPBgNVHRMBAf8EBTADAQEAMA4GA1UdDwEB/wQEAwIAgDAdBgNVHSUEFjAUBggrBgEFBQcDBAYIKwYBBQUHAwAwGwYDVR0OBBRZ";
+
+const seed=[
+["Le théorème de Pythagore","Mathématiques","3ème","Dans un triangle rectangle, le carré de l'hypoténuse est égal à la somme des carrés des deux autres côtés.\n\n## Formule\n[[formula]]a² + b² = c²[[/formula]]\n\n[[example]]Avec des côtés de 3 cm et 4 cm : c² = 9 + 16 = 25, donc c = 5 cm.[[/example]]\n\n[[remember]]L'hypoténuse est le côté opposé à l'angle droit.[[/remember]]"],
+["Les fractions","Mathématiques","3ème","Une fraction représente une division.\n\n## Vocabulaire\nLe numérateur est en haut. Le dénominateur est en bas.\n\n## Simplifier\nOn divise le numérateur et le dénominateur par un même nombre non nul.\n\n[[example]]12/18 = 2/3.[[/example]]\n\n## Opérations\n- Addition : mettre au même dénominateur.\n- Multiplication : multiplier les numérateurs et les dénominateurs.\n- Division : multiplier par l'inverse de la deuxième fraction."],
+["Le théorème de Thalès","Mathématiques","3ème","Thalès permet de calculer des longueurs lorsque des droites sont parallèles.\n\n## Propriété\n[[formula]]AM/AB = AN/AC = MN/BC[[/formula]]\n\n[[example]]AM = 3 cm, AB = 6 cm et AC = 8 cm. AN/8 = 3/6, donc AN = 4 cm.[[/example]]\n\n[[remember]]Il faut vérifier le parallélisme avant d'utiliser le théorème.[[/remember]]"],
+["Les figures de style","Français","3ème","Une figure de style rend un texte plus expressif.\n\n- Comparaison : rapproche deux éléments avec un outil de comparaison.\n- Métaphore : rapproche deux éléments sans outil de comparaison.\n- Personnification : attribue des caractéristiques humaines.\n- Hyperbole : exagère une idée.\n- Anaphore : répète un groupe de mots au début de plusieurs phrases."]
+];
+const icons={"Mathématiques":"📐","Français":"📖","Histoire-Géographie":"🌍","SVT":"🧬","Physique-Chimie":"🧪","Anglais":"🇬🇧","Technologie":"💻","Autre":"📚"};
+
+let pet={name:"Mochi",photo:"",personality:"motivant"};
+let courses=[],activeFilter="Toutes",editingId=null,currentId=null,uploadedImage="",userProfile=null,selectedSchool=null,schoolTimer=null,quizzes=[],draftQuestions=[],activeQuiz=null,quizIndex=0,quizScore=0,answered=false;
+let pendingDeleteId=null,groups=[],activeGroupId=null;
+
+function readJSON(k,fallback){try{const x=JSON.parse(localStorage.getItem(k));return x??fallback}catch{return fallback}}
+function saveData(){localStorage.setItem(KEY,JSON.stringify(courses))}
+function loadCourses(){const saved=readJSON(KEY,null);courses=Array.isArray(saved)?saved:seed.map((x,i)=>({id:i+1,title:x[0],subject:x[1],level:x[2],content:x[3],image:""}));courses=courses.map((c,i)=>({...c,id:c.id??Date.now()+i,image:c.image||""}));saveData()}
+function toast(msg){$("toast").textContent=msg;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),2400)}
+function go(id){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));$(id).classList.add("active");document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id||(id==="detail"&&b.dataset.page==="courses")));if(id==="courses")renderCourses();if(id==="groups"){renderShareChecks();renderGroups();updateGroupSchoolInfo()}if(id==="quiz")renderQuizList();if(id==="streak")updateLevelUI();if(id==="route")renderRoute();if(id==="settings"){if(typeof applyPetUI==="function")applyPetUI();}updateDashboard();window.scrollTo({top:0,behavior:"smooth"})}
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));
+
+function escapeHTML(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function safeImage(src){return /^(https?:\/\/|data:image\/(png|jpeg|jpg|gif|webp);base64,)/i.test(src||"")?src:""}
+function renderContent(raw){let t=escapeHTML(raw||"");t=t.replace(/!\[([^\]]*)\]\(((?:https?:\/\/|data:image\/)[^)\s]+)\)/g,(_,a,u)=>`<img src="${safeImage(u)}" alt="${a}" loading="lazy">`);t=t.replace(/\[color=(#[0-9a-fA-F]{3,8})\]([\s\S]*?)\[\/color\]/g,'<span style="color:$1;font-weight:700">$2</span>');for(const [k,l] of [["important","IMPORTANT"],["example","EXEMPLE"],["formula","FORMULE"],["remember","À RETENIR"]]){const re=new RegExp("\\[\\["+k+"\\]\\]([\\s\\S]*?)\\[\\[\\/"+k+"\\]\\]","g");t=t.replace(re,`<div class="callout ${k}"><b>${l}</b>$1</div>`)}const lines=t.split("\n"),out=[];let list=false;for(const line of lines){if(line.startsWith("# ")){if(list){out.push("</ul>");list=false}out.push("<h2>"+line.slice(2)+"</h2>")}else if(line.startsWith("## ")){if(list){out.push("</ul>");list=false}out.push("<h3>"+line.slice(3)+"</h3>")}else if(line.startsWith("- ")){if(!list){out.push("<ul>");list=true}out.push("<li>"+line.slice(2)+"</li>")}else{if(list){out.push("</ul>");list=false}if(line.trim())out.push("<p>"+line+"</p>")}}if(list)out.push("</ul>");return out.join("")}
+
+function card(c){const summary=String(c.content||"").replace(/\[\[.*?\]\]/g,"").replace(/[#\n]/g," ").slice(0,105);return `<article class="course" data-id="${escapeHTML(c.id)}"><div class="course-icon">${icons[c.subject]||"📚"}</div><span class="tag">${escapeHTML(c.subject)}</span><h3>${escapeHTML(c.title)}</h3><p>${escapeHTML(summary)}…</p><div class="course-foot"><span>${escapeHTML(c.level)}</span><span>Ouvrir →</span></div></article>`}
+function bindCards(el){el.querySelectorAll(".course").forEach(x=>x.addEventListener("click",()=>openCourse(x.dataset.id)))}
+function updateDashboard(){$("total").textContent=courses.length;$("subjectCount").textContent=new Set(courses.map(c=>c.subject)).size;$("streakCount").textContent=readJSON(STREAK_KEY,{count:0}).count||0;const xpData=getXP();$("homeLevel").textContent=xpData.level;$("recent").innerHTML=courses.slice().reverse().slice(0,4).map(card).join("")||'<div class="empty">Aucune fiche pour le moment.</div>';bindCards($("recent"));updateLevelUI()}
+
+function renderCourses(){const q=$("search").value.toLowerCase(),subjects=["Toutes",...new Set(courses.map(c=>c.subject))];$("filters").innerHTML=subjects.map(s=>`<button class="filter ${s===activeFilter?"active":""}" data-filter="${escapeHTML(s)}">${escapeHTML(s)}</button>`).join("");$("filters").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{activeFilter=b.dataset.filter;renderCourses()}));const found=courses.filter(c=>(activeFilter==="Toutes"||c.subject===activeFilter)&&(c.title+" "+c.subject+" "+c.content).toLowerCase().includes(q));$("allCourses").innerHTML=found.map(card).join("")||'<div class="empty">Aucun cours trouvé.</div>';bindCards($("allCourses"))}
+$("search").addEventListener("input",renderCourses);
+
+function newCourse(){editingId=null;uploadedImage="";$("courseForm").reset();$("editorTitle").textContent="Créer une fiche ✨";$("imagePreview").style.display="none";$("previewWrap").style.display="none";go("editor")}
+function openCourse(id){const c=courses.find(x=>String(x.id)===String(id));if(!c)return;currentId=c.id;$("detailTitle").textContent=c.title;$("detailSubject").textContent=c.subject;$("detailLevel").textContent=c.level;$("detailContent").innerHTML=renderContent(c.content);$("detailImage").style.display=c.image?"block":"none";if(c.image)$("detailImage").src=safeImage(c.image);$("editButton").onclick=()=>editCourse(c.id);$("deleteButton").onclick=()=>askDelete(c.id,c.title);go("detail")}
+function editCourse(id){const c=courses.find(x=>String(x.id)===String(id));if(!c)return;editingId=c.id;uploadedImage=c.image||"";$("editorTitle").textContent="Modifier ma fiche ✏️";$("title").value=c.title;$("subject").value=c.subject;$("level").value=c.level;$("content").value=c.content;$("imageUrl").value=c.image||"";$("imagePreview").style.display=c.image?"block":"none";if(c.image)$("imagePreview").src=c.image;$("previewWrap").style.display="none";go("editor")}
+function cancelEdit(){editingId=null;go("courses")}
+
+/* Custom delete confirmation */
+function askDelete(id,title){pendingDeleteId=id;$("deleteModalText").textContent=`Tu es sur le point de supprimer « ${title} ». Cette action est définitive.`;$("deleteModal").classList.add("show")}
+$("cancelDelete").onclick=()=>{$("deleteModal").classList.remove("show");pendingDeleteId=null};
+$("confirmDelete").onclick=()=>{if(pendingDeleteId==null)return;courses=courses.filter(x=>String(x.id)!==String(pendingDeleteId));saveData();$("deleteModal").classList.remove("show");pendingDeleteId=null;go("courses");toast("Fiche supprimée.")};
+
+$("courseForm").addEventListener("submit",e=>{e.preventDefault();const title=$("title").value.trim(),content=$("content").value.trim();if(!title||!content)return;const image=uploadedImage||safeUrl($("imageUrl").value.trim()),item={id:editingId??Date.now(),title,subject:$("subject").value,level:$("level").value,content,image};if(editingId!==null){const i=courses.findIndex(c=>String(c.id)===String(editingId));if(i>=0)courses[i]=item;toast("Fiche modifiée !")}else{courses.push(item);toast("Nouvelle fiche enregistrée !")}editingId=null;uploadedImage="";saveData();e.target.reset();$("imagePreview").style.display="none";$("previewWrap").style.display="none";go("courses")});
+
+function insertText(v){const t=$("content"),a=t.selectionStart,b=t.selectionEnd;t.setRangeText(v,a,b,"end");t.focus()}
+function insertColor(){const t=$("content"),a=t.selectionStart,b=t.selectionEnd;if(a===b){toast("Sélectionne d'abord le texte à colorer.");return}const selected=t.value.slice(a,b),v=`[color=${$("textColor").value}]${selected}[/color]`;t.setRangeText(v,a,b,"end");t.focus()}
+function togglePreview(){const show=$("previewWrap").style.display==="none";$("previewWrap").style.display=show?"block":"none";$("editorPreview").innerHTML=renderContent($("content").value)}
+$("content").addEventListener("input",()=>{if($("previewWrap").style.display!=="none")$("editorPreview").innerHTML=renderContent($("content").value)});
+$("imageUrl").addEventListener("input",()=>{if(!uploadedImage&&safeUrl($("imageUrl").value)){$("imagePreview").src=safeUrl($("imageUrl").value);$("imagePreview").style.display="block"}});
+function readImage(file,callback){if(!file)return;if(file.size>2*1024*1024){toast("Image trop lourde : maximum 2 Mo.");return}const r=new FileReader();r.onload=()=>callback(r.result);r.readAsDataURL(file)}
+$("imageFile").addEventListener("change",e=>readImage(e.target.files[0],src=>{uploadedImage=src;$("imagePreview").src=src;$("imagePreview").style.display="block";$("imageUrl").value="";toast("Image ajoutée !")}));
+$("inlineImage").addEventListener("change",e=>readImage(e.target.files[0],src=>{insertText(`\n![Image du cours](${src})\n`);e.target.value="";toast("Image insérée dans le cours !")}));
+function safeUrl(u){try{const x=new URL(u,location.href);return ["http:","https:"].includes(x.protocol)?x.href:""}catch{return ""}}
+
+/* Settings */
+const settingKeys=["primaryColor","backgroundColor","surfaceColor","fontSize","importantColor","exampleColor","formulaColor","rememberColor"];
+function applySettings(){const s=readJSON("revigo_settings",{});$("darkMode").checked=!!s.dark;document.body.classList.toggle("dark",!!s.dark);const map={primaryColor:"--primary",backgroundColor:"--bg",surfaceColor:"--surface",importantColor:"--important",exampleColor:"--example",formulaColor:"--formula",rememberColor:"--remember"};settingKeys.forEach(k=>{if(s[k])$(k).value=s[k];if(map[k]&&s[k])document.documentElement.style.setProperty(map[k],s[k])});if(s.fontSize)document.documentElement.style.setProperty("font-size",s.fontSize)}
+function storeSettings(){const s={dark:$("darkMode").checked};settingKeys.forEach(k=>s[k]=$(k).value);localStorage.setItem("revigo_settings",JSON.stringify(s));applySettings()}
+settingKeys.forEach(k=>$(k).addEventListener("input",storeSettings));$("darkMode").addEventListener("change",storeSettings);
+function resetSettings(){if(!confirm("Réinitialiser tous les paramètres d'apparence ?"))return;localStorage.removeItem("revigo_settings");const d={primaryColor:"#7657e8",backgroundColor:"#f6f5fb",surfaceColor:"#ffffff",fontSize:"15px",importantColor:"#d83d48",exampleColor:"#23834d",formulaColor:"#356acb",rememberColor:"#b77916"};settingKeys.forEach(k=>$(k).value=d[k]);$("darkMode").checked=false;applySettings();storeSettings();toast("Apparence réinitialisée.")}
+
+function exportData(){downloadJSON({app:"ReviGo",version:4,courses,quizzes,profile:userProfile,streak:readJSON(STREAK_KEY,{count:0}),xp:getXP(),groups},"mes-donnees-revigo.json");toast("Export prêt !")}
+function downloadJSON(data,name){const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+async function importPack(file){if(!file)return;try{const data=JSON.parse(await file.text()),incoming=Array.isArray(data)?data:data.courses;if(!Array.isArray(incoming))throw Error();if(!confirm("Importer "+incoming.length+" fiche(s) ? Les fiches existantes seront conservées."))return;let added=0;incoming.forEach(c=>{if(!c.title||!c.content)return;const exists=courses.some(x=>String(x.id)===String(c.id));courses.push({...c,id:exists?Date.now()+Math.random():(c.id??Date.now()+Math.random())});added++});saveData();updateDashboard();renderCourses();toast(added+" fiche(s) importée(s) !")}catch{toast("Fichier JSON invalide.")}}
+$("importFile").addEventListener("change",e=>{importPack(e.target.files[0]);e.target.value=""});$("groupImport").addEventListener("change",e=>{importPack(e.target.files[0]);e.target.value=""});
+
+function renderShareChecks(){$("shareChecks").innerHTML=courses.map(c=>`<label style="display:block;padding:8px"><input type="checkbox" class="share-check" value="${escapeHTML(c.id)}" checked> ${escapeHTML(c.title)} <small style="color:var(--muted)">(${escapeHTML(c.subject)})</small></label>`).join("")||"Aucune fiche à partager."}
+function exportSelected(){const ids=[...document.querySelectorAll(".share-check:checked")].map(x=>x.value),selected=courses.filter(c=>ids.includes(String(c.id)));if(!selected.length){toast("Sélectionne au moins une fiche.");return}downloadJSON({app:"ReviGo-share",version:1,courses:selected},"pack-revigo.json");toast("Pack de partage créé !")}
+
+/* Profile */
+function loadProfile(){userProfile=readJSON(PROFILE_KEY,null);if(userProfile?.name)updateProfileDisplay();else $("profileOverlay").classList.add("show")}
+function updateProfileDisplay(){if(!userProfile)return;$("welcomeTitle").textContent="Bienvenue, "+userProfile.name+" ! ✨";$("profileInfo").innerHTML="";const row=document.createElement("div");row.className="profile-user";const av=document.createElement("div");av.className="profile-avatar";if(userProfile.photo){const img=document.createElement("img");img.src=userProfile.photo;img.alt="";av.appendChild(img)}else{av.textContent=userProfile.name.charAt(0).toUpperCase()}const info=document.createElement("div"),strong=document.createElement("strong"),school=document.createElement("div");strong.textContent=userProfile.name;school.className="subtitle";school.textContent=userProfile.school?.name||"Aucun établissement";info.append(strong,school);row.append(av,info);$("profileInfo").append(row);const prev=$("profilePhotoPreview");if(prev){if(userProfile.photo){prev.src=userProfile.photo;prev.style.display="block"}else{prev.style.display="none";prev.removeAttribute("src")}}}
+function openProfileEditor(){$("profileOverlay").classList.add("show");$("profileName").value=userProfile?.name||"";$("schoolSearch").value=userProfile?.school?.name||"";selectedSchool=userProfile?.school||null;displaySelectedSchool();$("schoolResults").innerHTML="";$("schoolStatus").textContent=selectedSchool?"Établissement déjà sélectionné.":"Écris au moins 3 lettres pour rechercher."}
+function displaySelectedSchool(){const box=$("schoolSelected");if(!selectedSchool){box.hidden=true;box.textContent="";return}box.hidden=false;box.textContent="✓ "+selectedSchool.name+" • "+selectedSchool.city+" ("+selectedSchool.type+")"}
+async function searchSchools(q){const status=$("schoolStatus"),results=$("schoolResults");if(q.length<3){status.textContent="Écris au moins 3 lettres pour rechercher.";results.innerHTML="";return}status.textContent="Recherche en cours...";results.innerHTML="";try{const params=new URLSearchParams({where:"search(nom_etablissement, '"+q.replace(/'/g,"\\'")+"')",limit:"30"}),url="https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets/fr-en-annuaire-education/records?"+params;const res=await fetch(url);if(!res.ok)throw Error();const data=await res.json(),schools=(data.results||[]).map(s=>({name:s.nom_etablissement||"Établissement",type:s.type_etablissement||"Établissement",city:s.nom_commune||"",postal:s.code_postal||"",address:s.adresse_1||"",uai:s.identifiant_de_l_etablissement||""})).filter(s=>/collège|lycée/i.test(s.type));if(!schools.length){status.textContent="Aucun collège ou lycée trouvé.";return}status.textContent=schools.length+" établissement(s) trouvé(s).";schools.forEach(item=>{const b=document.createElement("button");b.type="button";b.className="school-result";const n=document.createElement("strong"),d=document.createElement("small");n.textContent=item.name;d.textContent=item.type+" • "+item.city+(item.postal?" ("+item.postal+")":"");b.append(n,d);b.onclick=()=>{selectedSchool=item;$("schoolSearch").value=item.name;results.innerHTML="";status.textContent="Établissement sélectionné.";displaySelectedSchool()};results.append(b)})}catch{status.textContent="Recherche momentanément indisponible."}}
+$("schoolSearch").addEventListener("input",()=>{selectedSchool=null;displaySelectedSchool();clearTimeout(schoolTimer);schoolTimer=setTimeout(()=>searchSchools($("schoolSearch").value.trim()),450)});
+$("profileForm").addEventListener("submit",e=>{e.preventDefault();const name=$("profileName").value.trim();if(name.length<2){toast("Entre un prénom ou un pseudo valide.");return}if(!selectedSchool){toast("Choisis un établissement dans les résultats.");return}userProfile={id:userProfile?.id||"RVG-"+Math.random().toString(36).slice(2,8).toUpperCase(),name,school:selectedSchool,photo:userProfile?.photo||"",createdAt:userProfile?.createdAt||new Date().toISOString()};localStorage.setItem(PROFILE_KEY,JSON.stringify(userProfile));$("profileOverlay").classList.remove("show");updateProfileDisplay();toast("Profil enregistré !")});
+
+/* Streak + XP system */
+function today(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function dayDiff(a,b){return Math.round((new Date(b+"T12:00:00")-new Date(a+"T12:00:00"))/86400000)}
+
+function getXP(){const d=readJSON(XP_KEY,{xp:0,level:1,lastStudyXP:""});return d}
+function saveXP(d){localStorage.setItem(XP_KEY,JSON.stringify(d))}
+function xpForLevel(lvl){return Math.floor(80 + (lvl-1)*45)} // progressive
+function calcLevel(xp){let level=1,remaining=xp;while(remaining>=xpForLevel(level)){remaining-=xpForLevel(level);level++}return {level,remaining,needed:xpForLevel(level)}}
+function addXP(amount,reason){const d=getXP();d.xp=(d.xp||0)+amount;const info=calcLevel(d.xp);d.level=info.level;saveXP(d);updateLevelUI();toast(`+${amount} XP ${reason||""} 🎉`);return d}
+function updateLevelUI(){const d=getXP();const info=calcLevel(d.xp||0);const pct=info.needed?info.remaining/info.needed:0;const circumference=2*Math.PI*38;const offset=circumference*(1-pct);
+  ["levelProgress","sideLevelProgress"].forEach(id=>{const el=$(id);if(el){el.style.strokeDasharray=circumference;el.style.strokeDashoffset=offset}});
+  if($("levelNum"))$("levelNum").textContent=info.level;
+  if($("sideLevelNum"))$("sideLevelNum").textContent=info.level;
+  if($("levelTitle"))$("levelTitle").textContent="Niveau "+info.level;
+  if($("sideLevelLabel"))$("sideLevelLabel").textContent="Niveau "+info.level;
+  if($("xpText"))$("xpText").textContent=`${info.remaining} / ${info.needed} XP pour le niveau ${info.level+1}`;
+  if($("sideXpText"))$("sideXpText").textContent=`${d.xp||0} XP total`;
+  if($("homeLevel"))$("homeLevel").textContent=info.level;
+}
+
+function updateStreak(){const s=readJSON(STREAK_KEY,{count:0,last:""});$("streakBig").textContent=s.count||0;$("streakCount").textContent=s.count||0;$("lastStudy").textContent=s.last?"Dernière journée validée : "+s.last:"Aucune session enregistrée.";const diff=s.last?dayDiff(s.last,today()):999;$("streakMessage").textContent=diff===0?"Bravo, ta journée est validée ! 🔥":diff===1?"Ta série t'attend. Révise aujourd'hui pour la continuer !":"Prêt à commencer une nouvelle série ?"}
+function markStudy(){const s=readJSON(STREAK_KEY,{count:0,last:""}),t=today();if(s.last===t){toast("Ta journée est déjà validée ! 🔥");return}const diff=s.last?dayDiff(s.last,t):999;s.count=diff===1?(s.count||0)+1:1;s.last=t;localStorage.setItem(STREAK_KEY,JSON.stringify(s));
+  // XP only once per day
+  const xpData=getXP();
+  if(xpData.lastStudyXP!==t){xpData.lastStudyXP=t;saveXP(xpData);addXP(15,"pour ta session de révision");}
+  updateStreak();updateDashboard();
+}
+
+/* Quizzes */
+function loadQuizzes(){quizzes=readJSON(QUIZ_KEY,[]);if(!Array.isArray(quizzes))quizzes=[]}
+function addQuestion(){const q=$("quizQuestion").value.trim(),a=$("quizA").value.trim(),b=$("quizB").value.trim(),c=$("quizC").value.trim(),answers=[a,b,c].filter(Boolean);if(!q||answers.length<2){toast("Ajoute une question et au moins deux réponses.");return}const correct=Number($("quizCorrect").value);if(correct>=answers.length){toast("La bonne réponse sélectionnée n'existe pas.");return}draftQuestions.push({q,answers,correct});$("quizQuestion").value="";$("quizA").value="";$("quizB").value="";$("quizC").value="";$("draftCount").textContent=draftQuestions.length+" question(s) ajoutée(s)";toast("Question ajoutée !")}
+function saveQuiz(){const title=$("quizTitle").value.trim()||"Mon quiz";if(!draftQuestions.length){toast("Ajoute au moins une question.");return}quizzes.push({id:Date.now(),title,questions:draftQuestions});localStorage.setItem(QUIZ_KEY,JSON.stringify(quizzes));draftQuestions=[];$("draftCount").textContent="0 question ajoutée";$("quizTitle").value="";renderQuizList();toast("Quiz enregistré !")}
+function renderQuizList(){$("quizList").innerHTML=quizzes.map(q=>`<div class="profile-user" style="margin:10px 0"><div style="flex:1"><strong>${escapeHTML(q.title)}</strong><div class="subtitle">${q.questions.length} question(s)</div></div><button class="primary" onclick="startQuiz(${q.id})">Jouer</button><button class="danger" onclick="deleteQuiz(${q.id})">×</button></div>`).join("")||'<div class="empty">Aucun quiz pour le moment.</div>'}
+function deleteQuiz(id){if(!confirm("Supprimer ce quiz ?"))return;quizzes=quizzes.filter(q=>q.id!==id);localStorage.setItem(QUIZ_KEY,JSON.stringify(quizzes));renderQuizList()}
+function startQuiz(id){activeQuiz=quizzes.find(q=>q.id===id);if(!activeQuiz)return;quizIndex=0;quizScore=0;answered=false;$("quizPlay").hidden=false;$("playTitle").textContent=activeQuiz.title;showQuestion();$("quizPlay").scrollIntoView({behavior:"smooth"})}
+function showQuestion(){const q=activeQuiz.questions[quizIndex];$("playProgress").textContent=(quizIndex+1)+" / "+activeQuiz.questions.length;$("playQuestion").textContent=q.q;$("playFeedback").textContent="";$("nextQuestion").hidden=true;$("playOptions").innerHTML="";q.answers.forEach((a,i)=>{const b=document.createElement("button");b.className="quiz-option";b.textContent=String.fromCharCode(65+i)+". "+a;b.onclick=()=>answerQuestion(i,b);$("playOptions").append(b)})}
+function answerQuestion(i,button){if(answered)return;answered=true;const q=activeQuiz.questions[quizIndex],buttons=[...$("playOptions").children];buttons.forEach((b,j)=>{b.disabled=true;if(j===q.correct)b.style.borderColor="#23834d"});if(i===q.correct){quizScore++;addXP(10,"bonne réponse !");$("playFeedback").textContent="Bonne réponse ! +10 XP 🎉"}else{$("playFeedback").textContent="Pas tout à fait. La bonne réponse était : "+q.answers[q.correct]}$("nextQuestion").hidden=false;$("nextQuestion").textContent=quizIndex===activeQuiz.questions.length-1?"Voir mon résultat":"Question suivante →"}
+function nextQuizQuestion(){if(quizIndex<activeQuiz.questions.length-1){quizIndex++;answered=false;showQuestion()}else{$("playQuestion").textContent="Quiz terminé !";$("playOptions").innerHTML="";$("playFeedback").textContent="Résultat : "+quizScore+" / "+activeQuiz.questions.length;$("nextQuestion").hidden=true;if(quizScore>0)markStudy()}}
+
+/* Groups */
+function loadGroups(){groups=readJSON(GROUPS_KEY,[]);if(!Array.isArray(groups))groups=[]}
+function saveGroups(){localStorage.setItem(GROUPS_KEY,JSON.stringify(groups))}
+function updateGroupSchoolInfo(){const el=$("groupSchoolInfo");if(userProfile?.school){el.innerHTML=`<strong>${escapeHTML(userProfile.school.name)}</strong><br><span class="subtitle">${escapeHTML(userProfile.school.city)} • ${escapeHTML(userProfile.school.type)}</span>`}else{el.textContent="Aucun établissement. Complète ton profil d'abord."}}
+
+function copyPhotoPrompt(){const t=$("photoPromptText");t.select();navigator.clipboard.writeText(t.value).then(()=>toast("Prompt copié !")).catch(()=>toast("Sélectionne et copie manuellement."))};
+
+/* Mascot (Mochi) */
+const mascotReplies = {
+  default: "Miaou ! Je suis Mochi, ton chat de révision. Demande-moi comment faire une affiche, organiser tes fiches, réviser efficacement, ou n'importe quelle astuce de collège/lycée 😺",
+  affiche: "Pour une belle affiche de révision :\n1. Titre gros et clair en haut\n2. 3-5 points max (pas trop de texte)\n3. Utilise des couleurs et des pictos\n4. Mets les formules dans des cadres\n5. Laisse de l'espace blanc\nTu peux faire ça dans Canva ou sur papier !",
+  reviser: "Astuce pro :\n• Relis ta fiche une fois\n• Cache-la et réécris les points clés de mémoire\n• Fais un mini-quiz\n• Explique le cours à voix haute (même à moi 😺)\nLa méthode active marche beaucoup mieux que juste relire.",
+  fiche: "Pour une bonne fiche :\n• Un titre clair\n• Des sous-parties avec ##\n• Encadrés [[important]], [[example]], [[formula]], [[remember]]\n• Peu de phrases, beaucoup de listes\n• Une image si ça aide\nTu peux tout faire dans l'éditeur Révi'Go !",
+  organisation: "Organise-toi comme ça :\n1. Crée une fiche par chapitre\n2. Mets la matière et le niveau\n3. Fais des quiz régulièrement\n4. Valide ta journée de révision chaque soir\n5. Regarde ta barre de niveau monter 🔥",
+  motivation: "Tu progresses déjà rien qu'en ouvrant Révi'Go ! Chaque petite session compte. Valide ta journée, gagne de l'XP, et regarde ton niveau monter. Mochi croit en toi 💪🐱",
+  niveau: "Tu gagnes de l'XP en :\n• Répondant correctement aux quiz (+10 XP)\n• Validant une vraie session de révision (+15 XP, 1 fois/jour)\nLa barre ronde se remplit petit à petit. Plus tu es régulier, plus tu montes de niveau !",
+  groupe: "Dans Groupes tu peux créer un espace pour ta classe ou ton établissement. Envoie des messages et partage tes fiches. Pour l'instant c'est local, mais c'est déjà super pour s'entraîner !",
+  photo: "Va dans Paramètres → « Fiche depuis une photo ». Clique sur Générer le prompt, copie-le dans ChatGPT et envoie ta photo de cours. ChatGPT te sortira une fiche déjà formatée pour Révi'Go !"
+};
+function getMascotReply(text){
+  const raw=(text||"").trim();
+  const t=raw.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+  const name=(typeof pet!=="undefined"&&pet.name)||"Mochi";
+  const user=(userProfile&&userProfile.name)||"toi";
+  const p=(typeof pet!=="undefined"&&pet.personality)||"motivant";
+  const pick=a=>a[Math.floor(Math.random()*a.length)];
+  const has=(...ks)=>ks.some(k=>t.includes(k));
+
+  // --- Salutations ---
+  if(!t) return pick(["Miaou ?","Je t'écoute 😺","Dis-moi tout…"]);
+  if(/^(bonjour|salut|coucou|hello|hey|yo|bjr|slt|cc|wesh|bonsoir|hi)\b/.test(t) || has("hello","hey toi"))
+    return pick([
+      "Coucou "+user+" ! Moi c'est "+name+". On révise ?","Hey "+user+" ✨ Prêt(e) à gagner de l'XP ?",
+      "Salut ! Dis « quiz » et je t'interroge sur tes fiches.","Bonjour ! Stress, méthode, matières… je gère.",
+      "Coucouu ! Une fiche, un quiz, ou juste une blague ?","Wesh "+user+" 🔥 On cartonne aujourd'hui ?",
+      "Hello ! Besoin d'un plan de révision express ?"
+    ]);
+  if(has("ca va","comment vas","tu vas","la forme","quoi de neuf","tu deviens"))
+    return pick(["Ça va super, merci "+user+" ! Et toi ?","Nickel. Un chapitre qui bloque ?","Tranquille. Motivation de 1 à 10 ?","Au top. On lance un mini-quiz ?"]);
+  if(has("bonne nuit","a demain","a plus","bye","ciao","bonne soiree","bonne journee","je me casse","j y vais","a toute"))
+    return pick(["À plus ! Valide ta journée si tu as travaillé 🌙","Bonne soiréé. Même 10 min comptent.","A demain, "+name+" garde ta série 🔥","Bye ! Un quiz express demain matin ?"]);
+  if(has("merci","thanks","thx","c cool","trop bien","nice","super","genial","parfait"))
+    return pick(["De rien ! 😺","Avec plaisir.","Content d'avoir aidé.","Miaou ✨","Haha ok boss."]);
+  if(/^(ok|oui|non|ouais|nan|daccord|d accord|vasy|vas y|carrément|carrement)\b/.test(t))
+    return pick(["Ok !","C'est noté.","Go go go.","Parfait.","On enchaîne ?"]);
+
+  // --- Identité / app ---
+  if(has("qui es tu","t es qui","ton nom","presente toi","comment tu t","c est qui"))
+    return "Je suis "+name+", ton chat de révision. Personnalité : "+p+". Tu changes mon nom, ma photo et mon style dans Paramètres.";
+  if(has("personalite","personnalite","change de style","ton style"))
+    return "Style actuel : « "+p+" ». Paramètres → Ton compagnon pour changer (motivant, drôle, calme, strict, hyper).";
+  if(has("que peux tu","tu sais faire","tes fonctions","aide moi a quoi","tu sers a"))
+    return "Je peux :\n• faire un quiz sur TES fiches\n• expliquer des méthodes de révision\n• motiver / gérer le stress\n• aider maths, français, anglais…\n• parler groupes, XP, affiches\nDis juste ce dont tu as besoin.";
+
+  // --- Quiz intelligent ---
+  if(has("quiz","interroge","teste moi","test moi","question","entraine","fait moi un","fais moi un","interro")){
+    if(!courses||!courses.length) return "Tu n'as aucune fiche. Crée-en une, ensuite je t'interroge dessus !";
+    let pool=courses.slice();
+    const subjects=["maths","mathematiques","francais","anglais","svt","physique","chimie","histoire","geo","geographie","techno","nsi","espagnol","allemand"];
+    for(const s of subjects){ if(t.includes(s)){ const f=courses.filter(c=>String(c.subject||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").includes(s)); if(f.length){pool=f;break;} } }
+    const c=pool[Math.floor(Math.random()*pool.length)];
+    const content=String(c.content||"").replace(/\[\[[^\]]+\]\]/g," ");
+    const parts=content.split(/[\n\.!\?]+/).map(x=>x.replace(/^#+\s*/,"").trim()).filter(x=>x.length>22&&x.length<170);
+    if(!parts.length) return "La fiche « "+c.title+" » est trop courte. Enrichis-la, puis redemande un quiz !";
+    const fact=parts[Math.floor(Math.random()*parts.length)];
+    return pick([
+      "Quiz (« "+c.title+" » – "+c.subject+") :\nExplique avec tes mots : « "+fact.slice(0,130)+" »",
+      "Sans regarder la fiche « "+c.title+" », reformule :\n« "+fact.slice(0,120)+" »",
+      "Oral express ("+c.subject+") : que signifie ce passage ?\n« "+fact.slice(0,120)+" »",
+      "Question : quel est l'idée principale ici ?\n« "+fact.slice(0,120)+" »\nRéponds, puis dis « autre quiz »."
+    ]);
+  }
+  if(has("corrige","correction","c est juste","bonne reponse","j ai dit"))
+    return pick(["Compare avec ta fiche et surligne ce qui manquait.","Cache → réécris → vérifie. Classique mais ultra efficace.","Relis les encadrés important / formula / remember."]);
+  if(has("autre quiz","encore un quiz","next quiz","une autre question"))
+    return getMascotReply("quiz");
+
+  // --- Méthodes ---
+  if(has("comment revis","methode","technique","retenir","memoriser","apprendre vite","efficace","pomodoro","active"))
+    return pick([
+      "Méthode active : 1 lecture → cache → réécris → quiz → explique à voix haute.",
+      "Pomodoro : 25 min focus + 5 min pause. 4 cycles = pause longue.",
+      "Fiche courte > pavé. Essentiel + 2 exemples + 1 formule.",
+      "Le soir : 10 min de rappel du matin. La mémoire adore ça.",
+      "Enseigne le cours à "+name+" : si tu bloques, c'est le trou à revoir."
+    ]);
+  if(has("affiche","poster","presentation","canva","expose","diapo"))
+    return "Affiche efficace :\n1. Titre énorme\n2. 3 à 5 idées max\n3. Pictos + couleurs\n4. Formules dans des cadres\n5. Beaucoup d'espace vide\nCanva ou papier, les deux marchent.";
+  if(has("fiche","resume","synthese","schema","carte mentale"))
+    return "Fiche top : titre clair, ## parties, listes, encadrés [[important]] [[example]] [[formula]] [[remember]]. Évite les pavés.";
+  if(has("organis","planif","planning","emploi du temps","agenda","planning"))
+    return "Plan simple :\n• 1 matière prioritaire / jour\n• 1 fiche / chapitre\n• 1 mini-quiz\n• valider la série le soir\nLa régularité bat le bachotage.";
+
+  // --- Emotions ---
+  if(has("motiv","courage","fatigue","demotiv","marre","j en peux","sos","nul","je suis nul","abandon","degoute","flemme","pas envie"))
+    return pick([
+      "15 minutes chrono > 0. "+name+" est avec toi 💪",
+      "Reprends un chapitre FACILE pour relancer la machine.",
+      "Tu n'as pas besoin d'être parfait, juste régulier.",
+      "Ok mode encouragement : tu avances déjà en étant ici.",
+      "Même les chats font des pauses. 10 min chrono, puis on y va.",
+      "Stop ruminer. Ouvre une fiche. Chronomètre 12 minutes."
+    ]);
+  if(has("stress","angoisse","panique","peur","controle","exam","examen","brevet","bac","ds ","interro","evaluation"))
+    return pick([
+      "Plan anti-stress : 1) points à retenir 2) mini-quiz 3) sommeil.",
+      "Liste 5 notions max. Seulement ça. Pas tout le chapitre.",
+      "Respiration 4-4-4 : inspire 4s, retiens 4s, expire 4s. Puis une fiche.",
+      "Le stress baisse quand tu sais EXACTEMENT quoi revoir.",
+      "Tu as déjà travaillé. Fais confiance au travail passé."
+    ]);
+
+  // --- App features ---
+  if(has("niveau","xp","serie","streak","points","level","progression","barre"))
+    return "XP : +10 bonne réponse quiz, +15 session validée (1×/jour). La barre ronde se remplit progressivement. Pas de farming.";
+  if(has("groupe","message","invitation","code","ami","classe","discut","messagerie"))
+    return "Messages : crée un groupe → partage le code. L'autre rejoint avec le code (Firebase connecté). Bouton Quitter pour partir.";
+  if(has("photo","chatgpt","scanner","ocr","image de cours"))
+    return "Paramètres → Fiche depuis une photo → génère le prompt → envoie photo + prompt à ChatGPT.";
+  if(has("profil","etablissement","college","lycee","ecole"))
+    return "Paramètres → Mon profil pour le nom, l'établissement et ta photo.";
+  if(has("installer","pwa","ecran d accueil","application"))
+    return "Tu peux installer Révi'Go comme une app (bouton d'installation ou menu du navigateur → Installer).";
+
+  // --- Matières ---
+  if(has("maths","mathematiques","pythagore","thales","fraction","equation","algebre","geometrie","calcul","second degre","fonction"))
+    return pick([
+      "Maths : formule → 2 exemples → refaire sans regarder.",
+      "Pythagore : a² + b² = c² sur triangle rectangle.",
+      "Fractions : même dénominateur pour +/−, simplifie toujours.",
+      "Géométrie : schéma propre + hypothèses/conclusion.",
+      "Dis « quiz maths » pour t'entraîner sur tes fiches maths."
+    ]);
+  if(has("francais","conjugaison","orthographe","dissertation","redaction","figure de style","grammaire","neologisme"))
+    return pick(["Français : définition + exemple + astuce.","Comparaison (comme) ≠ métaphore (sans comme).","Rédaction : plan en 3 parties avant d'écrire.","Dis « quiz français » si tu as des fiches."]);
+  if(has("anglais","english","vocabulaire","grammar","irregular","present perfect"))
+    return pick(["Anglais : 5 mots/jour > 50 la veille.","Verbes irréguliers par paquets de 10.","Fais une phrase avec chaque nouveau mot.","Quiz : dis « quiz anglais »."]);
+  if(has("svt","biologie","cellule","ecosysteme","adn","digestion"))
+    return "SVT : schéma légendé + 5 mots-clés + un exemple du cours. Puis mini-quiz.";
+  if(has("physique","chimie","atome","force","energie","reaction","ohm","newton"))
+    return "Physique-chimie : formule, unités, 1 exercice type. Ne mélange pas les grandeurs.";
+  if(has("histoire","geo","geographie","guerre","revolution","carte","dates"))
+    return "Histoire-géo : dates clés + causes/conséquences + carte mentale. Pas de pavés.";
+  if(has("techno","nsi","python","code","informatique","algorithm"))
+    return "Techno/NSI : vocabulaire précis + petit schéma + étapes. Entraîne-toi sur un exemple simple.";
+  if(has("espagnol","allemand","italien","langue"))
+    return "Langues : vocabulaire quotidien + 5 phrases modèles + quiz oral. La régularité gagne.";
+
+  // --- Blagues & fun ---
+  if(has("blague","joke","rire","drole","humour","marrant"))
+    return pick([
+      "Pourquoi les livres de maths sont tristes ? Trop de problèmes 😹",
+      "Comble du chat de révision : faire une pause… et oublier de revenir.",
+      "Pythagore entre dans un bar. L'hypoténuse prend une racine carrée.",
+      "Pourquoi les élèves aiment les pauses ? C'est la seule heure où ils sont à l'heure.",
+      "Un chat fort en contrôle ? Un chat-mpion.",
+      "J'ai voulu révisionner… j'ai ouvert Netflix. Échec critique.",
+      "Les atomes ne mentent jamais : ils n'ont rien à cacher (sauf les électrons).",
+      "Le professeur : « conjugue je réussis ». L'élève : « je réussis, tu réussis… » — « Enfin ! »"
+    ]);
+  if(has("je t aime","mignon","bg","beau","belle","love","trop fort","t es cool","gentil"))
+    return pick(["Évidemment 😺","Toi aussi tu gères.","Miaou académique.","Merci ! Maintenant 1 question de quiz."]);
+  if(has("dodo","dormir","sieste","fatigue","insomnie"))
+    return "Le sommeil fixe la mémoire. Mieux vaut dormir que révisionner à 2h du matin.";
+  if(has("faim","manger","pizza","sucre","gouter","goûter"))
+    return "Pause goûter OK. Puis 15 min de fiche. Le cerveau aime le glucose… avec modération.";
+  if(has("musique","chanson","rap","spotify","playlist"))
+    return "Musique OK en révision si sans paroles (lofi). Avec paroles = cerveau distrait.";
+  if(has("jeu","jouer","minecraft","fortnite","tiktok","instagram","scroll"))
+    return pick(["Deal : 20 min de révision → 10 min de jeu. Chronomètre.","Un quiz d'abord, scroll ensuite. T'es plus fort que l'algo 😼"]);
+
+  // --- Temps ---
+  if(has("demain","aujourd hui","ce soir","matin","weekend","vacances","semaine"))
+    return pick(["Plan du jour : 1 matière prioritaire + 1 quiz court.","Ce soir : 15 min de rappel, pas un marathon.","Weekend = 2 sessions légères > 1 session de 4h."]);
+
+  // --- Fallback intelligent ---
+  if(t.length < 3) return pick(["Encore un mot ou deux 😺","Je n'ai pas tout capté…"]);
+  if(has("pourquoi","c est quoi","cest quoi","explique","definition","keske","qu est ce"))
+    return "Donne-moi la notion exacte (ex. « explique Pythagore », « c'est quoi une métaphore ») et je t'aide. Ou dis « quiz » pour t'entraîner sur tes fiches.";
+
+  return pick([
+    "Hmm… dis « quiz », « comment réviser », « stress », « maths » ou « blague » !",
+    "Je comprends mieux avec des mots-clés : révision, fiche, quiz, matière, motivation…",
+    "Reformule en une phrase simple, je te guide concrètement.",
+    "Tu peux dire : « j'ai un DS demain », « quiz anglais », « je suis fatigué »…",
+    "Mode aide activé. Que veux-tu débloquer ?",
+    "Essaie « quiz » pour une question tirée de TES fiches 🔥",
+    "Miaou. Encore un détail et "+name+" te répond au top 🐱"
+  ]);
+}
+function addMascotMsg(text,who){const div=document.createElement("div");div.className="msg "+who;div.textContent=text;$("mascotMessages").append(div);$("mascotMessages").scrollTop=$("mascotMessages").scrollHeight}
+function sendMascotMessage(){const input=$("mascotInput");const text=input.value.trim();if(!text)return;addMascotMsg(text,"user");input.value="";setTimeout(()=>{addMascotMsg(getMascotReply(text),"bot")},400)}
+$("mascotInput").addEventListener("keydown",e=>{if(e.key==="Enter")sendMascotMessage()});
+$("mascotBtn").addEventListener("click",()=>{const p=$("mascotPanel");p.classList.toggle("show");if(p.classList.contains("show")&&!$("mascotMessages").children.length){addMascotMsg(mascotReplies.default,"bot")}});
+
+/* Init */
+function initMascotImage(){
+  // Fallback emoji if base64 incomplete
+  const imgData = "data:image/svg+xml,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#a8a4b8"/><circle cx="35" cy="42" r="6" fill="#fff"/><circle cx="65" cy="42" r="6" fill="#fff"/><circle cx="35" cy="42" r="3" fill="#333"/><circle cx="65" cy="42" r="3" fill="#333"/><ellipse cx="50" cy="58" rx="8" ry="5" fill="#f8b4b4"/><path d="M20 25 Q30 5 40 28" fill="#a8a4b8"/><path d="M80 25 Q70 5 60 28" fill="#a8a4b8"/><circle cx="28" cy="55" r="7" fill="#fff" opacity=".7"/><circle cx="72" cy="52" r="5" fill="#fff" opacity=".6"/></svg>`);
+  $("mascotImg").src = imgData;
+  $("mascotAvatar").src = imgData;
+}
+
+loadCourses();loadQuizzes();loadGroups();loadPet();applySettings();updateDashboard();renderCourses();loadProfile();updateStreak();renderQuizList();updateLevelUI();initMascotImage();
+
+
+/* ===== Outils de révision ===== */
+let focusSeconds=25*60, focusInterval=null, focusRunning=false;
+function renderFocusTimer(){
+  const m=String(Math.floor(focusSeconds/60)).padStart(2,"0");
+  const s=String(focusSeconds%60).padStart(2,"0");
+  const el=$("focusTimerDisplay"); if(el) el.textContent=m+":"+s;
+  const btn=$("focusStartBtn"); if(btn) btn.textContent=focusRunning?"Ⅱ Pause":"▶ Démarrer";
+}
+function setFocusMinutes(min,button){
+  clearInterval(focusInterval);focusInterval=null;focusRunning=false;focusSeconds=min*60;
+  document.querySelectorAll(".timer-preset").forEach(x=>x.classList.toggle("active",x===button));
+  if($("focusTimerHint")) $("focusTimerHint").textContent="Durée réglée sur "+min+" minutes.";
+  renderFocusTimer();
+}
+function resetFocusTimer(){
+  clearInterval(focusInterval);focusInterval=null;focusRunning=false;
+  const active=document.querySelector(".timer-preset.active");
+  focusSeconds=(Number(active&&active.dataset.min)||25)*60;
+  if($("focusTimerHint")) $("focusTimerHint").textContent="Minuteur remis à zéro. Prêt quand tu l'es.";
+  renderFocusTimer();
+}
+function toggleFocusTimer(){
+  if(focusRunning){clearInterval(focusInterval);focusInterval=null;focusRunning=false;renderFocusTimer();return;}
+  if(focusSeconds<=0) resetFocusTimer();
+  focusRunning=true;renderFocusTimer();
+  focusInterval=setInterval(()=>{
+    focusSeconds=Math.max(0,focusSeconds-1);renderFocusTimer();
+    if(focusSeconds===0){
+      clearInterval(focusInterval);focusInterval=null;focusRunning=false;
+      if($("focusTimerHint")) $("focusTimerHint").textContent="Session terminée ! Fais une pause et coche ta progression 🎉";
+      toast("Bravo ! Session de révision terminée 🎉");markStudy();
+    }
+  },1000);
+}
+function openRandomCourse(){
+  if(!courses.length){toast("Crée d'abord une fiche !");return;}
+  const c=courses[Math.floor(Math.random()*courses.length)];
+  if($("randomCourseHint")) $("randomCourseHint").textContent="Aujourd'hui : "+c.title;
+  openCourse(c.id);
+}
+function saveQuickNotes(){
+  const value=$("quickNotes").value;
+  localStorage.setItem("revigo_quick_notes",value);
+  $("quickNotesCount").textContent=value.length+" / 1200";
+  toast("Notes enregistrées sur cet appareil 📝");
+}
+function updateChecklist(){
+  const checks=[...document.querySelectorAll(".daily-check")];
+  const done=checks.filter(x=>x.checked).length;
+  const fill=$("checkProgressFill");if(fill)fill.style.width=(done/checks.length*100)+"%";
+  const label=$("checkProgressText");if(label)label.textContent=done+" / "+checks.length+" étapes terminées";
+  if(done===checks.length && done>0) markStudy();
+}
+function initStudyTools(){
+  const notes=$("quickNotes");
+  if(notes){notes.value=localStorage.getItem("revigo_quick_notes")||"";if($("quickNotesCount"))$("quickNotesCount").textContent=notes.value.length+" / 1200";notes.addEventListener("input",()=>{$("quickNotesCount").textContent=notes.value.length+" / 1200";});}
+  document.querySelectorAll(".daily-check").forEach(x=>x.addEventListener("change",updateChecklist));
+  renderFocusTimer();updateChecklist();
+}
+
+/* PWA install */
+
+
+/* ===== COMPAGNON + PROFIL PHOTO ===== */
+const DEFAULT_PET_SVG="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#a8a4b8"/><circle cx="35" cy="42" r="6" fill="#fff"/><circle cx="65" cy="42" r="6" fill="#fff"/><circle cx="35" cy="42" r="3" fill="#333"/><circle cx="65" cy="42" r="3" fill="#333"/><ellipse cx="50" cy="58" rx="8" ry="5" fill="#f8b4b4"/><path d="M20 25 Q30 5 40 28" fill="#a8a4b8"/><path d="M80 25 Q70 5 60 28" fill="#a8a4b8"/></svg>');
+function loadPet(){pet=readJSON(PET_KEY,{name:"Mochi",photo:"",personality:"motivant"});if(!pet.name)pet.name="Mochi";if(!pet.personality)pet.personality="motivant";applyPetUI()}
+function savePet(){localStorage.setItem(PET_KEY,JSON.stringify(pet));applyPetUI()}
+function applyPetUI(){const src=pet.photo||DEFAULT_PET_SVG;if($("mascotImg"))$("mascotImg").src=src;if($("mascotAvatar"))$("mascotAvatar").src=src;if($("petPhotoPreview"))$("petPhotoPreview").src=src;if($("mascotNameLabel"))$("mascotNameLabel").textContent=(pet.name||"Mochi")+" 🐱";if($("petName"))$("petName").value=pet.name||"Mochi";if($("petPersonality"))$("petPersonality").value=pet.personality||"motivant"}
+function savePetSettings(){pet.name=((($("petName")&&$("petName").value)||"").trim()||"Mochi").slice(0,20);pet.personality=($("petPersonality")&&$("petPersonality").value)||"motivant";savePet();toast(pet.name+" enregistré ("+pet.personality+")")}
+function resetPetPhoto(){pet.photo="";savePet();toast("Apparence par défaut")}
+function removeProfilePhoto(){if(!userProfile)return;userProfile.photo="";localStorage.setItem(PROFILE_KEY,JSON.stringify(userProfile));updateProfileDisplay();toast("Photo de profil supprimée")}
+document.addEventListener("DOMContentLoaded",function(){});
+setTimeout(function(){
+  const inp=$("profilePhotoInput");
+  if(inp&&!inp._bound){inp._bound=1;inp.addEventListener("change",function(e){const f=e.target.files&&e.target.files[0];if(!f)return;if(f.size>1.5*1024*1024){toast("Max 1,5 Mo");return}const r=new FileReader();r.onload=function(){if(!userProfile){toast("Enregistre d'abord ton profil");return}userProfile.photo=r.result;localStorage.setItem(PROFILE_KEY,JSON.stringify(userProfile));updateProfileDisplay();toast("Photo ajoutée")};r.readAsDataURL(f);e.target.value=""})}
+  const pinp=$("petPhotoInput");
+  if(pinp&&!pinp._bound){pinp._bound=1;pinp.addEventListener("change",function(e){const f=e.target.files&&e.target.files[0];if(!f)return;if(f.size>1.5*1024*1024){toast("Max 1,5 Mo");return}const r=new FileReader();r.onload=function(){pet.photo=r.result;savePet();toast("Nouvelle apparence")};r.readAsDataURL(f);e.target.value=""})}
+},0);
+
+
+/* ===== FIREBASE + MESSAGERIE ===== */
+const FB_CFG_KEY="revigo_firebase_config";
+const DEFAULT_FIREBASE_CONFIG={
+  apiKey:"AIzaSyBHfZC77hascWK-iYiOSvWxL9t-_zH1b90",
+  authDomain:"revigo-94eed.firebaseapp.com",
+  projectId:"revigo-94eed",
+  storageBucket:"revigo-94eed.firebasestorage.app",
+  messagingSenderId:"870877947846",
+  appId:"1:870877947846:web:c08ccefd912bdf27ff4c7"
+};
+let fbApp=null, fbAuth=null, fbDb=null, fbUser=null, fbReady=false;
+let unsubMessages=null, unsubGroups=null;
+
+function getFirebaseConfig(){
+  try{const s=JSON.parse(localStorage.getItem(FB_CFG_KEY)||"null"); if(s&&s.apiKey) return s;}catch(e){}
+  return DEFAULT_FIREBASE_CONFIG;
+}
+function setFirebaseStatus(msg){
+  const a=$("firebaseStatus"), b=$("firebaseStatusGroups");
+  if(a) a.textContent=msg; if(b) b.textContent=msg;
+}
+
+async function initFirebase(){
+  const cfg=getFirebaseConfig();
+  if(!cfg||!cfg.apiKey){ fbReady=false; setFirebaseStatus("Firebase : non configuré"); return false; }
+  try{
+    if(typeof firebase==="undefined") throw new Error("SDK non chargé (ouvre le site en https)");
+    if(!firebase.apps.length) fbApp=firebase.initializeApp(cfg); else fbApp=firebase.app();
+    fbAuth=firebase.auth(); fbDb=firebase.firestore();
+    if(!fbAuth.currentUser){ const cred=await fbAuth.signInAnonymously(); fbUser=cred.user; }
+    else fbUser=fbAuth.currentUser;
+    fbReady=true;
+    setFirebaseStatus("Firebase : connecté ✓ " + (fbUser.uid||"").slice(0,8)+"…");
+    if($("firebaseConfigBox")) $("firebaseConfigBox").value=JSON.stringify(cfg,null,2);
+    listenMyGroups();
+    return true;
+  }catch(err){
+    console.error(err); fbReady=false;
+    const code=err.code||""; const msg=err.message||String(err);
+    setFirebaseStatus("Firebase : erreur — "+(code?code+" | ":"")+msg);
+    toast("Erreur Firebase : "+(code||msg));
+    return false;
+  }
+}
+function saveFirebaseConfig(){
+  let raw=($("firebaseConfigBox")&&$("firebaseConfigBox").value||"").trim();
+  if(!raw){toast("Colle la config");return;}
+  try{
+    if(raw.indexOf("{")>=0) raw=raw.slice(raw.indexOf("{"), raw.lastIndexOf("}")+1);
+    let cfg; try{cfg=JSON.parse(raw);}catch(e){
+      let js=raw.replace(/([\{,]\s*)([A-Za-z0-9_]+)\s*:/g,'$1"$2":').replace(/'/g,'"').replace(/,(\s*[}\]])/g,"$1");
+      cfg=JSON.parse(js);
+    }
+    if(!cfg.apiKey||!cfg.projectId) throw new Error("apiKey/projectId manquants");
+    localStorage.setItem(FB_CFG_KEY, JSON.stringify(cfg));
+    if($("firebaseConfigBox")) $("firebaseConfigBox").value=JSON.stringify(cfg,null,2);
+    toast("Config OK"); initFirebase();
+  }catch(e){ toast("Config invalide : "+e.message); }
+}
+function disconnectFirebase(){
+  if(unsubMessages){unsubMessages();unsubMessages=null;}
+  if(unsubGroups){unsubGroups();unsubGroups=null;}
+  localStorage.removeItem(FB_CFG_KEY); fbReady=false; fbUser=null;
+  setFirebaseStatus("Firebase : déconnecté (mode local)");
+  renderGroups();
+}
+
+function listenMyGroups(){
+  if(!fbReady||!fbUser) return;
+  if(unsubGroups) unsubGroups();
+  unsubGroups=fbDb.collection("groups").where("memberUids","array-contains",fbUser.uid)
+    .onSnapshot(snap=>{
+      const online=[];
+      snap.forEach(doc=>{
+        const d=doc.data()||{};
+        const prev=groups.find(x=>String(x.id)===String(doc.id));
+        online.push({id:doc.id,name:d.name||"Groupe",code:d.code||"",school:d.school||"",members:d.memberNames||[],memberUids:d.memberUids||[],online:true,messages:(prev&&prev.messages)||[]});
+      });
+      const localOnly=groups.filter(g=>!g.online && !online.some(o=>o.code&&g.code&&o.code===g.code));
+      groups=online.concat(localOnly);
+      try{saveGroups();}catch(e){}
+      renderGroups();
+      if(activeGroupId){
+        const g=groups.find(x=>String(x.id)===String(activeGroupId));
+        if(!g) closeGroupChat();
+        else if($("activeGroupMembers")) $("activeGroupMembers").textContent=(g.members||[]).length+" membre(s)";
+      }
+    }, err=>{ console.error(err); toast("Erreur groupes : "+err.message); });
+}
+
+async function createGroupOnline(name){
+  const code="RVG-"+Math.random().toString(36).slice(2,8).toUpperCase();
+  const me=(userProfile&&userProfile.name)||"Anonyme";
+  const ref=fbDb.collection("groups").doc();
+  await ref.set({name,code,school:(userProfile&&userProfile.school&&userProfile.school.name)||"",schoolUai:(userProfile&&userProfile.school&&userProfile.school.uai)||"",createdAt:firebase.firestore.FieldValue.serverTimestamp(),createdBy:fbUser.uid,memberUids:[fbUser.uid],memberNames:[me]});
+  await fbDb.collection("groupCodes").doc(code).set({groupId:ref.id});
+  await ref.collection("messages").add({from:"Système",fromUid:"system",text:"Groupe créé par "+me+". Code : "+code,at:firebase.firestore.FieldValue.serverTimestamp(),system:true});
+  toast("Groupe créé ! Code : "+code);
+  openGroupChat(ref.id);
+}
+async function joinGroupOnline(code){
+  code=String(code||"").trim().toUpperCase();
+  const codeDoc=await fbDb.collection("groupCodes").doc(code).get();
+  if(!codeDoc.exists){toast("Code introuvable");return;}
+  const groupId=codeDoc.data().groupId;
+  const ref=fbDb.collection("groups").doc(groupId);
+  const snap=await ref.get();
+  if(!snap.exists){toast("Groupe introuvable");return;}
+  const me=(userProfile&&userProfile.name)||"Anonyme";
+  const d=snap.data()||{};
+  if((d.memberUids||[]).indexOf(fbUser.uid)>=0){toast("Déjà membre");openGroupChat(groupId);return;}
+  await ref.update({memberUids:firebase.firestore.FieldValue.arrayUnion(fbUser.uid),memberNames:firebase.firestore.FieldValue.arrayUnion(me)});
+  await ref.collection("messages").add({from:"Système",fromUid:"system",text:me+" a rejoint le groupe",at:firebase.firestore.FieldValue.serverTimestamp(),system:true});
+  toast("Groupe rejoint !"); openGroupChat(groupId);
+}
+async function leaveGroupOnline(id){
+  const ref=fbDb.collection("groups").doc(String(id));
+  const me=(userProfile&&userProfile.name)||"Anonyme";
+  try{
+    await ref.update({memberUids:firebase.firestore.FieldValue.arrayRemove(fbUser.uid),memberNames:firebase.firestore.FieldValue.arrayRemove(me)});
+    await ref.collection("messages").add({from:"Système",fromUid:"system",text:me+" a quitté le groupe",at:firebase.firestore.FieldValue.serverTimestamp(),system:true});
+  }catch(e){console.error(e);}
+  if(unsubMessages){unsubMessages();unsubMessages=null;}
+  groups=groups.filter(x=>String(x.id)!==String(id));
+  try{saveGroups();}catch(e){}
+  if(String(activeGroupId)===String(id)) closeGroupChat();
+  renderGroups(); toast("Groupe quitté");
+}
+function listenGroupMessages(groupId){
+  if(unsubMessages){unsubMessages();unsubMessages=null;}
+  if(!fbReady) return;
+  unsubMessages=fbDb.collection("groups").doc(String(groupId)).collection("messages").orderBy("at","asc")
+    .onSnapshot(snap=>{
+      const msgs=[];
+      snap.forEach(doc=>{
+        const d=doc.data()||{}; let at=d.at;
+        if(at&&at.toDate) at=at.toDate().toISOString(); else if(!at) at=new Date().toISOString();
+        msgs.push({from:d.from||"?",text:d.text||"",at,system:!!d.system});
+      });
+      const g=groups.find(x=>String(x.id)===String(groupId));
+      if(g) g.messages=msgs;
+      if(String(activeGroupId)===String(groupId)) renderGroupMessages();
+    }, err=>{ console.error(err); toast("Erreur messages : "+err.message); });
+}
+async function sendGroupMessageOnline(text){
+  const me=(userProfile&&userProfile.name)||"Anonyme";
+  await fbDb.collection("groups").doc(String(activeGroupId)).collection("messages").add({from:me,fromUid:fbUser.uid,text,at:firebase.firestore.FieldValue.serverTimestamp(),system:false});
+}
+async function shareFicheOnline(c){
+  const me=(userProfile&&userProfile.name)||"Anonyme";
+  const text="📎 Fiche : « "+c.title+" » ("+c.subject+")\n\n"+String(c.content||"").slice(0,400)+(String(c.content||"").length>400?"…":"");
+  await fbDb.collection("groups").doc(String(activeGroupId)).collection("messages").add({from:me,fromUid:fbUser.uid,text,at:firebase.firestore.FieldValue.serverTimestamp(),system:false});
+  toast("Fiche partagée !");
+}
+
+function createGroup(){
+  const name=($("groupName")&&$("groupName").value||"").trim();
+  if(!name){toast("Nom requis");return;}
+  if(!userProfile||!userProfile.school){toast("Complète ton profil (établissement)");return;}
+  if(!fbReady){toast("Connexion aux groupes indisponible. Vérifie ta connexion internet puis recharge Révi’Go.");return;}
+  createGroupOnline(name).catch(e=>{console.error(e);toast(e.message||"Erreur");});
+  if($("groupName")) $("groupName").value="";
+}
+function joinGroupByCode(){
+  const code=($("joinCode")&&$("joinCode").value||"").trim().toUpperCase();
+  if(!code){toast("Code requis");return;}
+  if(!fbReady){toast("Connexion aux groupes indisponible. Vérifie ta connexion internet puis recharge Révi’Go.");return;}
+  joinGroupOnline(code).then(()=>{if($("joinCode"))$("joinCode").value="";}).catch(e=>{console.error(e);toast(e.message||"Erreur");});
+}
+function leaveGroup(id){
+  const g=groups.find(x=>String(x.id)===String(id)); if(!g) return;
+  if(!confirm("Quitter « "+(g.name||"")+" » ?")) return;
+  if(fbReady && g.online){ leaveGroupOnline(id).catch(e=>toast(e.message||"Erreur")); return; }
+  groups=groups.filter(x=>String(x.id)!==String(id)); saveGroups();
+  if(String(activeGroupId)===String(id)) closeGroupChat();
+  renderGroups(); toast("Groupe quitté");
+}
+function leaveActiveGroup(){ if(activeGroupId) leaveGroup(activeGroupId); }
+
+function openGroupChat(id){
+  activeGroupId=id;
+  const g=groups.find(x=>String(x.id)===String(id));
+  if($("chatPlaceholder")) $("chatPlaceholder").style.display="none";
+  const panel=$("groupChatPanel");
+  if(panel){ panel.hidden=false; panel.style.display="flex"; }
+  if($("activeGroupName")) $("activeGroupName").textContent=(g&&g.name)||"Groupe";
+  if($("activeGroupCode")) $("activeGroupCode").textContent=(g&&g.code)||"—";
+  if($("activeGroupMembers")) $("activeGroupMembers").textContent=((g&&g.members)||[]).length+" membre(s)";
+  renderGroups();
+  if(fbReady) listenGroupMessages(id);
+  renderGroupMessages();
+}
+function closeGroupChat(){
+  activeGroupId=null;
+  if(unsubMessages){unsubMessages();unsubMessages=null;}
+  const panel=$("groupChatPanel");
+  if(panel){ panel.hidden=true; panel.style.display="none"; }
+  if($("chatPlaceholder")) $("chatPlaceholder").style.display="grid";
+  renderGroups();
+}
+function renderGroups(){
+  const box=$("groupList"); if(!box) return;
+  const q=(($("convSearch")&&$("convSearch").value)||"").toLowerCase();
+  let list=groups.slice();
+  if(q) list=list.filter(g=>(g.name+" "+(g.code||"")+" "+(g.school||"")).toLowerCase().includes(q));
+  if(!list.length){ box.innerHTML='<div class="empty" style="border:0;padding:24px">Aucun groupe.<br>Crée-en un ou entre un code.</div>'; return; }
+  box.innerHTML="";
+  list.forEach(function(g){
+    const item=document.createElement("div");
+    item.className="conv-item"+(String(g.id)===String(activeGroupId)?" active":"");
+    item.addEventListener("click", function(){ openGroupChat(g.id); });
+    const av=document.createElement("div");
+    av.className="conv-avatar";
+    av.textContent=(g.name||"?").charAt(0).toUpperCase();
+    const meta=document.createElement("div");
+    meta.className="conv-meta";
+    const strong=document.createElement("strong");
+    strong.textContent=g.name||"Groupe";
+    const small=document.createElement("small");
+    const last=(g.messages&&g.messages.length)?g.messages[g.messages.length-1].text:(g.online?"En ligne":"Local");
+    small.textContent=String(last).slice(0,60);
+    meta.appendChild(strong); meta.appendChild(small);
+    item.appendChild(av); item.appendChild(meta);
+    box.appendChild(item);
+  });
+}
+function renderGroupMessages(){
+  const box=$("groupMessages"); if(!box) return;
+  const g=groups.find(x=>String(x.id)===String(activeGroupId));
+  if(!g){ box.innerHTML='<div class="bubble system">Ouverture…</div>'; return; }
+  if($("activeGroupMembers")) $("activeGroupMembers").textContent=(g.members||[]).length+" membre(s)";
+  const me=(userProfile&&userProfile.name)||"Moi";
+  const msgs=g.messages||[];
+  if(!msgs.length){ box.innerHTML='<div class="bubble system">Aucun message. Dis bonjour 👋</div>'; return; }
+  box.innerHTML=msgs.map(m=>{
+    if(m.system||m.from==="Système") return '<div class="bubble system">'+escapeHTML(m.text)+'</div>';
+    const mine=m.from===me;
+    const when=m.at?new Date(m.at).toLocaleString("fr-FR",{hour:"2-digit",minute:"2-digit",day:"2-digit",month:"2-digit"}):"";
+    return '<div class="bubble '+(mine?"me":"other")+'">'+(mine?"":'<div class="who">'+escapeHTML(m.from)+'</div>')+'<div>'+escapeHTML(m.text)+'</div><div class="when">'+escapeHTML(when)+'</div></div>';
+  }).join("");
+  box.scrollTop=box.scrollHeight;
+}
+function shareFicheToGroup(){
+  if(!activeGroupId){toast("Ouvre un groupe");return;}
+  if(!courses.length){toast("Aucune fiche");return;}
+  const titles=courses.map((c,i)=>(i+1)+". "+c.title).join("\n");
+  const choice=prompt("Numéro de la fiche :\n"+titles);
+  const idx=parseInt(choice,10)-1;
+  if(isNaN(idx)||idx<0||idx>=courses.length){toast("Numéro invalide");return;}
+  if(!fbReady){toast("Connexion aux groupes indisponible. Vérifie ta connexion internet puis recharge Révi’Go.");return;}
+  shareFicheOnline(courses[idx]).catch(e=>toast(e.message||"Erreur"));
+}
+function sendGroupMessage(){
+  if(!activeGroupId){toast("Ouvre un groupe");return;}
+  const input=$("groupMessage"); const text=(input&&input.value||"").trim(); if(!text) return;
+  if(!fbReady){toast("Connexion aux groupes indisponible. Vérifie ta connexion internet puis recharge Révi’Go.");return;}
+  sendGroupMessageOnline(text).then(()=>{if(input)input.value="";}).catch(e=>{console.error(e);toast(e.message||"Envoi impossible");});
+}
+
+
+/* ===== PIXEL CAT + ROUTE ===== */
+function drawPixelCat(ctx, frame){
+  const p = (x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(x,y,w,h)};
+  ctx.clearRect(0,0,64,64);
+  // body
+  p(16,28,32,24,'#9a9aab'); p(18,30,28,20,'#b7b7c8');
+  // head
+  p(18,10,28,22,'#a3a3b5'); p(20,12,24,18,'#c2c2d3');
+  // ears
+  p(18,6,8,10,'#8f8fa3'); p(38,6,8,10,'#8f8fa3'); p(20,8,4,6,'#f2b6c2'); p(40,8,4,6,'#f2b6c2');
+  // white spots
+  p(24,34,10,8,'#fff'); p(36,40,8,6,'#fff'); p(22,16,6,5,'#fff');
+  // eyes
+  const eyeY = frame%2===0?18:19;
+  p(24,eyeY,4,4,'#2b2b36'); p(36,eyeY,4,4,'#2b2b36'); p(25,eyeY,1,1,'#fff'); p(37,eyeY,1,1,'#fff');
+  // nose / mouth
+  p(30,24,4,2,'#e89aaa'); p(28,27,8,1,'#5a5a6a');
+  // legs
+  const leg = frame%2===0?0:2;
+  p(20,50,8,10,'#8f8fa3'); p(36,50+leg,8,10,'#8f8fa3');
+  // tail
+  p(46,34,10,4,'#8f8fa3'); p(54,30,4,8,'#8f8fa3');
+}
+
+function initPixelCat(){
+  const wrap=$("pixelCatWrap"); const canvas=$("pixelCat"); const bubble=$("pixelCatBubble");
+  if(!wrap||!canvas) return;
+  const ctx=canvas.getContext("2d");
+  let frame=0, x=window.innerWidth-100, y=window.innerHeight-120;
+  try{ const s=JSON.parse(localStorage.getItem("revigo_cat_pos")||"null"); if(s){x=s.x;y=s.y;} }catch(e){}
+  const place=()=>{ wrap.style.left=Math.max(8,Math.min(window.innerWidth-80,x))+"px"; wrap.style.top=Math.max(8,Math.min(window.innerHeight-80,y))+"px"; };
+  place();
+  setInterval(()=>{ frame++; drawPixelCat(ctx, frame); }, 400);
+  drawPixelCat(ctx,0);
+
+  let dragging=false, ox=0, oy=0, moved=false;
+  const down=(cx,cy)=>{ dragging=true; moved=false; wrap.classList.add("dragging"); const r=wrap.getBoundingClientRect(); ox=cx-r.left; oy=cy-r.top; };
+  const move=(cx,cy)=>{ if(!dragging) return; moved=true; x=cx-ox; y=cy-oy; place(); canvas.classList.add("walk"); };
+  const up=()=>{ if(!dragging) return; dragging=false; wrap.classList.remove("dragging"); canvas.classList.remove("walk");
+    localStorage.setItem("revigo_cat_pos", JSON.stringify({x,y}));
+    if(!moved){ // open chat
+      const p=$("mascotPanel"); if(p){ p.classList.toggle("show"); if(p.classList.contains("show")&&$("mascotMessages")&&!$("mascotMessages").children.length){ if(typeof addMascotMsg==="function") addMascotMsg("Coucou ! Moi c'est "+((typeof pet!=="undefined"&&pet.name)||"Mochi")+" 🐱 Dis-moi un truc !","bot"); } }
+      if(bubble){ bubble.textContent=pickCatIdle(); bubble.classList.add("show"); setTimeout(()=>bubble.classList.remove("show"),1800); }
+    }
+  };
+  wrap.addEventListener("mousedown",e=>{e.preventDefault();down(e.clientX,e.clientY)});
+  window.addEventListener("mousemove",e=>move(e.clientX,e.clientY));
+  window.addEventListener("mouseup",up);
+  wrap.addEventListener("touchstart",e=>{const t=e.touches[0];down(t.clientX,t.clientY)},{passive:true});
+  window.addEventListener("touchmove",e=>{const t=e.touches[0];move(t.clientX,t.clientY)},{passive:true});
+  window.addEventListener("touchend",up);
+  // idle speech
+  setInterval(()=>{ if(bubble && Math.random()<0.35){ bubble.textContent=pickCatIdle(); bubble.classList.add("show"); setTimeout(()=>bubble.classList.remove("show"),2200);} }, 14000);
+}
+function pickCatIdle(){
+  const name=(typeof pet!=="undefined"&&pet.name)||"Mochi";
+  const a=["Miaou~","On révise ?","XP !","Quiz ?","Je m'ennuie…","Tu gères 💪","Nyan !",name+" est là","Hydrate-toi","5 min de fiche ?","🔥 série","Besoin d'aide ?"];
+  return a[Math.floor(Math.random()*a.length)];
+}
+
+function getRouteState(){
+  const xp=(typeof getXP==="function"?getXP():readJSON(XP_KEY,{total:0})).total||0;
+  const streak=(readJSON(STREAK_KEY,{count:0}).count)||0;
+  const nFiches=(courses&&courses.length)||0;
+  const nQuiz=(typeof quizzes!=="undefined"&&quizzes)?quizzes.length:0;
+  return {xp,streak,nFiches,nQuiz};
+}
+function renderRoute(){
+  const st=getRouteState();
+  const steps=[
+    {id:"start",title:"Bienvenue sur Révi'Go",desc:"Crée ton profil et explore l'app.",need:()=>!!userProfile, reward:"Badge : Explorateur"},
+    {id:"fiche1",title:"Première fiche",desc:"Crée ou ouvre une fiche de cours.",need:()=>st.nFiches>=1, reward:"+Thème de départ · Badge Carnet"},
+    {id:"quiz1",title:"Premier quiz",desc:"Lance ou crée un quiz.",need:()=>st.nQuiz>=1 || st.xp>=10, reward:"Badge Cerveau"},
+    {id:"streak3",title:"Série de 3 jours",desc:"Valide ta révision 3 jours d'affilée.",need:()=>st.streak>=3, reward:"Badge Flamme"},
+    {id:"xp100",title:"100 XP",desc:"Accumule 100 points d'expérience.",need:()=>st.xp>=100, reward:"Badge Étoile · Conseil pro"},
+    {id:"fiches5",title:"5 fiches",desc:"Construis une vraie collection.",need:()=>st.nFiches>=5, reward:"Badge Bibliothèque"},
+    {id:"streak7",title:"Série de 7 jours",desc:"Une semaine de régularité.",need:()=>st.streak>=7, reward:"Badge Légende"},
+    {id:"xp500",title:"500 XP",desc:"Niveau expert en vue.",need:()=>st.xp>=500, reward:"Badge Diamant"},
+  ];
+  let current=-1;
+  const box=$("routeSteps"); if(!box) return;
+  box.innerHTML=steps.map((s,i)=>{
+    const done=!!s.need();
+    if(!done && current<0) current=i;
+    const cls=done?"done":(current===i?"current":"");
+    return '<div class="route-step '+cls+'"><h3>'+s.title+'</h3><p>'+s.desc+'</p><span class="route-reward">'+s.reward+'</span></div>';
+  }).join("");
+  if($("routeLevelTag")) $("routeLevelTag").textContent="Niveau "+Math.max(1, steps.filter(s=>s.need()).length);
+  const badges=[
+    {ico:"🧭",name:"Explorateur",ok:!!userProfile},
+    {ico:"📓",name:"Carnet",ok:st.nFiches>=1},
+    {ico:"🧠",name:"Cerveau",ok:st.nQuiz>=1||st.xp>=10},
+    {ico:"🔥",name:"Flamme",ok:st.streak>=3},
+    {ico:"⭐",name:"Étoile",ok:st.xp>=100},
+    {ico:"📚",name:"Bibliothèque",ok:st.nFiches>=5},
+    {ico:"👑",name:"Légende",ok:st.streak>=7},
+    {ico:"💎",name:"Diamant",ok:st.xp>=500},
+  ];
+  const bg=$("badgeGrid"); if(bg) bg.innerHTML=badges.map(b=>'<div class="badge '+(b.ok?"":"locked")+'"><span class="ico">'+b.ico+'</span><strong>'+b.name+'</strong></div>').join("");
+}
+
+// hook navigation data-page route
+document.querySelectorAll('.nav button[data-page]').forEach(btn=>{
+  // leave existing handlers; augment go if exists
+});
+
+let installPromptEvent = null;
+const installButton = $("installAppBtn");
+const installHint = $("installHint");
+function isAppAlreadyInstalled(){const standalone=window.matchMedia("(display-mode: standalone)").matches||window.matchMedia("(display-mode: fullscreen)").matches||window.matchMedia("(display-mode: minimal-ui)").matches;return standalone||window.navigator.standalone===true}
+function hideInstallButton(message){if(installButton)installButton.hidden=true;if(installHint&&message)installHint.textContent=message}
+function showInstallButton(message){if(isAppAlreadyInstalled()){hideInstallButton("Révi'Go est déjà installée sur cet appareil. 🎉");return}if(installButton){installButton.hidden=false;installButton.disabled=false;installButton.textContent="⬇ Installer Révi'Go"}if(installHint&&message)installHint.textContent=message}
+if(isAppAlreadyInstalled()){hideInstallButton("Révi'Go est déjà installée sur cet appareil. 🎉")}else{showInstallButton("Appuie ici pour installer Révi'Go sur ton appareil.")}
+window.addEventListener("beforeinstallprompt",event=>{event.preventDefault();installPromptEvent=event;showInstallButton("L'installation de Révi'Go est disponible !")});
+window.addEventListener("appinstalled",()=>{installPromptEvent=null;hideInstallButton("Révi'Go est installée. Bonne révision ! 🎉")});
+if(installButton){installButton.addEventListener("click",async()=>{if(isAppAlreadyInstalled()){hideInstallButton("Révi'Go est déjà installée sur cet appareil. 🎉");return}if(installPromptEvent){const promptEvent=installPromptEvent;installPromptEvent=null;await promptEvent.prompt();const choice=await promptEvent.userChoice;if(choice&&choice.outcome==="accepted"){if(installHint)installHint.textContent="Installation acceptée ! Révi'Go va être ajoutée à ton appareil."}else if(installHint){installHint.textContent="Installation annulée. Tu pourras réessayer quand tu veux."}return}const ua=navigator.userAgent||"";if(/iphone|ipad|ipod/i.test(ua)){if(installHint)installHint.textContent="Pour installer : ouvre Révi'Go dans Safari, appuie sur Partager, puis « Sur l’écran d’accueil » et « Ajouter »."}else if(/android/i.test(ua)){if(installHint)installHint.textContent="Ouvre cette page dans Google Chrome, puis menu ⋮ > « Installer l'application »."}else if(installHint){installHint.textContent="Dans Chrome ou Edge, ouvre le menu du navigateur puis choisis « Installer Révi'Go »."}})}
+if("serviceWorker" in navigator && location.protocol==="https:"){window.addEventListener("load",()=>{navigator.serviceWorker.register("./sw.js").catch(error=>{console.error("Service worker Révi'Go :",error);if(installHint)installHint.textContent="Le service worker n'a pas pu démarrer."})})}
+</script>
+</body></html>
