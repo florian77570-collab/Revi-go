@@ -324,6 +324,39 @@ body.dark .toast{background:#3a3554}
 .bottom-nav button.active{color:var(--primary)}
 .bottom-nav button.active .bi{transform:scale(1.12)}
 
+/* Progression (hero + parcours) */
+.prog-hero{display:grid;grid-template-columns:auto 1fr auto;gap:26px;align-items:center;background:linear-gradient(120deg,var(--surface) 40%,var(--soft));border:1px solid var(--border);border-radius:22px;box-shadow:var(--shadow-sm);padding:24px 28px;margin-bottom:16px}
+.prog-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.status-pill{display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:999px;background:var(--soft);font-weight:800;font-size:13px}
+.status-pill.flame{background:#fff3e8;color:#e67a00}
+body.dark .status-pill.flame{background:#3d2c1e;color:#ffb066}
+.status-pill.xp{background:var(--soft);color:var(--primary)}
+.xp-line{height:10px;border-radius:9px;background:var(--surface2);border:1px solid var(--border);overflow:hidden;margin-top:12px;max-width:420px}
+.xp-line span{display:block;width:0;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--primary),var(--primary2));transition:width .6s ease}
+.prog-right{text-align:center;padding:0 10px}
+.path-track{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;max-width:none}
+.path-node{cursor:default}
+.path-node button,.path-node{border:1px solid var(--border);background:var(--surface)}
+.path-node .prog{height:4px;border-radius:4px;background:var(--surface2);margin-top:8px;overflow:hidden}
+.path-node .prog span{display:block;height:100%;background:linear-gradient(90deg,var(--primary),var(--primary2))}
+.path-node.done{border-color:var(--primary);background:linear-gradient(135deg,var(--surface),var(--soft))}
+.path-node.current{border-color:var(--gold);box-shadow:0 0 0 3px rgba(245,185,66,.25)}
+.path-node.auto-done{border-color:var(--ok)}
+
+/* Boutique */
+.shop-cats{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.shop-item{position:relative}
+.shop-item .si-swatch{width:44px;height:44px;border-radius:50%;margin:0 auto;display:block;border:3px solid var(--border)}
+.shop-item .owned-tag{position:absolute;top:8px;right:8px;font-size:11px}
+
+/* Confettis */
+.confetti{position:fixed;top:-12px;width:9px;height:14px;border-radius:2px;z-index:500;pointer-events:none;animation:confFall linear forwards}
+@keyframes confFall{to{transform:translateY(105vh) rotate(720deg);opacity:.9}}
+
+/* Thème Mochi (appliqué via --mochi) */
+.msg.bot{background:var(--mochi,var(--soft))}
+.mochi-header{background:linear-gradient(120deg,var(--mochi,var(--soft)),var(--surface))}
+
 /* Print */
 #printArea{display:none}
 @media print{
@@ -427,7 +460,6 @@ body.dark .toast{background:#3a3554}
     <button data-page="editor">＋ Créer</button>
     <button data-page="quiz">🧠 Quiz</button>
     <button data-page="progress">📈 Progression</button>
-    <button data-page="route">🗺️ Route</button>
     <button data-page="shop">🛍️ Boutique</button>
     <button data-page="settings">⚙ Paramètres</button>
   </nav>
@@ -470,10 +502,11 @@ body.dark .toast{background:#3a3554}
 
   <div class="hub-grid" style="margin-bottom:16px">
     <article class="hub-card">
-      <div class="hub-card-top"><span class="hub-icon">🐱</span><span class="hub-tag">MOCHI</span></div>
-      <h3 style="margin-top:10px"><span class="mochi-av" id="mochiWidgetAv">🐱<span class="acc" id="mochiWidgetAcc"></span></span> <span id="mochiWidgetName">Mochi</span></h3>
+      <div class="hub-card-top"><span class="hub-icon">🐱</span><span class="hub-tag" id="mochiTag">MOCHI</span></div>
+      <h3 style="margin-top:10px" id="mochiWidgetName">Mochi</h3>
       <div class="mochi-line" id="mochiWidgetLine">Coucou ! On révise quoi aujourd'hui ?</div>
-      <button class="secondary hub-wide" style="width:100%" type="button" onclick="openMochi()">💬 Parler à Mochi</button>
+      <button class="secondary hub-wide" style="width:100%" type="button" onclick="openMochi()" id="mochiTalkBtn">💬 Parler à Mochi</button>
+      <div id="boosterStatus" class="subtitle" style="font-size:11px;margin-top:8px"></div>
     </article>
     <article class="hub-card">
       <div class="hub-card-top"><span class="hub-icon">🎯</span><span class="hub-tag">DÉFIS DU JOUR</span></div>
@@ -515,6 +548,9 @@ body.dark .toast{background:#3a3554}
 
   <div class="section-title"><h2>⭐ Fiches épinglées</h2></div>
   <div class="courses" id="pinnedList"></div>
+
+  <div class="section-title"><h2>🔁 À revoir aujourd'hui</h2></div>
+  <div class="courses" id="dueList"></div>
 
   <div class="section-title"><h2>Reprendre mes révisions</h2><button class="secondary" onclick="go('courses')">Tout voir →</button></div>
   <div class="courses" id="recent"></div>
@@ -605,55 +641,89 @@ body.dark .toast{background:#3a3554}
 
 <!-- ============ PROGRESSION ============ -->
 <section class="page" id="progress">
-  <div class="topbar"><div><h1>Ma progression 📈</h1><div class="subtitle">XP, niveaux, série et statistiques.</div></div></div>
-  <div class="panel" style="text-align:center">
-    <div class="level-circle">
-      <svg width="92" height="92" viewBox="0 0 90 90">
-        <circle class="bg" cx="45" cy="45" r="38"></circle>
-        <circle class="progress" id="levelProgress" cx="45" cy="45" r="38" stroke-dasharray="239" stroke-dashoffset="239"></circle>
-      </svg>
-      <div class="level-num" id="levelNum">1</div>
+  <div class="topbar"><div><h1>Ma progression 📈</h1><div class="subtitle">Niveau, série, parcours et statistiques, tout au même endroit.</div></div></div>
+
+  <div class="prog-hero">
+    <div class="prog-left">
+      <div class="level-circle">
+        <svg width="92" height="92" viewBox="0 0 90 90">
+          <circle class="bg" cx="45" cy="45" r="38"></circle>
+          <circle class="progress" id="levelProgress" cx="45" cy="45" r="38" stroke-dasharray="239" stroke-dashoffset="239"></circle>
+        </svg>
+        <div class="level-num" id="levelNum">1</div>
+      </div>
     </div>
-    <h2 id="levelTitle">Niveau 1</h2>
-    <p class="subtitle" id="xpText">0 / 100 XP pour le prochain niveau</p>
+    <div class="prog-mid">
+      <h2 id="levelTitle" style="font-size:22px">Niveau 1</h2>
+      <p class="subtitle" id="xpText" style="margin-top:4px">0 / 100 XP pour le prochain niveau</p>
+      <div class="xp-line"><span id="xpLineFill"></span></div>
+      <div class="prog-chips">
+        <span class="status-pill flame">🔥 <span id="flameCount">0</span> jours de série</span>
+        <span class="status-pill xp">✨ <span id="xpCount">0</span> XP au total</span>
+        <span class="status-pill">📚 <span id="progFiches">0</span> fiches</span>
+      </div>
+      <button class="primary" style="margin-top:14px" onclick="markStudy()">J'ai révisé aujourd'hui ✓ <small style="opacity:.8">(+15 XP)</small></button>
+      <p id="streakMessage" class="subtitle" style="margin-top:8px">Commence ta série aujourd'hui !</p>
+      <p id="lastStudy" class="subtitle" style="font-size:11px">Aucune session enregistrée.</p>
+    </div>
+    <div class="prog-right">
+      <div class="flame">🔥</div>
+      <h1 style="font-size:40px"><span id="streakBig">0</span></h1>
+      <p class="subtitle">jours d'affilée</p>
+    </div>
   </div>
-  <div class="panel" style="text-align:center">
-    <div class="flame">🔥</div>
-    <h1><span id="streakBig">0</span> jour(s)</h1>
-    <p class="subtitle">Ta série actuelle</p>
-    <p id="streakMessage" class="subtitle">Commence ta série aujourd'hui !</p>
-    <button class="primary" onclick="markStudy()">J'ai révisé aujourd'hui ✓ <small style="opacity:.8">(+15 XP)</small></button>
-    <p id="lastStudy" class="subtitle">Aucune session enregistrée.</p>
+
+  <div class="panel">
+    <div class="panel-head"><h2>🗺️ Parcours Révi'Go</h2><span class="badge-sr" id="routeLevelTag">Étape 1</span></div>
+    <div class="quote-box" style="margin:12px 0 16px;max-width:none"><q id="dailyQuote">Charge ta citation du jour…</q><footer id="dailyQuoteAuthor">— Révi'Go</footer></div>
+    <div class="path-track" id="pathTrack"></div>
   </div>
+
+  <div class="panel">
+    <h2>🏅 Badges</h2>
+    <div class="badge-grid" id="badgeGrid" style="margin-top:12px"></div>
+  </div>
+
   <div class="panel">
     <h2>📊 Fiches par matière</h2>
     <div class="chart-box"><canvas id="subjectChart" height="220"></canvas></div>
   </div>
 </section>
 
-<!-- ============ ROUTE ============ -->
-<section class="page" id="route">
-  <div class="quote-box"><q id="dailyQuote">Charge ta citation du jour…</q><footer id="dailyQuoteAuthor">— Révi'Go</footer></div>
-  <div class="path-unit panel" style="display:flex;justify-content:space-between;align-items:center;background:linear-gradient(135deg,var(--primary),var(--primary2));color:#fff;border:0">
-    <div><small style="opacity:.85">TON PARCOURS RÉVI'GO</small><h2 id="pathUnitTitle" style="color:#fff">Route de révision</h2></div>
-    <div style="font-size:26px">🗺️</div>
-  </div>
-  <div class="path-track" id="pathTrack"></div>
-  <div class="panel" style="max-width:520px;margin:20px auto 0">
-    <h2>Badges débloqués</h2>
-    <div class="badge-grid" id="badgeGrid" style="margin-top:12px"></div>
-  </div>
-</section>
-
 <!-- ============ BOUTIQUE ============ -->
 <section class="page" id="shop">
-  <div class="topbar"><div><h1>Boutique Mochi 🛍️</h1><div class="subtitle">Dépense tes XP pour habiller ton compagnon.</div></div>
+  <div class="topbar"><div><h1>Boutique 🛍️</h1><div class="subtitle">Dépense tes XP en thèmes, boosters et protections de série.</div></div>
   <div class="pill" style="background:var(--soft);color:var(--primary);font-weight:900;padding:10px 16px;border-radius:999px">✨ <span id="shopXp">0</span> XP</div></div>
-  <div class="panel" style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">
-    <span class="mochi-av" style="font-size:56px" id="shopMochi">🐱<span class="acc" id="shopMochiAcc"></span></span>
-    <div><h2 id="shopMochiName">Mochi</h2><p class="subtitle" id="shopMochiAccName">Aucun accessoire équipé.</p></div>
+
+  <div class="shop-cats">
+    <button class="chip active" data-cat="themes" onclick="setShopCat('themes',this)">🎨 Thèmes</button>
+    <button class="chip" data-cat="boosters" onclick="setShopCat('boosters',this)">⚡ Boosters</button>
+    <button class="chip" data-cat="protections" onclick="setShopCat('protections',this)">🛡️ Protections</button>
   </div>
-  <div class="shop-grid" id="shopGrid"></div>
+
+  <div id="shopCatThemes">
+    <div class="panel">
+      <h2>🎨 Thèmes de Mochi</h2>
+      <p class="subtitle">Change la couleur des bulles et de l'ambiance de Mochi partout dans l'app.</p>
+      <div class="shop-grid" id="themeGrid" style="margin-top:12px"></div>
+    </div>
+  </div>
+
+  <div id="shopCatBoosters" style="display:none">
+    <div class="panel">
+      <h2>⚡ Boosters</h2>
+      <p class="subtitle">Des bonus temporaires pour progresser plus vite.</p>
+      <div class="shop-grid" id="boosterGrid" style="margin-top:12px"></div>
+    </div>
+  </div>
+
+  <div id="shopCatProtections" style="display:none">
+    <div class="panel">
+      <h2>🛡️ Protections de série</h2>
+      <p class="subtitle">Un bouclier sauve automatiquement ta série 🔥 si tu rates un jour.</p>
+      <div class="shop-grid" id="protectionGrid" style="margin-top:12px"></div>
+    </div>
+  </div>
 </section>
 
 <!-- ============ PARAMÈTRES ============ -->
@@ -779,10 +849,10 @@ body.dark .toast{background:#3a3554}
 </nav>
 
 <!-- ===== Mochi ===== -->
-<button class="mochi-fab" id="mochiFab" title="Parler à Mochi"><span class="mochi-av" style="font-size:26px" id="mochiFabAv">🐱</span><span class="acc" id="mochiFabAcc"></span></button>
+<button class="mochi-fab" id="mochiFab" title="Parler à Mochi">🐱</button>
 <div class="mochi-panel" id="mochiPanel">
   <div class="mochi-header">
-    <span class="mh-av" id="mochiPanelAv">🐱<span class="acc" id="mochiPanelAcc"></span></span>
+    <span class="mh-av" id="mochiPanelAv">🐱</span>
     <div><strong id="mochiNameLabel">Mochi 🐱</strong><small id="mochiRole">Ton assistant de révision</small></div>
     <button class="ghost" style="margin-left:auto" onclick="toggleMochi()">✕</button>
   </div>
@@ -840,8 +910,7 @@ function go(id){
   document.querySelectorAll(".nav button, .bottom-nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id||(id==="detail"&&b.dataset.page==="courses")));
   if(id==="courses")renderCourses();
   if(id==="quiz"){renderQuizList();fillAutoQuizSource()}
-  if(id==="progress"){updateLevelUI();drawSubjectChart()}
-  if(id==="route")renderRoute();
+  if(id==="progress"){updateLevelUI();drawSubjectChart();renderRoute()}
   if(id==="shop")renderShop();
   if(id==="settings")applyPetUI();
   updateDashboard();
@@ -899,8 +968,13 @@ function updateDashboard(){
   $("homeLevel").textContent=getXP().level||1;
   renderList($("recent"),courses.filter(c=>!c.fav).slice().reverse().slice(0,4),EMPTY_FICHES);
   renderList($("pinnedList"),courses.filter(c=>c.fav),"");
-  $("pinnedList").previousElementSibling.style.display=courses.some(c=>c.fav)?"":"none";
-  updateLevelUI();updateStatusBars();
+  const pinnedTitle=$("pinnedList").previousElementSibling;
+  if(pinnedTitle)pinnedTitle.style.display=courses.some(c=>c.fav)?"":"none";
+  const due=courses.filter(c=>c.due&&dayDiff(today(),c.due)<=0);
+  const dueTitle=$("dueList")&&$("dueList").previousElementSibling;
+  if(dueTitle)dueTitle.style.display=due.length?"":"none";
+  renderList($("dueList"),due,due.length?"":'<div class="empty" style="grid-column:1/-1"><div class="big">🌿</div><h3>Rien à revoir aujourd\'hui</h3><p>Révise des fiches et indique leur difficulté : Mochi te préviendra quand il sera temps de les revoir.</p></div>');
+  updateLevelUI();updateStatusBars();updateBoosterStatus();
 }
 
 /* ===== Mes cours : recherche + filtres ===== */
@@ -1093,7 +1167,9 @@ function toggleFocusTimer(){
     if(focusSeconds===0){
       clearInterval(focusInterval);focusInterval=null;focusRunning=false;
       toast("Bravo ! Session de révision terminée 🎉");
-      bumpToday("timerDone");markStudy();mochiSay("timerEnd");
+      bumpToday("timerDone");markStudy();
+      if(pet.boosters&&pet.boosters.focusBonus){pet.boosters.focusBonus=false;savePet();addXP(30,"Pause dorée ⏱️")}
+      mochiSay("timerEnd");
     }},1000);
 }
 
@@ -1108,13 +1184,28 @@ function saveXP(d){localStorage.setItem(XP_KEY,JSON.stringify(d))}
 function xpForLevel(l){return Math.floor(80+(l-1)*45)}
 function calcLevel(xp){let level=1,remaining=xp;while(remaining>=xpForLevel(level)){remaining-=xpForLevel(level);level++}return{level,remaining,needed:xpForLevel(level)}}
 function addXP(amount,reason){
-  const d=getXP();d.xp=(d.xp||0)+amount;
+  const d=getXP();
+  let gained=amount;
+  const boosted=(pet.boosters&&pet.boosters.doublexpUntil||0)>Date.now();
+  if(boosted&&amount>0)gained=amount*2;
+  d.xp=(d.xp||0)+gained;
   const before=d.level,info=calcLevel(d.xp);d.level=info.level;saveXP(d);
   updateLevelUI();updateStatusBars();
-  toast(`+${amount} XP ${reason||""} 🎉`);
-  if(info.level>before){mochiSay("levelUp");}
-  renderShop();
+  toast(`+${gained} XP ${reason||""} ${boosted&&amount>0?"(⚡ ×2)":""} 🎉`);
+  if(info.level>before){mochiSay("levelUp");confetti(80);}
   return d;
+}
+function confetti(n){
+  const colors=["#6d4cff","#9b7bff","#f5b942","#23834d","#e0566b","#356acb"];
+  for(let i=0;i<(n||60);i++){
+    const c=document.createElement("div");c.className="confetti";
+    c.style.left=Math.random()*100+"vw";
+    c.style.background=colors[Math.floor(Math.random()*colors.length)];
+    c.style.animationDuration=(1.6+Math.random()*1.4)+"s";
+    c.style.animationDelay=(Math.random()*.4)+"s";
+    document.body.append(c);
+    setTimeout(()=>c.remove(),3600);
+  }
 }
 function updateLevelUI(){
   const d=getXP(),info=calcLevel(d.xp||0),pct=info.needed?info.remaining/info.needed:0;
@@ -1128,6 +1219,9 @@ function updateLevelUI(){
   if($("sideXpText"))$("sideXpText").textContent=(d.xp||0)+" XP total";
   if($("homeLevel"))$("homeLevel").textContent=info.level;
   if($("shopXp"))$("shopXp").textContent=d.xp||0;
+  const line=$("xpLineFill");
+  if(line)line.style.width=Math.round(pct*100)+"%";
+  if($("progFiches"))$("progFiches").textContent=courses.length;
 }
 function updateStreak(){
   const s=readJSON(STREAK_KEY,{count:0,last:""});
@@ -1139,7 +1233,12 @@ function updateStreak(){
 function markStudy(){
   const s=readJSON(STREAK_KEY,{count:0,last:""}),t=today();
   if(s.last===t){toast("Ta journée est déjà validée ! 🔥");return}
-  const diff=s.last?dayDiff(s.last,t):999;
+  let diff=s.last?dayDiff(s.last,t):999;
+  if(diff>1&&(pet.shields||0)>0&&diff===2){
+    pet.shields--;savePet();
+    toast("🛡️ Un bouclier a sauvé ta série !");
+    diff=1;
+  }
   s.count=diff===1?(s.count||0)+1:1;s.last=t;localStorage.setItem(STREAK_KEY,JSON.stringify(s));
   const xpData=getXP();
   if(xpData.lastStudyXP!==t){xpData.lastStudyXP=t;saveXP(xpData);addXP(15,"pour ta session de révision")}
@@ -1176,61 +1275,106 @@ function deleteQuiz(id){if(!confirm("Supprimer ce quiz ?"))return;quizzes=quizze
 function fillAutoQuizSource(){
   $("autoQuizSource").innerHTML='<option value="">Choisis une fiche…</option>'+courses.map(c=>`<option value="${escapeHTML(c.id)}">${escapeHTML(c.title)} (${escapeHTML(c.subject)})</option>`).join("");
 }
-/* Générateur de quiz auto : titres + encadrés */
-function extractFacts(content){
-  const facts=[];
-  const sections=content.split(/\n(?=#+ )/);
+/* Générateur de quiz auto : questions claires tirées des titres, encadrés et mots-clés de la fiche */
+const STOPWORDS=["dans","pour","avec","sans","sous","entre","avant","apres","cette","donc","alors","comme","aussi","tres","leur","dont","etre","avoir","fait","mais","chez","tout","tous","elle","elles","nous","vous","est","les","des","une","que","qui","quoi","sur","par","aux","son","ses","leur","plus","moins","peut","doit"];
+function keywords(text){
+  const words=String(text).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").match(/[a-zà-ÿ0-9²'’-]{4,}/gi)||[];
+  const seen=new Set(),out=[];
+  words.forEach(w=>{const clean=w.replace(/['’-]/g,"");if(clean.length<4||STOPWORDS.includes(clean)||seen.has(clean))return;seen.add(clean);out.push(clean)});
+  return out;
+}
+function cleanTxt(s){return String(s).replace(/\[\[\/?\w+\]\]/g,"").replace(/!\[.*?\]\(.*?\)/g,"").replace(/\[color=.*?\]|\[\/color\]/g,"").replace(/\s+/g," ").trim()}
+function buildAutoQuestions(c){
+  const content=c.content||"";
+  const questions=[];
+  const callouts=[...content.matchAll(/\[\[(important|example|formula|remember)\]\]([\s\S]*?)\[\[\/\1\]\]/gi)];
+  const plain=content.replace(/\[\[\/?\w+\]\]/g,"").replace(/!\[.*?\]\(.*?\)/g,"").replace(/\[color=.*?\]|\[\/color\]/g,"");
+  const calloutLabels={important:"IMPORTANT (rouge)",example:"EXEMPLE (vert)",formula:"FORMULE (bleu)",remember:"À RETENIR (orange)"};
+  const sentences=plain.split(/[\n\.!?:]+/).map(cleanTxt).filter(s=>s.length>25&&s.length<180);
+  // 1) Texte à trous : « Complète » avec mots-clés du cours en distracteurs
+  const allKw=keywords(plain);
+  sentences.forEach(s=>{
+    if(questions.length>=6)return;
+    const kws=keywords(s);
+    const kw=kws.find(k=>s.toLowerCase().includes(k));
+    if(!kw)return;
+    const idx=s.toLowerCase().indexOf(kw);
+    const cloze=s.slice(0,idx)+"_____"+s.slice(idx+kw.length);
+    const distract=[];
+    const pool=allKw.filter(k=>k!==kw);
+    while(distract.length<2&&pool.length){const k=pool.splice(Math.floor(Math.random()*pool.length),1)[0];if(!distract.includes(k))distract.push(k)}
+    if(distract.length<2)return;
+    const answers=[kw,...distract].sort(()=>Math.random()-.5);
+    questions.push({q:"Dans « "+c.title+" », complète : « "+cloze.slice(0,150)+" »",answers,correct:answers.indexOf(kw)});
+  });
+  // 2) Sections à titre : « Que dit le cours sur … ? »
+  const sections=plain.split(/\n(?=#+ )/);
+  const secFirst=[];
   sections.forEach(sec=>{
     const heading=(sec.match(/^#+ (.+)/m)||[])[1];
-    const body=sec.replace(/^#+ .+\n?/,"").replace(/\[\[\/?\w+\]\]/g,"").replace(/!\[.*?\]\(.*?\)/g,"").replace(/\[color=.*?\]|\[\/color\]/g,"").trim();
-    if(heading&&body.length>12)facts.push({q:"Que dit le cours sur « "+heading.trim()+" » ?",a:body.replace(/\s+/g," ").slice(0,160)});
+    if(!heading)return;
+    const body=cleanTxt(sec.replace(/^#+ .+\n?/,""));
+    if(body.length>15)secFirst.push({h:cleanTxt(heading),a:body.slice(0,150)});
   });
-  if(facts.length<2){
-    content.replace(/\[\[(important|example|formula|remember)\]\]([\s\S]*?)\[\[\/\1\]\]/gi,(m,type,val)=>{
-      facts.push({q:"Quel est le contenu de l'encadré "+type.toUpperCase()+" de la fiche ?",a:val.replace(/\s+/g," ").trim().slice(0,160)});
-    });
+  secFirst.forEach((s,i)=>{
+    if(questions.length>=8)return;
+    const others=secFirst.filter((_,j)=>j!==i).map(x=>x.a);
+    if(others.length<2)return;
+    const distract=[others.splice(Math.floor(Math.random()*others.length),1)[0]];
+    if(others.length)distract.push(others.splice(Math.floor(Math.random()*others.length),1)[0]);
+    const answers=[s.a,...distract].sort(()=>Math.random()-.5);
+    questions.push({q:"Que dit le cours sur « "+s.h+" » ?",answers,correct:answers.indexOf(s.a)});
+  });
+  // 3) Encadrés : reconnaître le type d'information
+  if(callouts.length>=2){
+    const types=[...new Set(callouts.map(m=>m[1].toLowerCase()))];
+    if(types.length>=2){
+      const samples=types.map(t=>{
+        const m=callouts.find(mm=>mm[1].toLowerCase()===t);
+        return {t,txt:cleanTxt(m[2]).slice(0,120)};
+      });
+      samples.forEach((s,i)=>{
+        if(questions.length>=8||samples.length<3)return;
+        const others=samples.filter((_,j)=>j!==i).map(x=>calloutLabels[x.t]);
+        const answers=[calloutLabels[s.t],others[0],others[1]||"Aucun de ces types"].sort(()=>Math.random()-.5);
+        questions.push({q:"Dans la fiche, à quel type d'information correspond ce passage ?\n« "+s.txt+" »",answers,correct:answers.indexOf(calloutLabels[s.t])});
+      });
+    }
   }
-  if(facts.length<2){
-    content.replace(/^# (.+)$/gm,(m,h)=>{facts.push({q:"Quel est un titre de section de cette fiche ?",a:h.trim()})});
-  }
-  return facts.filter(f=>f.a.length>8).slice(0,8);
+  return questions.slice(0,8);
 }
 function generateAutoQuiz(){
   const id=$("autoQuizSource").value;
   if(!id){toast("Choisis d'abord une fiche.");return}
   const c=courses.find(x=>String(x.id)===String(id));
-  const facts=extractFacts(c.content);
-  if(facts.length<2){toast("Cette fiche n'a pas assez de contenu (ajoute des titres ou des encadrés).");return}
-  const questions=facts.map((f,i)=>{
-    const others=facts.filter((_,j)=>j!==i).map(x=>x.a);
-    const distractors=[];
-    while(distractors.length<2&&others.length){
-      const k=Math.floor(Math.random()*others.length);
-      distractors.push(others.splice(k,1)[0]);
-    }
-    while(distractors.length<2)distractors.push("Aucune de ces réponses");
-    const answers=[f.a,...distractors].sort(()=>Math.random()-.5);
-    return {q:f.q,answers,correct:answers.indexOf(f.a)};
-  });
+  const questions=buildAutoQuestions(c);
+  if(questions.length<2){toast("Cette fiche n'a pas assez de contenu : ajoute des phrases, des titres (##) ou des encadrés colorés.");return}
   quizzes.push({id:Date.now(),title:"🪄 "+c.title,questions,auto:true});
   localStorage.setItem(QUIZ_KEY,JSON.stringify(quizzes));
-  renderQuizList();toast("Quiz généré : "+questions.length+" question(s) ! 🪄");
+  renderQuizList();toast("Quiz généré : "+questions.length+" question(s) claires, tirées de la fiche ! 🪄");
   mochiSay("quizGenerated");
 }
 function startQuiz(id){
   activeQuiz=quizzes.find(q=>q.id===id);if(!activeQuiz)return;
   quizIndex=0;quizScore=0;answered=false;
-  $("quizPlay").hidden=false;$("playTitle").textContent=activeQuiz.title;
+  $("quizPlay").hidden=false;$("quizPlay").style.display="block";
+  $("playTitle").textContent=activeQuiz.title;
   showQuestion();$("quizPlay").scrollIntoView({behavior:"smooth"});
 }
 function showQuestion(){
   const q=activeQuiz.questions[quizIndex];
-  $("playProgress").textContent=(quizIndex+1)+" / "+activeQuiz.questions.length;
+  $("playProgress").textContent="Question "+(quizIndex+1)+" sur "+activeQuiz.questions.length;
   $("playQuestion").textContent=q.q;$("playFeedback").textContent="";
-  $("nextQuestion").hidden=true;$("playOptions").innerHTML="";
+  const nxt=$("nextQuestion");
+  nxt.style.display="none";nxt.disabled=false;
+  const box=$("playOptions");box.innerHTML="";
   q.answers.forEach((a,i)=>{
-    const b=document.createElement("button");b.className="quiz-option";b.textContent=String.fromCharCode(65+i)+". "+a;
-    b.onclick=()=>answerQuestion(i,b);$("playOptions").append(b)});
+    const b=document.createElement("button");
+    b.type="button";b.className="quiz-option";
+    b.textContent=String.fromCharCode(65+i)+". "+a;
+    b.addEventListener("click",()=>answerQuestion(i,b));
+    box.append(b);
+  });
 }
 function answerQuestion(i,button){
   if(answered)return;answered=true;
@@ -1238,16 +1382,19 @@ function answerQuestion(i,button){
   buttons.forEach((b,j)=>{b.disabled=true;if(j===q.correct)b.classList.add("ok")});
   if(i===q.correct){quizScore++;addXP(10,"bonne réponse !");$("playFeedback").textContent="Bonne réponse ! +10 XP 🎉"}
   else{button.classList.add("ko");$("playFeedback").textContent="Pas tout à fait. La bonne réponse était : "+q.answers[q.correct]}
-  $("nextQuestion").hidden=false;
-  $("nextQuestion").textContent=quizIndex===activeQuiz.questions.length-1?"Voir mon résultat":"Question suivante →";
+  const nxt=$("nextQuestion");
+  nxt.style.display="inline-block";
+  nxt.textContent=quizIndex===activeQuiz.questions.length-1?"Voir mon résultat 🏁":"Question suivante →";
 }
 function nextQuizQuestion(){
   if(quizIndex<activeQuiz.questions.length-1){quizIndex++;answered=false;showQuestion()}
   else{
     $("playQuestion").textContent="Quiz terminé !";$("playOptions").innerHTML="";
-    $("playFeedback").textContent="Résultat : "+quizScore+" / "+activeQuiz.questions.length;
-    $("nextQuestion").hidden=true;
+    const total=activeQuiz.questions.length;
+    $("playFeedback").textContent="Résultat : "+quizScore+" / "+total;
+    $("nextQuestion").style.display="none";
     bumpToday("quizDone");
+    if(quizScore===total&&total>0){addXP(20,"score parfait ! 🏆");confetti(80)}
     if(quizScore>0)markStudy();
     mochiSay("quizEnd");
   }
@@ -1353,22 +1500,34 @@ function claimRouteReward(id){
   $("rewardTitle").textContent="Récompense !";
   $("rewardText").textContent=step.reward+(step.xpBonus?" (+"+step.xpBonus+" XP)":"");
   $("rewardOverlay").classList.add("show");
+  confetti(70);
   renderRoute();updateDashboard();
 }
 function renderRoute(){
   renderDailyQuote();
   const st=getRouteState(),steps=routeStepsDef(st),claims=getClaims();
   let current=steps.findIndex(s=>!s.need);if(current<0)current=steps.length-1;
+  const doneCount=steps.filter(s=>s.need).length;
   $("pathTrack").innerHTML=steps.map((s,i)=>{
-    let cls="path-node";
-    if(s.need)cls+=" done";else if(i===current)cls+=" current";else cls+=" locked";
-    if(claims[s.id])cls+=" claimed";
-    const ico=(s.need&&!s.chest&&claims[s.id])?"✓":s.ico;
-    return `<button type="button" class="${cls}" onclick="claimRouteReward('${s.id}')">
+    let cls="path-node",small="",ico=s.ico;
+    if(s.chest){
+      if(s.need&&claims[s.id]){cls+=" done claimed";ico="✓";small="Coffre récupéré"}
+      else if(s.need){cls+=" done current";small="🎁 Coffre à ouvrir !"}
+      else{cls+=" locked";small="Coffre verrouillé"}
+    }else{
+      if(s.need){cls+=" done auto-done";ico="✓";small="Validé automatiquement"}
+      else if(i===current){cls+=" current";small="En cours"}
+      else{cls+=" locked";small="À venir"}
+    }
+    const clickable=(s.chest&&s.need&&!claims[s.id])?"button":"div";
+    const click=(clickable==="button")?` onclick="claimRouteReward('${s.id}')"`:"";
+    return `<${clickable} type="button" class="${cls}"${click}>
       <span class="pi">${ico}</span>
-      <span><strong>${s.title}</strong><small>${s.chest?"Coffre à ouvrir":"Étape du parcours"}</small></span>
-      <span class="pr">${s.xpBonus?"+"+s.xpBonus+" XP":""}</span></button>`}).join("");
-  $("pathUnitTitle").textContent=(steps[current]&&steps[current].title)||"Route de révision";
+      <span style="flex:1;min-width:0"><strong>${s.title}</strong><small>${small}</small>
+      <span class="prog"><span style="width:${s.need?100:0}%"></span></span></span>
+      <span class="pr">${s.xpBonus?"+"+s.xpBonus+" XP":""}</span></${clickable}>`}).join("");
+  const tag=$("routeLevelTag");
+  if(tag)tag.textContent="Étape "+Math.min(current+1,steps.length)+" / "+steps.length+" • "+doneCount+" validée(s)";
   const badges=[
     {ico:"🧭",name:"Explorateur",ok:!!userProfile},{ico:"📓",name:"Carnet",ok:st.nFiches>=1},
     {ico:"🧠",name:"Cerveau",ok:st.nQuiz>=1||st.xp>=10},{ico:"🔥",name:"Flamme",ok:st.streak>=3},
@@ -1379,66 +1538,110 @@ function renderRoute(){
 }
 
 /* ===== Boutique Mochi ===== */
-const SHOP=[
-  {id:"none",name:"Aucun accessoire",ico:"",price:0},
-  {id:"cap",name:"Casquette",ico:"🧢",price:60},
-  {id:"bow",name:"Nœud mignon",ico:"🎀",price:80},
-  {id:"crown",name:"Couronne",ico:"👑",price:100},
-  {id:"grad",name:"Diplômé",ico:"🎓",price:150},
-  {id:"shades",name:"Lunettes cool",ico:"🕶️",price:120},
-  {id:"party",name:"Fête",ico:"🥳",price:180},
-  {id:"star",name:"Étoile",ico:"⭐",price:250},
-  {id:"fish",name:"Sushi favori",ico:"🍣",price:200}
+const SHOP_THEMES=[
+  {id:"classique",name:"Classique",color:"#6d4cff",price:0},
+  {id:"menthe",name:"Menthe fraîche",color:"#0fa98e",price:80},
+  {id:"coucher",name:"Coucher de soleil",color:"#e0566b",price:120},
+  {id:"ocean",name:"Océan",color:"#356acb",price:120},
+  {id:"galaxie",name:"Galaxie",color:"#8a4fd0",price:200},
+  {id:"or",name:"Or pur",color:"#c98a12",price:300}
 ];
+const SHOP_BOOSTERS=[
+  {id:"doublexp",name:"Double XP 24h",ico:"⚡",desc:"Tous tes gains d'XP sont doublés pendant 24 heures.",price:150},
+  {id:"focusbonus",name:"Pause dorée",ico:"⏱️",desc:"+30 XP bonus à ta prochaine session de minuteur terminée.",price:60}
+];
+const SHOP_PROTECTIONS=[
+  {id:"shield",name:"Bouclier de série",ico:"🛡️",desc:"Sauve automatiquement ta série 🔥 si tu rates un jour."}
+];
+let shopCat="themes";
+function setShopCat(cat,btn){
+  shopCat=cat;
+  document.querySelectorAll(".shop-cats .chip").forEach(b=>b.classList.toggle("active",b===btn));
+  $("shopCatThemes").style.display=cat==="themes"?"":"none";
+  $("shopCatBoosters").style.display=cat==="boosters"?"":"none";
+  $("shopCatProtections").style.display=cat==="protections"?"":"none";
+}
+function themeOwned(id){const t=SHOP_THEMES.find(x=>x.id===id);return !t||t.price===0||pet.themes.includes(id)}
 function renderShop(){
-  updateLevelUI();
-  const grid=$("shopGrid");
-  grid.innerHTML=SHOP.map(it=>{
-    const owned=it.price===0||pet.owned.includes(it.id);
-    const equipped=pet.accessory===it.id;
+  updateLevelUI();updateBoosterStatus();
+  $("themeGrid").innerHTML=SHOP_THEMES.map(t=>{
+    const owned=themeOwned(t.id),equipped=pet.theme===t.id;
     return `<div class="shop-item ${owned?"owned":""} ${equipped?"equipped":""}">
-      <span class="si-av">🐱${it.ico?`<span class="acc">${it.ico}</span>`:""}</span>
-      <strong>${it.name}</strong>
-      <div class="price">${it.price===0?"Gratuit":it.price+" XP"}</div>
+      ${owned?'<span class="owned-tag badge-sr">Possédé</span>':""}
+      <span class="si-swatch" style="background:${t.color}"></span>
+      <strong>${t.name}</strong>
+      <div class="price">${t.price===0?"Gratuit":t.price+" XP"}</div>
       <div style="margin-top:8px">
-      ${equipped?'<span class="badge-sr">Équipé ✓</span>':
-        owned?`<button class="primary" style="padding:7px 12px;font-size:12px" onclick="equipAccessory('${it.id}')">Équiper</button>`:
-        `<button class="secondary" style="padding:7px 12px;font-size:12px" onclick="buyAccessory('${it.id}')">Acheter</button>`}
+      ${equipped?'<span class="badge-sr">Actif ✓</span>':
+        owned?`<button class="primary" style="padding:7px 12px;font-size:12px" onclick="equipTheme('${t.id}')">Activer</button>`:
+        `<button class="secondary" style="padding:7px 12px;font-size:12px" onclick="buyTheme('${t.id}')">Acheter</button>`}
       </div></div>`}).join("");
-  const acc=SHOP.find(s=>s.id===pet.accessory);
-  $("shopMochiAcc").textContent=acc&&acc.ico?acc.ico:"";
-  $("shopMochiAccName").textContent=acc&&acc.ico?("Accessoire : "+acc.name):"Aucun accessoire équipé.";
-  $("shopMochiName").textContent=pet.name;
-  applyMochiAvatars();
-}
-function buyAccessory(id){
-  const it=SHOP.find(s=>s.id===id);if(!it)return;
   const xp=getXP();
-  if((xp.xp||0)<it.price){toast("Il te manque "+(it.price-(xp.xp||0))+" XP. Continue à réviser ! 💪");return}
-  if(!confirm("Acheter « "+it.name+" » pour "+it.price+" XP ? Tes XP servent aussi de niveau, mais tu les gardes."))return;
-  pet.owned.push(id);savePet();
-  toast("« "+it.name+" » débloqué ! 🎉");mochiSay("bought");
-  renderShop();
+  $("boosterGrid").innerHTML=SHOP_BOOSTERS.map(b=>{
+    let state="";
+    if(b.id==="doublexp"){const left=(pet.boosters.doublexpUntil||0)-Date.now();
+      state=left>0?'<span class="badge-sr">Actif • '+Math.ceil(left/3600000)+'h restantes</span>':""}
+    if(b.id==="focusbonus"&&pet.boosters.focusBonus)state='<span class="badge-sr">Prêt • prochaine session</span>';
+    return `<div class="shop-item"><span style="font-size:30px">${b.ico}</span><strong>${b.name}</strong>
+      <p class="subtitle" style="min-height:44px;margin:4px 0">${b.desc}</p>
+      <div class="price">${b.price} XP</div>
+      <div style="margin-top:8px">${state||`<button class="primary" style="padding:7px 12px;font-size:12px" onclick="buyBooster('${b.id}')">Acheter</button>`}</div></div>`}).join("");
+  $("protectionGrid").innerHTML=`<div class="shop-item"><span style="font-size:30px">🛡️</span><strong>Bouclier de série</strong>
+    <p class="subtitle" style="min-height:44px;margin:4px 0">Sauve ta série 🔥 si tu rates un jour. Tu en as <strong>${pet.shields||0}</strong> en stock.</p>
+    <div class="price">120 XP</div>
+    <div style="margin-top:8px"><button class="primary" style="padding:7px 12px;font-size:12px" onclick="buyShield()">Acheter</button></div></div>`;
 }
-function equipAccessory(id){
-  pet.accessory=id;savePet();renderShop();toast("Accessoire équipé !");
-  if(id!=="none")mochiSay("equipped");
+function spendXP(cost){
+  const xp=getXP();
+  if((xp.xp||0)<cost){toast("Il te manque "+(cost-(xp.xp||0))+" XP. Continue à réviser ! 💪");return false}
+  xp.xp-=cost;saveXP(xp);updateLevelUI();updateStatusBars();
+  return true;
+}
+function buyTheme(id){
+  const t=SHOP_THEMES.find(x=>x.id===id);if(!t||themeOwned(id))return;
+  if(!spendXP(t.price))return;
+  pet.themes.push(id);pet.theme=id;savePet();
+  toast("Thème « "+t.name+" » activé ! 🎨");mochiSay("bought");renderShop();
+}
+function equipTheme(id){
+  if(!themeOwned(id))return;
+  pet.theme=id;savePet();renderShop();toast("Thème activé !");mochiSay("equipped");
+}
+function buyBooster(id){
+  const b=SHOP_BOOSTERS.find(x=>x.id===id);if(!b)return;
+  if(id==="doublexp"&&(pet.boosters.doublexpUntil||0)>Date.now()){toast("Ton Double XP est déjà actif !");return}
+  if(id==="focusbonus"&&pet.boosters.focusBonus){toast("Tu as déjà une Pause dorée en attente.");return}
+  if(!spendXP(b.price))return;
+  if(id==="doublexp")pet.boosters.doublexpUntil=Date.now()+24*3600*1000;
+  if(id==="focusbonus")pet.boosters.focusBonus=true;
+  savePet();toast(b.ico+" "+b.name+" acheté !");mochiSay("bought");renderShop();
+}
+function buyShield(){
+  if(!spendXP(120))return;
+  pet.shields=(pet.shields||0)+1;savePet();
+  toast("🛡️ Bouclier acheté ! Ta série est protégée.");mochiSay("bought");renderShop();
+}
+function updateBoosterStatus(){
+  const el=$("boosterStatus");if(!el)return;
+  const parts=[];
+  const left=(pet.boosters.doublexpUntil||0)-Date.now();
+  if(left>0)parts.push("⚡ Double XP actif ("+Math.ceil(left/3600000)+"h)");
+  if(pet.boosters.focusBonus)parts.push("⏱️ Pause dorée prête");
+  if(pet.shields>0)parts.push("🛡️ "+pet.shields+" bouclier(s)");
+  el.textContent=parts.join(" • ");
 }
 function applyMochiAvatars(){
-  const acc=(SHOP.find(s=>s.id===pet.accessory)||{}).ico||"";
-  ["mochiWidgetAcc","mochiFabAcc","mochiPanelAcc","shopMochiAcc"].forEach(id=>{const el=$(id);if(el)el.textContent=acc});
+  const theme=SHOP_THEMES.find(t=>t.id===pet.theme)||SHOP_THEMES[0];
+  document.documentElement.style.setProperty("--mochi",theme.color);
   ["mochiWidgetName","shopMochiName"].forEach(id=>{const el=$(id);if(el)el.textContent=pet.name});
-  $("mochiNameLabel").textContent=pet.name+" 🐱";
-  if(pet.photo){
-    ["mochiWidgetAv","mochiFabAv","mochiPanelAv","shopMochi"].forEach(id=>{
-      const el=$(id);if(!el)return;
-      if(el.tagName==="IMG"){el.src=pet.photo;return}
-      el.innerHTML=`<img src="${pet.photo}" style="width:100%;height:100%;border-radius:50%;object-fit:cover">`;
-      const s=document.createElement("span");s.className="acc";s.id=id.replace("Av","Acc");s.textContent=acc;el.append(s);
-    });
-  } else {
-    ["mochiWidgetAv","mochiFabAv","mochiPanelAv","shopMochi"].forEach(id=>{const el=$(id);if(el&&!el.querySelector("img"))el.childNodes[0]&&(el.childNodes[0].textContent="🐱")});
-  }
+  if($("mochiNameLabel"))$("mochiNameLabel").textContent=pet.name+" 🐱";
+  if($("mochiTag"))$("mochiTag").textContent=pet.name.toUpperCase();
+  if($("mochiTalkBtn"))$("mochiTalkBtn").textContent="💬 Parler à "+pet.name;
+  if($("mochiFab"))$("mochiFab").title="Parler à "+pet.name;
+  if($("mochiRole"))$("mochiRole").textContent="Ton assistant ("+pet.personality+")";
+  const prev=$("petPhotoPreview");
+  if(prev){if(pet.photo){prev.src=pet.photo;prev.style.display="block"}else{prev.style.display="none";prev.removeAttribute("src")}}
+  updateBoosterStatus();
 }
 
 /* ===== Mochi interactif ===== */
@@ -1520,42 +1723,111 @@ function getMochiReply(text){
   const t=(text||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
   const user=(userProfile&&userProfile.name)||"toi";
   const pick=a=>a[Math.floor(Math.random()*a.length)];
-  const has=(...ks)=>ks.some(k=>t.includes(k));
-  if(!t)return pick(["Miaou ?","Je t'écoute 😺","Dis-moi tout…"]);
-  if(/^(bonjour|salut|coucou|hello|hey|yo|bjr|slt|cc|bonsoir|hi)\b/.test(t))
-    return pick(["Coucou "+user+" ! On révise ?","Hey "+user+" ✨ Prêt(e) à gagner de l'XP ?","Salut ! Dis « quiz » et je t'interroge."]);
-  if(has("ca va","comment vas","tu vas","la forme"))return pick(["Ça va super, merci "+user+" ! Et toi ?","Nickel. Un chapitre qui bloque ?","Au top. On lance un mini-quiz ?"]);
-  if(has("merci","thanks","super","genial","parfait"))return pick(["De rien ! 😺","Avec plaisir.","Miaou ✨"]);
-  if(has("blague","joke","rire","drole"))return pick(["Pourquoi les livres de maths sont tristes ? Trop de problèmes 😹","Pythagore entre dans un bar. L'hypoténuse prend une racine carrée.","Un chat fort en contrôle ? Un chat-mpion."]);
-  if(has("quiz","interroge","teste moi","question","entraine","fais moi un")){
-    if(!courses.length)return "Tu n'as aucune fiche. Crée-en une, ensuite je t'interroge dessus !";
-    const c=courses[Math.floor(Math.random()*courses.length)];
-    const content=String(c.content||"").replace(/\[\[[^\]]+\]\]/g," ");
-    const parts=content.split(/[\n\.!\?]+/).map(x=>x.replace(/^#+\s*/,"").trim()).filter(x=>x.length>22&&x.length<170);
-    if(!parts.length)return "La fiche « "+c.title+" » est trop courte. Enrichis-la, puis redemande !";
-    return "Quiz (« "+c.title+" ») :\nExplique avec tes mots : « "+parts[Math.floor(Math.random()*parts.length)].slice(0,130)+" »";
+  /* --- Moteur de compréhension : mots-clés pondérés + scores --- */
+  const INTENTS=[
+    {id:"salut",kw:{bonjour:3,salut:3,coucou:3,hello:2,hey:2,bjr:3,bonsoir:2,yo:2,cc:2,wesh:2},
+      f:()=>pick(["Coucou "+user+" ! On révise quoi aujourd'hui ?","Hey "+user+" ✨ Prêt(e) à gagner de l'XP ?","Salut ! Dis-moi ta matière et je te trouve une fiche."])},
+    {id:"etatoi",kw:{"ca va":4,"comment vas":4,"tu vas":3,"la forme":3,"quoi de neuf":3},
+      f:()=>pick(["Très bien, merci "+user+" ! Et toi, motivé(e) ?","Nickel ! Un chapitre qui te bloque ?","Au top. On lance un mini-quiz ?"])},
+    {id:"merci",kw:{merci:4,thanks:3,thx:3,genial:2,super:2,parfait:2,tropbien:2},
+      f:()=>pick(["De rien ! 😺","Avec plaisir, c'est mon métier.","Miaou ✨ Reviens quand tu veux."])},
+    {id:"blague",kw:{blague:5,joke:4,rire:3,humour:3,marrant:3,drole:2},
+      f:()=>pick(["Pourquoi les livres de maths sont tristes ? Trop de problèmes 😹","Pythagore entre dans un bar. L'hypoténuse prend une racine carrée.","Un chat fort en contrôle ? Un chat-mpion.","J'ai voulu réviser… j'ai ouvert Netflix. Échec critique."])},
+    {id:"quiz",kw:{quiz:5,interroge:4,"teste moi":5,"test moi":5,interro:4,entraine:3,interroge:4,"fait moi un quiz":6},
+      f:()=>mochiAskQuiz()},
+    {id:"flashcards",kw:{flashcard:5,flashcards:5,recto:4,verso:4,"carte memoire":5},
+      f:()=>"Ouvre une fiche et appuie sur 🃏 Flashcards : titre au recto, contenu au verso. Dis-moi « Je sais » ou « À revoir » et je planifie ta prochaine révision !"},
+    {id:"trous",kw:{"texte a trous":5,trous:4,machine:0,cacher:2,masquer:3,cacherles:0},
+      f:()=>"Dans une fiche ouverte, le bouton « 🕳️ Mode texte à trous » masque tous les encadrés colorés : clique sur chacun pour vérifier ta mémoire !"},
+    {id:"boutique",kw:{boutique:5,shop:4,theme:3,themes:3,booster:4,boosters:4,bouclier:3,protection:3,acheter:3,depenser:3},
+      f:()=>{go("shop");return "Voilà la Boutique 🛍️ : thèmes de couleurs, Double XP 24h et boucliers de série. Tu as "+(getXP().xp||0)+" XP à dépenser !"}},
+    {id:"examen",kw:{examen:5,exam:4,controle:4,brevet:4,bac:3,"compte a rebours":4,prochain:1},
+      f:()=>{const ex=loadExams().filter(e=>dayDiff(today(),e.date)>=0).sort((a,b)=>a.date.localeCompare(b.date))[0];
+        return ex?("Ton prochain examen : « "+ex.name+" » dans "+dayDiff(today(),ex.date)+" jour(s) ⏳. Ajoute-en d'autres sur l'Accueil !"):"Tu n'as pas encore d'examen enregistré. Ajoute-le sur l'Accueil dans le widget ⏳ Examens pour un décompte J-… !"}},
+    {id:"methode",kw:{methode:4,reviser:4,reviser:0,commentreviser:5,retenir:4,memoriser:4,efficace:3,pomodoro:5,technique:3},
+      f:()=>pick(["Méthode active : 1 lecture → cache → réécris → quiz → explique à voix haute.","Pomodoro : 25 min focus + 5 min pause. 4 cycles = pause longue.","Le soir : 10 min de rappel du matin. La mémoire adore ça."])},
+    {id:"fiche",kw:{fiche:4,fiches:4,resume:4,synthese:3,"carte mentale":4,rediger:3},
+      f:()=>"Fiche top : titre clair, parties avec ##, des listes, et des encadrés [[important]] [[example]] [[formula]] [[remember]]. Peu de phrases, beaucoup de structure !"},
+    {id:"stress",kw:{stress:5,stresse:4,angoisse:4,panique:4,peur:3,anxieux:3},
+      f:()=>pick(["Plan anti-stress : 1) liste 5 notions max 2) mini-quiz 3) sommeil.","Respiration 4-4-4 : inspire 4s, retiens 4s, expire 4s. Puis une fiche.","Le stress baisse quand tu sais EXACTEMENT quoi revoir. On fait le point ?"])},
+    {id:"motiv",kw:{motiv:4,courage:3,fatigue:4,marre:4,flemme:4,"pas envie":4,demotiv:4,nul:3},
+      f:()=>pick(["15 minutes chrono > 0. "+pet.name+" est avec toi 💪","Tu n'as pas besoin d'être parfait, juste régulier.","Stop ruminer. Ouvre une fiche, chronomètre 12 minutes."])},
+    {id:"xp",kw:{xp:5,niveau:4,points:3,progression:3,serie:4,streak:4,level:3,niveau:0},
+      f:()=>"Tu es niveau "+(getXP().level||1)+" avec "+(getXP().xp||0)+" XP. Gains : +10 par bonne réponse, +15 session validée (1×/jour), +5 par flashcard, bonus des défis 🎯. La boutique permet de les dépenser !"},
+    {id:"photo",kw:{photo:4,chatgpt:5,scanner:4,ocr:3,"fiche depuis":4},
+      f:()=>"Paramètres → « Fiche depuis une photo » : génère le prompt, copie-le dans ChatGPT avec ta photo de cours, puis importe le résultat via Export/Import !"},
+    {id:"defis",kw:{defi:5,defis:5,"objectif du jour":4,mission:3},
+      f:()=>"Tes 3 défis du jour sont sur l'Accueil 🎯 : ouvrir des fiches, des flashcards, un quiz, un minuteur… Chaque défi réussi rapporte de l'XP bonus !"},
+    {id:"profil",kw:{profil:4,etablissement:3,college:3,lycee:3,nom:2},
+      f:()=>"Paramètres → Mon profil : prénom, établissement et photo. Dis-moi si tu veux que je t'appelle autrement !"},
+    {id:"stats",kw:{"mes fiches":4,"combien":3,statistique:4,stats:4,"ma matiere":3},
+      f:()=>courses.length?("Tu as "+courses.length+" fiche(s) dans "+new Set(courses.map(c=>c.subject)).size+" matière(s), et "+quizzes.length+" quiz. Ta matière la plus fournie : "+(Object.entries(courses.reduce((m,c)=>{m[c.subject]=(m[c.subject]||0)+1;return m},{})).sort((a,b)=>b[1]-a[1])[0]||["—"])[0]+" 📊"):"Tu n'as pas encore de fiche ! Dis-moi « aide-moi à créer une fiche »."},
+    {id:"arevoir",kw:{"a revoir":5,du:2,"prochaine revision":4,"quand revoir":5},
+      f:()=>{const due=courses.filter(c=>c.due&&dayDiff(today(),c.due)<=0);
+        return due.length?("À revoir aujourd'hui : "+due.map(c=>"« "+c.title+" »").join(", ")+" 🔁 Je te les liste sur l'Accueil !"):"Rien à revoir aujourd'hui, tes révisions sont à jour 🌿"}},
+    {id:"ouvrir",kw:{"ouvre mes cours":6,"mes cours":3,"montre mes fiches":5,"ouvre la boutique":6,"va dans":2},
+      f:()=>{if(/cours|fiche/.test(t)){go("courses");return "Voilà tes cours 📚 !"}if(/boutique/.test(t)){go("shop");return "Boutique ouverte 🛍️ !"}return "Dis « ouvre mes cours » ou « ouvre la boutique » et je m'en occupe !"}},
+    {id:"dodo",kw:{dodo:4,dormir:3,sieste:4,sommeil:3,insomnie:3},
+      f:()=>"Le sommeil fixe la mémoire. Mieux vaut dormir que réviser à 2h du matin 😴"},
+    {id:"musique",kw:{musique:4,chanson:3,spotify:3,playlist:3,lofi:3},
+      f:()=>"Musique OK si sans paroles (lofi). Avec paroles, ton cerveau fait deux choses à la fois."}
+  ];
+  /* Détection de matière / fiche mentionnée */
+  const SUBJECT_HINTS=[["maths","Mathématiques"],["mathematiques","Mathématiques"],["geometrie","Mathématiques"],["algebre","Mathématiques"],["francais","Français"],["grammaire","Français"],["histoire","Histoire-Géographie"],["geographie","Histoire-Géographie"],["svt","SVT"],["biologie","SVT"],["physique","Physique-Chimie"],["chimie","Physique-Chimie"],["anglais","Anglais"],["technologie","Technologie"],["techno","Technologie"]];
+  let subjectHint=null;
+  for(const [k,s] of SUBJECT_HINTS){if(t.includes(k)){subjectHint=s;break}}
+  /* Recherche d'une fiche par son nom dans le message */
+  let matchedCourse=null;
+  if(courses.length){
+    const cands=courses.map(c=>({c,score:keywords(c.title).filter(k=>t.includes(k)).length}));
+    cands.sort((a,b)=>b.score-a.score);
+    if(cands[0]&&cands[0].score>=2)matchedCourse=cands[0].c;
   }
-  if(has("flashcard","carte","recto","verso"))return "Ouvre une fiche et appuie sur 🃏 pour réviser en recto/verso. Après chaque carte, dis-moi si tu sais ou si c'est à revoir !";
-  if(has("trou","cacher","masquer"))return "Dans une fiche, le bouton « 🕳️ Mode texte à trous » masque tous les encadrés : clique dessus pour les révéler de mémoire !";
-  if(has("boutique","shop","accessoire","habiller"))return "Rends-toi dans la Boutique 🛍️ : dépense tes XP pour m'habiller (couronne, lunettes, casquette…).";
-  if(has("examen","controle","brevet","bac","ds "))return "Sur l'Accueil, ajoute ton examen dans le widget ⏳ Examens : tu verras le compte à rebours J-… chaque jour !";
-  if(has("comment revis","methode","retenir","memoriser","efficace","pomodoro"))
-    return pick(["Méthode active : 1 lecture → cache → réécris → quiz → explique à voix haute.","Pomodoro : 25 min focus + 5 min pause. 4 cycles = pause longue.","Fiche courte > pavé. Essentiel + 2 exemples + 1 formule."]);
-  if(has("fiche","resume","synthese"))
-    return "Fiche top : titre clair, ## parties, listes, encadrés [[important]] [[example]] [[formula]] [[remember]]. Évite les pavés.";
-  if(has("stress","angoisse","panique","peur","exam"))
-    return pick(["Plan anti-stress : 1) points à retenir 2) mini-quiz 3) sommeil.","Respiration 4-4-4 : inspire 4s, retiens 4s, expire 4s. Puis une fiche.","Liste 5 notions max. Seulement ça."]);
-  if(has("motiv","courage","fatigue","marre","flemme","pas envie"))
-    return pick(["15 minutes chrono > 0. "+pet.name+" est avec toi 💪","Tu n'as pas besoin d'être parfait, juste régulier.","Stop ruminer. Ouvre une fiche. Chronomètre 12 minutes."]);
-  if(has("niveau","xp","serie","points","progression"))return "XP : +10 bonne réponse, +15 session validée (1×/jour), +5 par flashcard, et des bonus avec les défis du jour 🎯";
-  if(has("photo","chatgpt","scanner"))return "Paramètres → Fiche depuis une photo → génère le prompt → envoie photo + prompt à ChatGPT.";
-  return pick(["Hmm… dis « quiz », « comment réviser », « stress » ou « blague » !","Je comprends mieux avec des mots-clés : révision, fiche, quiz, flashcards, boutique…","Essaie « quiz » pour une question tirée de TES fiches 🔥"]);
+  /* Scoring des intentions */
+  let best=null,bestScore=0;
+  INTENTS.forEach(intent=>{
+    let score=0;
+    Object.entries(intent.kw).forEach(([k,w])=>{if(k&&t.includes(k))score+=w});
+    if(score>bestScore){bestScore=score;best=intent}
+  });
+  if(best&&bestScore>=3){
+    lastMochiIntent=best.id;
+    return best.f();
+  }
+  if(matchedCourse){
+    lastMochiIntent="fiche-nommee";
+    return "La fiche « "+matchedCourse.title+" » ("+matchedCourse.subject+", "+matchedCourse.level+") 📘\nOuvre-la depuis Mes cours, ou dis « quiz » pour t'interroger dessus !";
+  }
+  if(subjectHint){
+    const inSubject=courses.filter(c=>c.subject===subjectHint);
+    if(inSubject.length){
+      lastMochiIntent="matiere";
+      return "Tu as "+inSubject.length+" fiche(s) en "+subjectHint+" 📚. Dis « quiz » pour t'entraîner, ou « ouvre mes cours » pour les voir !";
+    }
+    return pick(["Astuce "+subjectHint+" : formule → 2 exemples → refaire sans regarder.","Pour "+subjectHint+" : 1 fiche par chapitre + un quiz après chaque lecture.","Crée d'abord une fiche de "+subjectHint+" et je t'aiderai à la réviser !"]);
+  }
+  /* Fallback intelligent : reformule */
+  if(lastMochiIntent&&/^(oui|ok|daccord|vas y|encore|plus|pourquoi|detaille)\b/.test(t))
+    return "Précise un peu : « quiz », « flashcards », « boutique », « mes fiches », « stress », « blague »… je m'occupe du reste 😺";
+  return pick(["Hmm, je n'ai pas tout saisi 🐾 Reformule avec un mot-clé : quiz, fiche, flashcards, boutique, examens, stress, XP…","Tu peux me demander : « lance un quiz », « quand dois-je revoir ? », « combien de fiches j'ai ? », « ouvre la boutique »…","Je comprends les questions sur tes fiches, tes examens, tes XP. Dis « aide » pour un résumé de tout ce que je sais faire !"]);
+}
+let lastMochiIntent=null;
+function mochiAskQuiz(){
+  if(!courses.length)return "Tu n'as aucune fiche. Crée-en une, ensuite je t'interroge dessus !";
+  const c=courses[Math.floor(Math.random()*courses.length)];
+  const content=String(c.content||"").replace(/\[\[[^\]]+\]\]/g," ");
+  const parts=content.split(/[\n\.!\?]+/).map(x=>x.replace(/^#+\s*/,"").trim()).filter(x=>x.length>22&&x.length<170);
+  if(!parts.length)return "La fiche « "+c.title+" » est trop courte. Enrichis-la, puis redemande !";
+  return "Quiz (« "+c.title+" » – "+c.subject+") :\nSans regarder la fiche, reformule : « "+parts[Math.floor(Math.random()*parts.length)].slice(0,130)+" »\nDis « autre quiz » pour continuer !";
 }
 
 /* ===== Compagnon (réglages) ===== */
-function loadPet(){pet=readJSON(PET_KEY,{name:"Mochi",photo:"",personality:"motivant",owned:[],accessory:""});
+function loadPet(){pet=readJSON(PET_KEY,{name:"Mochi",photo:"",personality:"motivant",owned:[],accessory:"",themes:[],theme:"classique",boosters:{},shields:0});
   if(!pet.name)pet.name="Mochi";if(!pet.personality)pet.personality="motivant";
-  if(!Array.isArray(pet.owned))pet.owned=[];applyPetUI()}
+  if(!Array.isArray(pet.themes))pet.themes=Array.isArray(pet.owned)?pet.owned.filter(x=>SHOP_THEMES.some(t=>t.id===x)):[];
+  if(!pet.theme)pet.theme="classique";
+  if(!pet.boosters||typeof pet.boosters!=="object")pet.boosters={};
+  if(typeof pet.shields!=="number")pet.shields=0;applyPetUI()}
 function savePet(){localStorage.setItem(PET_KEY,JSON.stringify(pet));applyPetUI();applyMochiAvatars()}
 function applyPetUI(){if($("petName"))$("petName").value=pet.name||"Mochi";if($("petPersonality"))$("petPersonality").value=pet.personality;
   const prev=$("petPhotoPreview");
