@@ -90,6 +90,9 @@ th{color:var(--ink2);font-size:12px}
 .ligne{display:flex;gap:8px;align-items:center}
 .ligne>*{margin-bottom:0}
 hr{border:none;border-top:1px solid var(--line);margin:12px 0}
+.block{border-left:4px solid var(--accent);background:var(--soft);border-radius:10px;padding:10px 12px;margin:8px 0;font-size:14.5px;position:relative;padding-right:34px}
+.block .bx{position:absolute;top:6px;right:6px;padding:2px 8px}
+.b-def{border-color:#0984e3}.b-imp{border-color:#e17055}.b-form{border-color:#00b894}.b-astuce{border-color:#e84393}
 </style>
 </head>
 <body>
@@ -123,9 +126,16 @@ hr{border:none;border-top:1px solid var(--line);margin:12px 0}
     <button class="primary" id="btnGoRevise" style="margin-top:12px;width:100%">📖 Réviser maintenant</button>
   </div>
 
-  <div class="card" id="mochi">
-    <div class="face2" id="mochiFace">🦊</div>
-    <div class="bubble" id="mochiSay">Salut ! On révise ensemble ?</div>
+  <div class="card">
+    <h2>⏱️ Minuteur de concentration</h2>
+    <div style="text-align:center;font-size:38px;font-weight:800" id="tDisp">25:00</div>
+    <div class="row" style="justify-content:center;margin-top:6px">
+      <button class="primary" id="tStart">▶️ Démarrer</button>
+      <button class="ghost" id="tReset">↺</button>
+      <select id="tDur" style="width:auto;margin:0">
+        <option value="900">15 min</option><option value="1500" selected>25 min</option><option value="2700">45 min</option>
+      </select>
+    </div>
   </div>
 
   <div class="grid2">
@@ -154,12 +164,19 @@ hr{border:none;border-top:1px solid var(--line);margin:12px 0}
       <button id="qkQuiz">🧠 Quiz éclair</button>
       <button id="qkNew">✏️ Nouvelle fiche</button>
       <button id="qkNotes">📊 Mes notes</button>
+      <button id="qkTimer">⏱️ Minuteur</button>
+      <button id="qkAgenda">🗓️ Agenda</button>
     </div>
   </div>
 
   <div class="card">
     <h2>📌 Prochaines révisions</h2>
     <div id="homeNext" class="sub">Rien de prévu, bravo !</div>
+  </div>
+
+  <div class="card">
+    <h2>🗓️ Prochains contrôles</h2>
+    <div id="homeAgenda" class="sub">…</div>
   </div>
 </section>
 
@@ -210,9 +227,11 @@ hr{border:none;border-top:1px solid var(--line);margin:12px 0}
       <div class="row">
         <button class="primary" id="btnAddFlash">🃏 Carte recto/verso</button>
         <button id="btnAddTrou">🕳️ Texte à trous</button>
+        <button class="good" id="btnAddSec">📌 Section de cours</button>
       </div>
     </div>
 
+    <div id="sectionsBox"></div>
     <div id="cardsBox"></div>
 
     <div class="row" style="margin-top:6px">
@@ -300,6 +319,27 @@ hr{border:none;border-top:1px solid var(--line);margin:12px 0}
   </div>
 </section>
 
+<!-- ================= AGENDA ================= -->
+<section class="view" id="view-agenda">
+  <div class="card">
+    <h2>🗓️ Mes contrôles</h2>
+    <div class="sub" style="margin-bottom:10px">Ajoute tes dates de contrôles : Révi'Go te prévient la veille (et le jour même) avec une notification.</div>
+    <div class="grid2">
+      <div><label>Matière</label><select id="agSubject"></select></div>
+      <div><label>Date</label><input id="agDate" type="date"></div>
+    </div>
+    <label>Intitulé</label>
+    <input id="agLabel" placeholder="Ex : DS sur les fractions">
+    <button class="primary" id="btnAgAdd" style="width:100%">Ajouter le contrôle</button>
+    <hr>
+    <div class="row" style="justify-content:space-between">
+      <div class="sub" id="notifStatus" style="flex:1">…</div>
+      <button id="btnNotif">🔔 Activer les notifications</button>
+    </div>
+  </div>
+  <div id="agList"></div>
+</section>
+
 <!-- ================= RÉGLAGES ================= -->
 <section class="view" id="view-settings">
   <div class="card">
@@ -349,6 +389,7 @@ hr{border:none;border-top:1px solid var(--line);margin:12px 0}
   <button data-v="fiches"><span class="ic">📚</span>Fiches</button>
   <button data-v="quiz"><span class="ic">🧠</span>Quiz</button>
   <button data-v="notes"><span class="ic">📊</span>Notes</button>
+  <button data-v="agenda"><span class="ic">🗓️</span>Agenda</button>
   <button data-v="settings"><span class="ic">⚙️</span>Réglages</button>
 </nav>
 
@@ -395,6 +436,7 @@ function go(v){
   document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
   window.scrollTo(0,0);
   if(v==='home')renderHome();
+  if(v==='agenda')renderAgenda();
   if(v==='fiches')renderDecks();
   if(v==='quiz')renderQuizMenu();
   if(v==='notes')renderGrades();
@@ -460,9 +502,6 @@ function renderHome(){
   $('homeHi').textContent=S.name?('Bonjour '+S.name+' !'):'Bonjour !';
   $('homeDue').textContent=due?('Tu as '+due+' carte(s) à revoir aujourd\'hui 💪'):'Tout est à jour, bravo ! ✨';
   $('homePet').textContent=S.pet;
-  $('mochiFace').textContent=S.pet;
-  const tips=['Astuce : relis ta fiche à voix haute, ça marche 2 fois mieux !','Fais des pauses de 5 min toutes les 25 min 🍅','Réviser 15 min par jour > 3h la veille du contrôle','Explique ta leçon à quelqu\'un : si tu sais l\'expliquer, tu sais !','Les quiz éclair sont parfaits juste avant le cours 😉'];
-  $('mochiSay').textContent=(S.petName||'Mochi')+' : '+tips[Math.floor(Math.random()*tips.length)];
   const g=S.goal||15,pct=Math.min(100,Math.round(done/g*100));
   $('goalTxt').textContent=done>=g?('Objectif atteint ! Bravo 🎉'):(done+' / '+g+' cartes revues');
   $('goalBar').style.width=pct+'%';
@@ -474,6 +513,11 @@ function renderHome(){
   }));
   up.sort((a,b)=>a.due<b.due?-1:1);
   $('homeNext').innerHTML=up.length?up.slice(0,6).map(u=>'📅 <b>'+u.due.split('-').reverse().join('/')+'</b> — '+esc(u.deck)).join('<br>'):'Rien de prévu, bravo !';
+  const ag=agenda.slice().sort((a,b)=>a.date<b.date?-1:1).filter(a=>daysUntil(a.date)>=0).slice(0,3);
+  $('homeAgenda').innerHTML=ag.length?ag.map(a=>{
+    const s=subjectOf(a.subject),d=daysUntil(a.date);
+    return '🗓️ <b>'+esc(a.label||'Contrôle')+'</b>'+(s?' ('+s.emoji+')':'')+' — '+(d===0?"aujourd'hui !":d===1?'demain !':'dans '+d+' j');
+  }).join('<br>'):'Aucun contrôle prévu — ajoute tes dates dans l\'onglet Agenda !';
 }
 $('goalRange').oninput=e=>{S.goal=+e.target.value;$('goalVal').textContent=S.goal;sSet('settings',S)};
 $('btnGoRevise').onclick=()=>{go('quiz');startQuiz(dueDeckId()||autoDeck(),'flash')};
@@ -510,7 +554,8 @@ $('searchF').oninput=e=>{filterQ=e.target.value;renderDecks()};
 $('btnNewDeck').onclick=()=>openDeckEditor(null);
 function subjectOf(id){return subjects.find(s=>s.id===id)}
 function openDeckEditor(id){
-  currentDeck=id?JSON.parse(JSON.stringify(decks.find(d=>d.id===id))):{id:uid(),title:'',subject:(subjects[0]||{}).id,color:'#6c5ce7',tags:[],cards:[]};
+  currentDeck=id?JSON.parse(JSON.stringify(decks.find(d=>d.id===id))):{id:uid(),title:'',subject:(subjects[0]||{}).id,color:'#6c5ce7',tags:[],cards:[],sections:[]};
+  currentDeck.sections=currentDeck.sections||[];
   $('fichesList').style.display='none';$('ficheEdit').style.display='';
   $('deckTitle').value=currentDeck.title;
   $('deckColor').value=currentDeck.color||'#6c5ce7';
@@ -518,6 +563,7 @@ function openDeckEditor(id){
   if(!subjects.find(s=>s.id===currentDeck.subject)&&subjects[0])currentDeck.subject=subjects[0].id;
   $('tagBox').innerHTML=(currentDeck.tags||[]).map(t=>'<span class="tag">'+esc(t)+' <button data-t="'+esc(t)+'">✕</button></span>').join('')||'<span class="sub">Aucun tag</span>';
   $('tagBox').querySelectorAll('button').forEach(b=>b.onclick=()=>{currentDeck.tags=currentDeck.tags.filter(t=>t!==b.dataset.t);openDeckRefreshTags()});
+  renderSections();
   renderCards();
 }
 function openDeckRefreshTags(){
@@ -856,6 +902,113 @@ $('btnParseGrades').onclick=()=>{
   renderGrades();
 };
 
+/* ============ AGENDA & NOTIFICATIONS ============ */
+let agenda=sGet('agenda',[]);
+function daysUntil(d){return Math.round((new Date(d+'T12:00:00')-new Date(todayISO()+'T12:00:00'))/86400000)}
+function renderAgenda(){
+  $('agSubject').innerHTML=subjects.map(s=>'<option value="'+s.id+'">'+s.emoji+' '+esc(s.name)+'</option>').join('');
+  if(!$('agDate').value)$('agDate').value=todayISO();
+  $('notifStatus').textContent=('Notification' in window)?(
+    Notification.permission==='granted'?'✅ Notifications activées : tu seras prévenu(e) la veille.':
+    Notification.permission==='denied'?'❌ Notifications bloquées par le navigateur (débloque-les dans les réglages du site).':
+    '🔕 Notifications pas encore activées.'):
+    '⚠️ Notifications non supportées sur cet appareil.';
+  const list=agenda.slice().sort((a,b)=>a.date<b.date?-1:1);
+  $('agList').innerHTML=list.length?list.map(a=>{
+    const s=subjectOf(a.subject),d=daysUntil(a.date);
+    const when=d<0?'<span class="pill">'+Math.abs(d)+' j de retard</span>':d===0?'<span class="pill warn">aujourd\'hui !</span>':d===1?'<span class="pill warn">demain !</span>':'<span class="pill good">dans '+d+' j</span>';
+    return '<div class="deckline"><span class="dot" style="background:'+(s?'var(--accent)':'#999')+'"></span>'+
+      '<div class="t"><b>'+esc(a.label||'Contrôle')+'</b><span class="sub">'+(s?s.emoji+' '+esc(s.name):'—')+' · '+a.date.split('-').reverse().join('/')+'</span></div>'+when+
+      '<button class="danger" data-a="'+a.id+'" style="padding:6px 12px">✕</button></div>';
+  }).join(''):'<div class="card sub">Aucun contrôle prévu. Ajoute tes dates ici, Révi'+"'Go te prévient la veille !</div>";
+  $('agList').querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{
+    agenda=agenda.filter(a=>a.id!==b.dataset.a);sSet('agenda',agenda);renderAgenda();renderHome();
+  });
+}
+$('btnAgAdd').onclick=()=>{
+  if(!$('agDate').value){toast('Choisis une date !');return}
+  agenda.push({id:uid(),subject:$('agSubject').value,label:$('agLabel').value.trim()||'Contrôle',date:$('agDate').value});
+  sSet('agenda',agenda);
+  $('agLabel').value='';
+  toast('🗓️ Date ajoutée !');renderAgenda();renderHome();checkNotifs();
+};
+$('btnNotif').onclick=()=>{
+  if(!('Notification' in window)){toast('Non supporté sur cet appareil');return}
+  Notification.requestPermission().then(()=>{renderAgenda();toast(Notification.permission==='granted'?'🔔 Notifications activées !':'Pas de notification, pas grave !')});
+};
+function checkNotifs(){
+  const done=sGet('notified',[]);
+  let changed=false;
+  agenda.forEach(a=>{
+    const d=daysUntil(a.date);
+    if(d!==1&&d!==0)return;
+    if(done.includes(a.id))return;
+    done.push(a.id);changed=true;
+    const s=subjectOf(a.subject);
+    const msg=(d===0?'⏰ Aujourd\'hui : ':'📅 Demain : ')+(s?s.emoji+' ':'')+(a.label||'Contrôle');
+    try{if('Notification' in window&&Notification.permission==='granted')new Notification("Révi'Go",{body:msg})}catch(e){}
+    toast(msg);
+  });
+  if(changed)sSet('notified',done);
+}
+$('qkAgenda').onclick=()=>go('agenda');
+$('qkTimer').onclick=()=>{go('home');$('tDisp').scrollIntoView({behavior:'smooth'})};
+
+/* ============ MINUTEUR ============ */
+let tm={left:1500,run:false,int:null};
+function tDisp(){const m=Math.floor(tm.left/60),s=tm.left%60;$('tDisp').textContent=m+':'+String(s).padStart(2,'0')}
+function tStop(){if(tm.int){clearInterval(tm.int);tm.int=null}tm.run=false;$('tStart').textContent='▶️ Démarrer'}
+$('tStart').onclick=()=>{
+  if(tm.run)return tStop();
+  tm.run=true;$('tStart').textContent='⏸️ Pause';
+  tm.int=setInterval(()=>{
+    tm.left--;
+    if(tm.left<=0){
+      tStop();tm.left=+$('tDur').value;tDisp();
+      addXp(20);confetti();
+      toast('⏱️ Session terminée ! +20 XP, fais une petite pause 🍅');
+      return;
+    }
+    tDisp();
+  },1000);
+};
+$('tReset').onclick=()=>{tStop();tm.left=+$('tDur').value;tDisp()};
+$('tDur').onchange=()=>{tStop();tm.left=+$('tDur').value;tDisp()};
+
+/* ============ SECTIONS DE FICHE ============ */
+const BTYPES={texte:['📝','Texte'],def:['📘','Définition'],imp:['⚠️','Important'],form:['🧮','Formule'],astuce:['💡','Astuce']};
+function renderSections(){
+  const box=$('sectionsBox');
+  currentDeck.sections=currentDeck.sections||[];
+  box.innerHTML=currentDeck.sections.map((sec,si)=>
+    '<div class="card"><div class="row" style="justify-content:space-between"><input value="'+esc(sec.title)+'" data-st="'+si+'" style="margin:0;font-weight:700;flex:1"><button class="danger" data-sx="'+si+'">🗑️</button></div>'+
+    (sec.blocks.length?sec.blocks.map((b,bi)=>{
+      const bt=BTYPES[b.type]||BTYPES.texte;
+      return '<div class="block b-'+b.type+'"><b>'+bt[0]+' '+bt[1]+'</b><br>'+esc(b.content).replace(/\n/g,'<br>')+'<button class="danger bx" data-bx="'+si+':'+bi+'">✕</button></div>';
+    }).join(''):'<div class="sub">Section vide</div>')+
+    '<div class="row" style="margin-top:8px">'+Object.keys(BTYPES).map(k=>'<button data-ba="'+si+':'+k+'">＋ '+BTYPES[k][0]+' '+BTYPES[k][1]+'</button>').join('')+'</div></div>'
+  ).join('')||'<div class="card sub">Astuce : ajoute des sections de cours (Définition, Important, Formule…) pour relire ta leçon ici, en plus des cartes à réciter.</div>';
+  box.querySelectorAll('[data-st]').forEach(i=>i.onchange=()=>{currentDeck.sections[+i.dataset.st].title=i.value});
+  box.querySelectorAll('[data-sx]').forEach(b=>b.onclick=()=>{currentDeck.sections.splice(+b.dataset.sx,1);renderSections()});
+  box.querySelectorAll('[data-bx]').forEach(b=>b.onclick=()=>{const p=b.dataset.bx.split(':');currentDeck.sections[+p[0]].blocks.splice(+p[1],1);renderSections()});
+  box.querySelectorAll('[data-ba]').forEach(b=>b.onclick=()=>{
+    const p=b.dataset.ba.split(':'),si=+p[0],k=p[1];
+    openModal('<h2>'+BTYPES[k][0]+' '+BTYPES[k][1]+'</h2><textarea id="mSec" style="min-height:120px"></textarea><div class="row"><button class="good" id="mSok">✅ Valider</button><button class="ghost" id="mSko">Annuler</button></div>');
+    $('mSko').onclick=closeModal;
+    $('mSok').onclick=()=>{
+      const v=$('mSec').value.trim();
+      if(!v)return;
+      currentDeck.sections[si].blocks.push({id:uid(),type:k,content:v});
+      closeModal();renderSections();
+    };
+  });
+}
+$('btnAddSec').onclick=()=>{
+  currentDeck.sections=currentDeck.sections||[];
+  currentDeck.sections.push({id:uid(),title:'Nouvelle section',blocks:[]});
+  renderSections();
+};
+
 /* ============ RÉGLAGES ============ */
 function renderSettings(){
   $('setName').value=S.name||'';
@@ -936,6 +1089,8 @@ document.documentElement.dataset.theme=S.theme||'clair';
 touchStreak();
 updateTop();
 renderHome();
+tDisp();
+checkNotifs();
 </script>
 </body>
 </html>
