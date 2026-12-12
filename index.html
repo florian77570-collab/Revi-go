@@ -80,8 +80,8 @@ nav button.on{color:var(--accent)}
 #modalbox{background:var(--card);border-radius:20px 20px 0 0;padding:18px;width:100%;max-width:760px;max-height:88vh;overflow:auto}
 @media(min-width:600px){#modal{align-items:center}#modalbox{border-radius:20px}}
 /* blocs de cours */
-.block{border-left:4px solid var(--accent);background:var(--soft);border-radius:10px;padding:10px 34px 10px 12px;margin:8px 0;font-size:14.5px;position:relative}
-.block .bx{position:absolute;top:6px;right:6px;padding:2px 8px}
+.block{border-left:4px solid var(--accent);background:var(--soft);border-radius:10px;padding:10px 12px;margin:8px 0;font-size:14.5px}
+.block .bx{padding:2px 7px;font-size:12px;margin:6px 2px 0 0}
 .b-def{border-color:#0984e3}.b-imp{border-color:#e17055}.b-form{border-color:#00b894}.b-astuce{border-color:#e84393}
 /* listes fiche */
 .deckline{display:flex;align-items:center;gap:12px;padding:12px;background:var(--card);border-radius:14px;margin-bottom:9px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.04)}
@@ -107,6 +107,7 @@ hr{border:none;border-top:1px solid var(--line);margin:12px 0}
   <div class="logo">📖 Révi'Go</div>
   <button class="sbtn on" data-v="home">🏠 Accueil</button>
   <button class="sbtn" data-v="fiches">📚 Mes cours</button>
+  <button class="sbtn" data-v="devoirs">📓 Devoirs</button>
   <button class="sbtn" data-v="quiz">🧠 Quiz</button>
   <button class="sbtn" data-v="agenda">🗓️ Agenda</button>
   <button class="sbtn" data-v="notes">📊 Notes</button>
@@ -169,20 +170,26 @@ hr{border:none;border-top:1px solid var(--line);margin:12px 0}
       <button id="qkQuiz">🧠 Quiz éclair</button>
       <button id="qkNew">✏️ Nouveau cours</button>
       <button id="qkNotes">📊 Mes notes</button>
-      <button id="qkTimer">⏱️ Minuteur</button>
+      <button id="qkDevoirs">📓 Devoirs</button>
       <button id="qkAgenda">🗓️ Agenda</button>
     </div>
   </div>
 
   <div class="card">
-    <h2>⏱️ Minuteur de concentration</h2>
+    <h2>⏱️ Concentration</h2>
+    <div class="row" style="justify-content:center">
+      <select id="tMode" style="width:auto;margin:0">
+        <option value="pomo">🍅 Pomodoro (25 min / 5 min)</option>
+        <option value="min">⏲️ Minuteur libre</option>
+        <option value="chrono">⏱️ Chronomètre</option>
+      </select>
+      <input id="tMin" type="number" min="1" max="180" value="20" style="width:100px;margin:0;display:none">
+    </div>
     <div style="text-align:center;font-size:38px;font-weight:800" id="tDisp">25:00</div>
+    <div class="sub" style="text-align:center" id="tCycles">🍅 Pomodoros terminés : 0</div>
     <div class="row" style="justify-content:center;margin-top:6px">
       <button class="primary" id="tStart">▶️ Démarrer</button>
       <button class="ghost" id="tReset">↺</button>
-      <select id="tDur" style="width:auto;margin:0">
-        <option value="900">15 min</option><option value="1500" selected>25 min</option><option value="2700">45 min</option>
-      </select>
     </div>
   </div>
 
@@ -194,6 +201,11 @@ hr{border:none;border-top:1px solid var(--line);margin:12px 0}
   <div class="card">
     <h2>🗓️ Prochains contrôles</h2>
     <div id="homeAgenda" class="sub">…</div>
+  </div>
+
+  <div class="card">
+    <h2>📓 Devoirs à faire</h2>
+    <div id="homeDv" class="sub">…</div>
   </div>
 </section>
 
@@ -281,10 +293,11 @@ hr{border:none;border-top:1px solid var(--line);margin:12px 0}
       </div>
       <div class="grid2" style="margin-top:12px">
         <button class="primary" data-mode="flash">🃏 Flashcards</button>
+        <button class="primary" data-mode="rev">🔁 Cartes inversées</button>
         <button class="primary" data-mode="qcm">🧠 Quiz (QCM)</button>
         <button class="good" data-mode="trous">🕳️ Texte à trous</button>
         <button class="warn" data-mode="eclair">⚡ Quiz éclair 60s</button>
-        <button class="primary" data-mode="exam" style="grid-column:1/-1">📝 Examen blanc (note /20)</button>
+        <button class="primary" data-mode="exam">📝 Examen blanc /20</button>
       </div>
     </div>
     <div class="card">
@@ -300,6 +313,21 @@ hr{border:none;border-top:1px solid var(--line);margin:12px 0}
     </div>
     <div id="qZone"></div>
   </div>
+</section>
+
+<!-- ================= DEVOIRS ================= -->
+<section class="view" id="view-devoirs">
+  <div class="card">
+    <h2>📓 Mes devoirs</h2>
+    <div class="grid2">
+      <div><label>Matière</label><select id="dvSubject"></select></div>
+      <div><label>Pour quand ?</label><input id="dvDate" type="date"></div>
+    </div>
+    <label>Devoir</label>
+    <input id="dvLabel" placeholder="Ex : exercices 12 à 15 p. 84">
+    <button class="primary" id="btnDvAdd" style="width:100%">Ajouter le devoir</button>
+  </div>
+  <div id="dvList"></div>
 </section>
 
 <!-- ================= AGENDA ================= -->
@@ -405,6 +433,8 @@ hr{border:none;border-top:1px solid var(--line);margin:12px 0}
       <button class="primary" id="btnAddSubj">＋</button>
     </div>
     <div id="subjList"></div>
+    <label style="margin-top:8px">Ajout rapide</label>
+    <div id="subjPresets"></div>
   </div>
 
   <div class="card">
@@ -423,6 +453,7 @@ hr{border:none;border-top:1px solid var(--line);margin:12px 0}
 <nav>
   <button data-v="home" class="on"><span class="ic">🏠</span>Accueil</button>
   <button data-v="fiches"><span class="ic">📚</span>Cours</button>
+  <button data-v="devoirs"><span class="ic">📓</span>Devoirs</button>
   <button data-v="quiz"><span class="ic">🧠</span>Quiz</button>
   <button data-v="agenda"><span class="ic">🗓️</span>Agenda</button>
   <button data-v="notes"><span class="ic">📊</span>Notes</button>
@@ -445,8 +476,12 @@ const INTERVALS=[0,1,2,4,7,15,30];
 let S=Object.assign({name:'',school:'',theme:'clair',goal:15,remHour:'08:00',remDays:3,remOn:true},sGet('settings',{}));
 let subjects=sGet('subjects',[
   {id:'s1',name:'Mathématiques',emoji:'📘'},{id:'s2',name:'Français',emoji:'📕'},
-  {id:'s3',name:'Histoire-Géographie',emoji:'🌍'},{id:'s4',name:'Anglais',emoji:'🇬🇧'},
-  {id:'s5',name:'SVT',emoji:'🧬'},{id:'s6',name:'Physique-Chimie',emoji:'⚗️'}
+  {id:'s3',name:'Histoire-Géographie',emoji:'🌍'},{id:'s4',name:'EMC',emoji:'⚖️'},
+  {id:'s5',name:'Anglais',emoji:'🇬🇧'},{id:'s6',name:'Espagnol',emoji:'🇪🇸'},
+  {id:'s7',name:'Allemand',emoji:'🇩🇪'},{id:'s8',name:'SVT',emoji:'🧬'},
+  {id:'s9',name:'Physique-Chimie',emoji:'⚗️'},{id:'s10',name:'Technologie',emoji:'🛠️'},
+  {id:'s11',name:'Arts plastiques',emoji:'🎨'},{id:'s12',name:'Musique',emoji:'🎵'},
+  {id:'s13',name:'EPS',emoji:'⚽'}
 ]);
 let decks=sGet('decks',[]);
 let grades=sGet('grades',[]);
@@ -474,6 +509,7 @@ function go(v){
   window.scrollTo(0,0);
   if(v==='home')renderHome();
   if(v==='fiches')renderDecks();
+  if(v==='devoirs')renderDevoirs();
   if(v==='quiz')renderQuizMenu();
   if(v==='agenda')renderAgenda();
   if(v==='notes')renderGrades();
@@ -551,6 +587,11 @@ function renderHome(){
     const s=subjectOf(a.subject),d=daysUntil(a.date);
     return '🗓️ <b>'+esc(a.label||'Contrôle')+'</b>'+(s?' ('+s.emoji+')':'')+' — '+(d===0?"aujourd'hui !":d===1?'demain !':'dans '+d+' j');
   }).join('<br>'):'Aucun contrôle prévu — ajoute tes dates dans l\'onglet Agenda !';
+  const dv=devoirs.filter(d=>!d.done).sort((a,b)=>a.date<b.date?-1:1).slice(0,4);
+  $('homeDv').innerHTML=dv.length?dv.map(d=>{
+    const s=subjectOf(d.subject),dte=daysUntil(d.date||todayISO());
+    return '📓 <b>'+esc(d.label)+'</b>'+(s?' ('+s.emoji+')':'')+' — '+(dte<0?'en retard !':dte===0?"pour aujourd'hui !":dte===1?'pour demain':'dans '+dte+' j');
+  }).join('<br>'):'Aucun devoir à faire 🎉';
 }
 $('goalRange').oninput=e=>{S.goal=+e.target.value;$('goalVal').textContent=S.goal;sSet('settings',S)};
 $('btnGoRevise').onclick=()=>{go('quiz');startQuiz(dueDeckId()||autoDeck(),'flash')};
@@ -559,7 +600,7 @@ $('qkQuiz').onclick=()=>{go('quiz');startQuiz(autoDeck(),'eclair')};
 $('qkNew').onclick=()=>{go('fiches');openDeckEditor(null)};
 $('qkNotes').onclick=()=>go('notes');
 $('qkAgenda').onclick=()=>go('agenda');
-$('qkTimer').onclick=()=>{go('home');$('tDisp').scrollIntoView({behavior:'smooth'})};
+$('qkDevoirs').onclick=()=>go('devoirs');
 function dueDeckId(){
   let best=null,n=0;
   decks.forEach(d=>{const k=dueCards(d).length;if(k>n){n=k;best=d.id}});
@@ -684,16 +725,33 @@ function renderSections(){
   currentDeck.sections=currentDeck.sections||[];
   currentDeck.sections.forEach(sec=>{sec.blocks=sec.blocks||[]});
   box.innerHTML=currentDeck.sections.map((sec,si)=>
-    '<div class="card"><div class="row" style="justify-content:space-between"><input value="'+esc(sec.title)+'" data-st="'+si+'" style="margin:0;font-weight:700;flex:1"><button class="danger" data-sx="'+si+'">🗑️</button></div>'+
+    '<div class="card"><div class="row" style="justify-content:space-between"><input value="'+esc(sec.title)+'" data-st="'+si+'" style="margin:0;font-weight:700;flex:1">'+
+    '<button class="ghost" data-sup="'+si+'" style="padding:6px 10px">▲</button><button class="ghost" data-sdn="'+si+'" style="padding:6px 10px">▼</button><button class="ghost" data-scp="'+si+'" style="padding:6px 10px">⧉</button><button class="danger" data-sx="'+si+'">🗑️</button></div>'+
     (sec.blocks.length?sec.blocks.map((b,bi)=>{
       const bt=BTYPES[b.type]||BTYPES.texte;
       const inner=b.type==='image'?'<img src="'+esc(b.content)+'" alt="image" style="max-width:100%;border-radius:10px;margin-top:6px;display:block">':esc(b.content).replace(/\n/g,'<br>');
-      return '<div class="block b-'+b.type+'"><b>'+bt[0]+' '+bt[1]+'</b><br>'+inner+'<button class="ghost bx" data-be="'+si+':'+bi+'">✏️</button><button class="danger bx" data-bx="'+si+':'+bi+'">✕</button></div>';
+      return '<div class="block b-'+b.type+'"><b>'+bt[0]+' '+bt[1]+'</b><br>'+inner+
+        '<button class="ghost bx" data-bup="'+si+':'+bi+'">▲</button><button class="ghost bx" data-bdn="'+si+':'+bi+'">▼</button><button class="ghost bx" data-bcp="'+si+':'+bi+'">⧉</button><button class="ghost bx" data-be="'+si+':'+bi+'">✏️</button><button class="danger bx" data-bx="'+si+':'+bi+'">✕</button></div>';
     }).join(''):'<div class="sub">Section vide</div>')+
     '<div class="row" style="margin-top:8px">'+Object.keys(BTYPES).map(k=>'<button data-ba="'+si+':'+k+'">＋ '+BTYPES[k][0]+' '+BTYPES[k][1]+'</button>').join('')+'</div></div>'
   ).join('')||'<div class="card sub">Écris ton cours ici : crée des sections et ajoute des blocs (Cours, Définition, Important, Formule, Astuce). Tu peux aussi ajouter des cartes à réciter en dessous !</div>';
+  const mv=(arr,i,dir)=>{const j=i+dir;if(j<0||j>=arr.length)return;[arr[i],arr[j]]=[arr[j],arr[i]]};
   box.querySelectorAll('[data-st]').forEach(i=>i.onchange=()=>{currentDeck.sections[+i.dataset.st].title=i.value});
   box.querySelectorAll('[data-sx]').forEach(b=>b.onclick=()=>{currentDeck.sections.splice(+b.dataset.sx,1);renderSections()});
+  box.querySelectorAll('[data-sup]').forEach(b=>b.onclick=()=>{mv(currentDeck.sections,+b.dataset.sup,-1);renderSections()});
+  box.querySelectorAll('[data-sdn]').forEach(b=>b.onclick=()=>{mv(currentDeck.sections,+b.dataset.sdn,1);renderSections()});
+  box.querySelectorAll('[data-scp]').forEach(b=>b.onclick=()=>{
+    const s=JSON.parse(JSON.stringify(currentDeck.sections[+b.dataset.scp]));
+    s.id=uid();s.title=s.title+' (copie)';
+    currentDeck.sections.splice(+b.dataset.scp+1,0,s);renderSections();
+  });
+  box.querySelectorAll('[data-bup]').forEach(b=>b.onclick=()=>{const p=b.dataset.bup.split(':');mv(currentDeck.sections[+p[0]].blocks,+p[1],-1);renderSections()});
+  box.querySelectorAll('[data-bdn]').forEach(b=>b.onclick=()=>{const p=b.dataset.bdn.split(':');mv(currentDeck.sections[+p[0]].blocks,+p[1],1);renderSections()});
+  box.querySelectorAll('[data-bcp]').forEach(b=>b.onclick=()=>{
+    const p=b.dataset.bcp.split(':'),sec=currentDeck.sections[+p[0]];
+    const cpy=JSON.parse(JSON.stringify(sec.blocks[+p[1]]));cpy.id=uid();
+    sec.blocks.splice(+p[1]+1,0,cpy);renderSections();
+  });
   box.querySelectorAll('[data-bx]').forEach(b=>b.onclick=()=>{const p=b.dataset.bx.split(':');currentDeck.sections[+p[0]].blocks.splice(+p[1],1);renderSections()});
   box.querySelectorAll('[data-be]').forEach(b=>b.onclick=()=>{
     const p=b.dataset.be.split(':'),si=+p[0],bi=+p[1],blk=currentDeck.sections[si].blocks[bi];
@@ -875,6 +933,7 @@ function nextQ(){
   $('qProgress').textContent=(quiz.i+1)+'/'+quiz.total;
   const c=quiz.pool[quiz.i];
   if(quiz.mode==='flash'){renderFlashQ(c)}
+  else if(quiz.mode==='rev'){renderFlashQ({front:c.back,back:c.front},c)}
   else if(quiz.mode==='qcm'){renderQcmQ(c)}
   else if(quiz.mode==='trous'){renderTrouQ(c)}
   else if(quiz.mode==='eclair'){renderEclairQ(c)}
@@ -908,15 +967,15 @@ function resultHtml(title,line){
     '<div class="row" style="justify-content:center;margin-top:12px"><button class="primary" onclick="renderQuizMenu()">↩️ Autre quiz</button></div></div>';
 }
 /* Flashcards */
-function renderFlashQ(c){
+function renderFlashQ(c,orig){
   $('qZone').innerHTML='<div class="sub" style="margin-bottom:8px">'+esc(quiz.deck.title)+'</div>'+
     '<div class="flipcard" id="fc"><div class="flipinner"><div class="face">'+esc(c.front)+'</div><div class="face back">'+esc(c.back)+'</div></div></div>'+
     '<div class="row"><button class="danger" id="bNo" style="flex:1">😵 Pas su</button><button class="good" id="bYes" style="flex:1">😎 Je savais !</button></div>'+
     '<button class="ghost" id="bStop" style="width:100%;margin-top:8px">Arrêter</button>';
   const fc=$('fc');
   fc.onclick=()=>fc.classList.toggle('flipped');
-  $('bYes').onclick=e=>{addXp(10,e);markAnswer(c,true)};
-  $('bNo').onclick=()=>markAnswer(c,false);
+  $('bYes').onclick=e=>{addXp(10,e);markAnswer(orig||c,true)};
+  $('bNo').onclick=()=>markAnswer(orig||c,false);
   $('bStop').onclick=()=>{quiz.i=quiz.total;endQuiz()};
 }
 /* QCM */
@@ -1068,26 +1127,79 @@ function reminderTick(force){
 }
 setInterval(reminderTick,60000);
 
-/* ============ MINUTEUR ============ */
-let tm={left:1500,run:false,int:null};
-function tPaint(){const m=Math.floor(tm.left/60),s=tm.left%60;$('tDisp').textContent=m+':'+String(s).padStart(2,'0')}
+/* ============ DEVOIRS ============ */
+let devoirs=sGet('devoirs',[]);
+function renderDevoirs(){
+  $('dvSubject').innerHTML=subjects.map(s=>'<option value="'+s.id+'">'+s.emoji+' '+esc(s.name)+'</option>').join('');
+  if(!$('dvDate').value)$('dvDate').value=todayISO();
+  const list=devoirs.slice().sort((a,b)=>(a.done===b.done)?(a.date<b.date?-1:1):(a.done?1:-1));
+  $('dvList').innerHTML=list.length?list.map(d=>{
+    const s=subjectOf(d.subject),dte=daysUntil(d.date||todayISO());
+    const when=d.done?'<span class="pill good">fait ✅</span>':dte<0?'<span class="pill">en retard</span>':dte===0?'<span class="pill warn">aujourd\'hui</span>':dte===1?'<span class="pill warn">demain</span>':'<span class="pill good">dans '+dte+' j</span>';
+    return '<div class="deckline"><button class="ghost" data-t="'+d.id+'" style="padding:8px 12px">'+(d.done?'✅':'⬜')+'</button>'+
+      '<div class="t"><b style="'+(d.done?'text-decoration:line-through;opacity:.5':'')+'">'+esc(d.label)+'</b><span class="sub">'+(s?s.emoji+' '+esc(s.name):'—')+' · '+(d.date||'').split('-').reverse().join('/')+'</span></div>'+when+
+      '<button class="danger" data-x="'+d.id+'" style="padding:6px 12px">✕</button></div>';
+  }).join(''):'<div class="card sub">Aucun devoir. Ajoute ceux donnés en classe !</div>';
+  $('dvList').querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{
+    const d=devoirs.find(x=>x.id===b.dataset.t);
+    d.done=!d.done;
+    if(d.done){addXp(5);toast('💪 Devoir fait ! +5 XP')}
+    sSet('devoirs',devoirs);renderDevoirs();renderHome();
+  });
+  $('dvList').querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{
+    devoirs=devoirs.filter(x=>x.id!==b.dataset.x);sSet('devoirs',devoirs);renderDevoirs();renderHome();
+  });
+}
+$('btnDvAdd').onclick=()=>{
+  const l=$('dvLabel').value.trim();
+  if(!l){toast('Écris le devoir !');return}
+  devoirs.push({id:uid(),subject:$('dvSubject').value,label:l,date:$('dvDate').value||todayISO(),done:false});
+  sSet('devoirs',devoirs);
+  $('dvLabel').value='';
+  toast('📓 Devoir ajouté !');renderDevoirs();renderHome();
+};
+
+/* ============ CONCENTRATION : Pomodoro / Minuteur / Chrono ============ */
+let tm={mode:'pomo',phase:'focus',left:1500,chrono:0,run:false,int:null,cycles:0};
+function fmtT(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function tPaint(){$('tDisp').textContent=tm.mode==='chrono'?fmtT(tm.chrono):fmtT(tm.left);$('tCycles').textContent='🍅 Pomodoros terminés : '+tm.cycles}
 function tStop(){if(tm.int){clearInterval(tm.int);tm.int=null}tm.run=false;$('tStart').textContent='▶️ Démarrer'}
+function tmSetup(){
+  if(tm.mode==='chrono')tm.chrono=0;
+  else if(tm.mode==='pomo'){tm.phase='focus';tm.left=25*60}
+  else tm.left=Math.max(1,+$('tMin').value||20)*60;
+  $('tMin').style.display=tm.mode==='min'?'':'none';
+  tPaint();
+}
+$('tMode').onchange=()=>{tStop();tm.mode=$('tMode').value;tmSetup()};
+$('tReset').onclick=()=>{tStop();tmSetup()};
 $('tStart').onclick=()=>{
   if(tm.run)return tStop();
   tm.run=true;$('tStart').textContent='⏸️ Pause';
   tm.int=setInterval(()=>{
+    if(tm.mode==='chrono'){tm.chrono++;tPaint();return}
     tm.left--;
     if(tm.left<=0){
-      tStop();tm.left=+$('tDur').value;tPaint();
-      addXp(20);confetti();
-      toast('⏱️ Session terminée ! +20 XP, fais une petite pause 🍅');
-      return;
+      if(tm.mode==='pomo'){
+        if(tm.phase==='focus'){
+          tm.cycles++;addXp(20);confetti();
+          const brk=tm.cycles%4===0?15:5;
+          toast('🍅 Pomodoro terminé ! +20 XP — pause de '+brk+' min');
+          tm.phase='pause';tm.left=brk*60;
+        }else{
+          toast('☕ Pause finie — au travail !');
+          tm.phase='focus';tm.left=25*60;
+        }
+      }else{
+        tStop();addXp(20);confetti();
+        toast('⏲️ Temps écoulé ! +20 XP');
+        tmSetup();
+        return;
+      }
     }
     tPaint();
   },1000);
 };
-$('tReset').onclick=()=>{tStop();tm.left=+$('tDur').value;tPaint()};
-$('tDur').onchange=()=>{tStop();tm.left=+$('tDur').value;tPaint()};
 
 /* ============ NOTES ============ */
 function renderGrades(){
@@ -1181,6 +1293,13 @@ function renderSettings(){
     if(decks.some(d=>d.subject===b.dataset.s)){toast('Impossible : des cours utilisent cette matière');return}
     subjects=subjects.filter(s=>s.id!==b.dataset.s);sSet('subjects',subjects);renderSettings();
   });
+  const PRESETS=[['Latin','🏛️'],['Grec','🏺'],['Chinois','🇨🇳'],['Italien','🇮🇹'],['EMC','⚖️'],['Philosophie','🤔'],['SES','📈'],['Numérique & CS','💻'],['Latin','🏛️'],['Grec ancien','🏺'],['Théâtre','🎭'],['Options','➕']];
+  $('subjPresets').innerHTML=PRESETS.filter(p=>!subjects.some(s=>s.name===p[0])).map((p,i)=>'<span class="pill" data-p="'+p[0]+'|'+p[1]+'">＋ '+p[1]+' '+esc(p[0])+'</span>').join('')||'<span class="sub">Toutes les matières sont déjà là !</span>';
+  $('subjPresets').querySelectorAll('[data-p]').forEach(p=>p.onclick=()=>{
+    const parts2=p.dataset.p.split('|');
+    subjects.push({id:uid(),name:parts2[0],emoji:parts2[1]});
+    sSet('subjects',subjects);renderSettings();toast('📚 '+parts2[0]+' ajoutée !');
+  });
 }
 function saveAllSettings(){
   S.name=$('setName').value.trim();
@@ -1204,13 +1323,13 @@ $('btnAddSubj').onclick=()=>{
   renderSettings();toast('📚 Matière ajoutée !');
 };
 $('btnResetAll').onclick=()=>{
-  ['settings','subjects','decks','grades','agenda','stats','notified','lastRemDay'].forEach(sDel);
+  ['settings','subjects','decks','grades','agenda','devoirs','stats','notified','lastRemDay'].forEach(sDel);
   toast('Tout est effacé');setTimeout(()=>location.reload(),600);
 };
 
 /* ============ Export / Import ============ */
 $('btnExport').onclick=()=>{
-  const data=JSON.stringify({v:3,settings:S,subjects,decks,grades,agenda,stats},null,1);
+  const data=JSON.stringify({v:4,settings:S,subjects,decks,grades,agenda,devoirs,stats},null,1);
   openModal('<h2>⬇️ Sauvegarde</h2><div class="sub">Copie ce texte et garde-le précieusement, ou télécharge le fichier.</div>'+
     '<textarea style="min-height:160px">'+esc(data)+'</textarea>'+
     '<div class="row"><button class="primary" id="dlBtn">Télécharger</button><button class="ghost" id="cpBtn">Copier</button><button class="ghost" onclick="closeModal()">Fermer</button></div>');
@@ -1234,9 +1353,10 @@ $('fileImport').onchange=e=>{
       if(d.subjects)subjects=d.subjects;
       if(d.grades)grades=d.grades;
       if(d.agenda)agenda=d.agenda;
+      if(d.devoirs)devoirs=d.devoirs;
       if(d.settings)S=d.settings;
       if(d.stats)stats=d.stats;
-      sSet('decks',decks);sSet('subjects',subjects);sSet('grades',grades);sSet('agenda',agenda);sSet('settings',S);sSet('stats',stats);
+      sSet('decks',decks);sSet('subjects',subjects);sSet('grades',grades);sSet('agenda',agenda);sSet('devoirs',devoirs);sSet('settings',S);sSet('stats',stats);
       document.documentElement.dataset.theme=S.theme||'clair';
       toast('✅ Sauvegarde importée !');updateTop();renderDecks();
     }catch(err){toast('❌ Fichier invalide')}
