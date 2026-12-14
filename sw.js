@@ -1,5 +1,5 @@
 
-const CACHE_NAME = 'revigo-v100.4
+const CACHE_NAME = 'revigo-v100.5
   
 ';
 
