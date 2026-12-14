@@ -1,7 +1,5 @@
 
-const CACHE_NAME = 'revigo-v100.5
-  
-';
+const CACHE_NAME = 'revigo-v100.6';
 
 const CORE_FILES = [
   './',
