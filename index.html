@@ -100,6 +100,22 @@ th{color:var(--ink2);font-size:12px}
 .ligne{display:flex;gap:8px;align-items:center}
 .ligne>*{margin-bottom:0}
 hr{border:none;border-top:1px solid var(--line);margin:12px 0}
+/* ===== pack design v5 : effets & profondeur ===== */
+body{background:radial-gradient(1100px 500px at 85% -8%,rgba(108,92,231,.10),transparent 60%),radial-gradient(900px 500px at -10% 30%,rgba(0,184,148,.06),transparent 55%),var(--bg);background-attachment:fixed}
+[data-theme="sombre"] body{background:radial-gradient(1100px 500px at 85% -8%,rgba(108,92,231,.16),transparent 60%),var(--bg)}
+.card{transition:transform .18s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(40,30,90,.10)}
+button.primary{background:linear-gradient(135deg,var(--accent),var(--accentSoft));box-shadow:0 4px 14px rgba(108,92,231,.35)}
+button.good{background:linear-gradient(135deg,#00b894,#55efc4);box-shadow:0 4px 14px rgba(0,184,148,.30)}
+button.danger{background:linear-gradient(135deg,#e17055,#fab1a0);box-shadow:0 4px 14px rgba(225,112,85,.30)}
+button.primary:active,button.good:active,button.danger:active{transform:scale(.96)}
+.view.active{animation:pop .32s cubic-bezier(.2,.85,.3,1.15)}
+.deckline{transition:transform .15s ease,box-shadow .2s ease}
+.deckline:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(40,30,90,.09)}
+nav{box-shadow:0 -6px 24px rgba(40,30,90,.08)}
+h2{letter-spacing:-.2px}
+.big-num{background:linear-gradient(135deg,var(--accent),var(--accentSoft));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.floatxp{font-size:15px;text-shadow:0 1px 6px rgba(0,184,148,.4)}
 </style>
 </head>
 <body>
@@ -450,8 +466,18 @@ hr{border:none;border-top:1px solid var(--line);margin:12px 0}
   </div>
 
   <div class="card">
+    <h2>🔗 Mon code de compte</h2>
+    <div class="sub" style="margin-bottom:10px">Change d'appareil ? Génère ton code ici, colle-le sur le nouvel appareil, et tu retrouves TOUT : cours, notes, devoirs, contrôles, XP et réglages. Le code est une photo de ton compte à l'instant où tu le crées : refais « Voir mon code » régulièrement pour une version à jour.</div>
+    <div class="row">
+      <button class="primary" id="btnMyCode" style="flex:1">🔑 Voir mon code</button>
+      <button id="btnLoadCode" style="flex:1">📥 Charger un code</button>
+    </div>
+  </div>
+
+  <div class="card">
     <h2>🏁 Mon niveau</h2>
     <div id="levelDetail" class="sub">…</div>
+    <button id="btnTut" class="ghost" style="width:100%;margin-top:10px">📖 Revoir le tutoriel</button>
   </div>
 
   <div class="card">
@@ -1433,6 +1459,69 @@ $('fileImport').onchange=e=>{
   r.readAsText(f);
 };
 
+/* ============ CODE DE COMPTE (transfert d'appareil) ============ */
+function accountCode(){
+  const data={v:4,settings:S,subjects,decks,grades,agenda,devoirs,stats};
+  return 'REVIGO1-'+btoa(unescape(encodeURIComponent(JSON.stringify(data))));
+}
+function loadAccountCode(raw){
+  const json=decodeURIComponent(escape(atob(String(raw).trim().replace(/^REVIGO1-/,''))));
+  const d=JSON.parse(json);
+  if(!d||typeof d!=='object')throw new Error('code');
+  if(d.subjects)subjects=d.subjects;
+  if(d.decks)decks=d.decks;
+  if(d.grades)grades=d.grades;
+  if(d.agenda)agenda=d.agenda;
+  if(d.devoirs)devoirs=d.devoirs;
+  if(d.settings)S=d.settings;
+  if(d.stats)stats=d.stats;
+  sSet('decks',decks);sSet('subjects',subjects);sSet('grades',grades);sSet('agenda',agenda);sSet('devoirs',devoirs);sSet('settings',S);sSet('stats',stats);
+  document.documentElement.dataset.theme=S.theme||'clair';
+  try{applyAccent()}catch(e){}
+  try{updateTop();renderDecks();renderHome()}catch(e){}
+}
+$('btnMyCode').onclick=()=>{
+  let code='';
+  try{code=accountCode()}catch(e){toast('❌ Impossible de créer le code');return}
+  openModal('<h2>🔑 Ton code Révi\'Go</h2><div class="sub" style="margin-bottom:8px">Copie-le et garde-le en lieu sûr (envoie-le toi par email, par exemple). Il contient tout ton compte, mais pas de données en direct : c\'est une sauvegarde à coller sur l\'autre appareil.</div><textarea id="codeOut" readonly style="min-height:110px;font-size:11px;word-break:break-all">'+esc(code)+'</textarea><div class="row"><button class="good" id="codeCopy" style="flex:1">📋 Copier</button><button class="ghost" id="codeKo" style="flex:1">Fermer</button></div>');
+  $('codeKo').onclick=closeModal;
+  $('codeCopy').onclick=()=>{
+    try{$('codeOut').select();$('codeOut').setSelectionRange(0,999999);document.execCommand('copy');toast('📋 Code copié !')}
+    catch(e){toast('Maintiens le doigt sur le code → Tout sélectionner → Copier')}
+  };
+};
+$('btnLoadCode').onclick=()=>{
+  openModal('<h2>📥 Charger un code de compte</h2><div class="sub" style="margin-bottom:8px">Colle ici le code généré sur ton autre appareil. ⚠️ Ça remplace les données actuelles de cet appareil.</div><textarea id="codeIn" style="min-height:110px;font-size:11px;word-break:break-all" placeholder="REVIGO1-…"></textarea><div class="row"><button class="good" id="codeOk" style="flex:1">✅ Charger mon compte</button><button class="ghost" id="codeNo" style="flex:1">Annuler</button></div>');
+  $('codeNo').onclick=closeModal;
+  $('codeOk').onclick=()=>{
+    try{
+      loadAccountCode($('codeIn').value);
+      closeModal();
+      toast('✅ Compte chargé ! Bienvenue '+(S.name||'à toi')+' 🎉');
+    }catch(e){toast('❌ Code invalide, vérifie que tu as bien tout collé')}
+  };
+};
+
+/* ============ TUTORIEL ============ */
+function showTut(i){
+  const steps=[
+    ['👋 Bienvenue dans Révi\'Go !','Ton app de révisions, tout-en-un : cours, quiz, notes, agenda, concentration... Tout est enregistré sur ton appareil, sans compte, et ça marche même sans internet.'],
+    ['📚 1. Tes cours','Onglet <b>Cours</b> : crée une fiche par chapitre, ajoute des blocs (définition 🧠, formule ✏️, astuce 💡, photo...). Puis révise avec les <b>cartes</b>, les <b>trous</b> ou le <b>mode lecture</b> 👁️.'],
+    ['🗓️ 2. Devoirs & contrôles','Onglet <b>Agenda</b> : le calendrier affiche tes contrôles (violet) et tes devoirs (vert). Touche un jour pour voir le détail. Active les 🔔 notifications pour être rappelé chaque matin !'],
+    ['📊 3. Tes notes','Onglet <b>Notes</b> : ajoute tes notes une par une, ou colle-les directement depuis Pronote (« Maths 14.5/20 coeff 2 »). Moyennes, meilleure matière et courbe d\'évolution se calculent tout seuls.'],
+    ['🔗 4. Changer d\'appareil','Dans <b>Réglages → Mon code de compte</b> : « 🔑 Voir mon code » sur ton appareil actuel, puis « 📥 Charger un code » sur le nouveau. Tout te suit : cours, notes, XP, réglages.'],
+    ['🎨 Personnalise tout !','Dans <b>Réglages</b> : choisis ta couleur, le thème sombre, tes matières, l\'heure des rappels... Et installe l\'app sur ton écran d\'accueil avec le bouton 📱 ! 💪']
+  ];
+  const s=steps[i];
+  openModal('<h2>'+s[0]+'</h2><div style="line-height:1.75;font-size:15px">'+s[1]+'</div>'+
+    '<div class="sub" style="margin:12px 0;text-align:center">Étape '+(i+1)+' / '+steps.length+'</div>'+
+    '<div class="row">'+(i>0?'<button class="ghost" id="tutPrev" style="flex:1">◀ Retour</button>':'')+
+    '<button class="primary" id="tutNext" style="flex:2">'+(i<steps.length-1?'Suivant ▶':'🚀 C\'est parti !')+'</button></div>');
+  $('tutNext').onclick=()=>{if(i<steps.length-1)showTut(i+1);else{sSet('seenTut',true);closeModal()}};
+  if(i>0)$('tutPrev').onclick=()=>showTut(i-1);
+}
+$('btnTut').onclick=()=>showTut(0);
+
 /* ============ INSTALLATION (PWA) ============ */
 function makeIcon(size){
   try{
@@ -1536,6 +1625,7 @@ try{
   renderHome();
   tPaint();
   reminderTick();
+  if(!sGet('seenTut',false))setTimeout(()=>{try{showTut(0)}catch(e){}},700);
 }catch(err){
   try{toast('⚠️ Problème au démarrage : '+err.message)}catch(_){}
 }
